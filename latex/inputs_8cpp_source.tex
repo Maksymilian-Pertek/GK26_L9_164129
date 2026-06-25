@@ -1,0 +1,26 @@
+\doxysection{inputs.\+cpp}
+\hypertarget{inputs_8cpp_source}{}\label{inputs_8cpp_source}\index{src/inputs.cpp@{src/inputs.cpp}}
+\doxymbox{\hyperlink{inputs_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}inputs.h"{}}}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}main\_file.h"{}}}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00004}\doxymbox{\hyperlink{inputs_8cpp_abc276e47b85df9dd59f248e663b3b971}{00004}}\ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{inputs_8cpp_abc276e47b85df9dd59f248e663b3b971}{total\_time}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00005}\doxymbox{\hyperlink{inputs_8cpp_a14b63b1237cbab23c02957e583b5c404}{00005}}\ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{inputs_8cpp_a14b63b1237cbab23c02957e583b5c404}{xpos}}\ =\ 0,\ \doxymbox{\hyperlink{inputs_8cpp_a0cdebacabf02eca9293328d9ae7e2b49}{ypos}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00007}\doxymbox{\hyperlink{inputs_8cpp_af3b2b8ffe2b1effcf3983354beb28099}{00007}}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{inputs_8cpp_af3b2b8ffe2b1effcf3983354beb28099}{cursor}}\ =\ GLFW\_CURSOR\_NORMAL;}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00008}\doxymbox{\hyperlink{inputs_8cpp_aa9a7509d7113cfe6be6c0bdebb5dec0b}{00008}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{inputs_8cpp_aa9a7509d7113cfe6be6c0bdebb5dec0b}{set\_cursor}}(\textcolor{keywordtype}{int}\ mode)\ \{\ glfwSetInputMode(\doxymbox{\hyperlink{main__file_8cpp_a14fb43c536755e81c76f7c375006534a}{main\_window}},\ GLFW\_CURSOR,\ \doxymbox{\hyperlink{inputs_8cpp_af3b2b8ffe2b1effcf3983354beb28099}{cursor}}\ =\ mode);\ \}}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00009}\doxymbox{\hyperlink{inputs_8cpp_aa543416528fb6652c87f8a3d7d9226ba}{00009}}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{inputs_8cpp_aa543416528fb6652c87f8a3d7d9226ba}{key\_axis}}(\textcolor{keywordtype}{int}\ positive,\ \textcolor{keywordtype}{int}\ negative)\ \{}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00010}00010\ \ \ \ \ \textcolor{keywordtype}{float}\ value\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00011}00011\ \ \ \ \ \textcolor{keywordflow}{if}\ (glfwGetKey(\doxymbox{\hyperlink{main__file_8cpp_a14fb43c536755e81c76f7c375006534a}{main\_window}},\ positive))\ value\ +=\ 1;}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00012}00012\ \ \ \ \ \textcolor{keywordflow}{if}\ (glfwGetKey(\doxymbox{\hyperlink{main__file_8cpp_a14fb43c536755e81c76f7c375006534a}{main\_window}},\ negative))\ value\ -\/=\ 1;}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00013}00013\ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00014}00014\ \}}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00016}\doxymbox{\hyperlink{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15}{00016}}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15}{toggles}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00017}\doxymbox{\hyperlink{inputs_8cpp_aa4b16b10c35497d3397d6eb647807ec9}{00017}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{inputs_8cpp_aa4b16b10c35497d3397d6eb647807ec9}{toggle\_on}}(\textcolor{keywordtype}{int}\ bits)\ \{\ \doxymbox{\hyperlink{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15}{toggles}}\ |=\ bits;\ \}}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00018}\doxymbox{\hyperlink{inputs_8cpp_ad53c012e80d89429c20e28955fd72b9c}{00018}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{inputs_8cpp_ad53c012e80d89429c20e28955fd72b9c}{toggle\_off}}(\textcolor{keywordtype}{int}\ bits)\ \{\ \doxymbox{\hyperlink{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15}{toggles}}\ \&=\ \string~bits;\ \}}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00019}\doxymbox{\hyperlink{inputs_8cpp_a85eaa07e8d9e846743173655c9adf446}{00019}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{inputs_8cpp_a85eaa07e8d9e846743173655c9adf446}{is\_any\_toggled}}(\textcolor{keywordtype}{int}\ bits)\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15}{toggles}}\ \&\ bits;\ \}}
+\DoxyCodeLine{\Hypertarget{inputs_8cpp_source_l00020}\doxymbox{\hyperlink{inputs_8cpp_a85f908e03dd6c6f319de57a21cf1be28}{00020}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{inputs_8cpp_a85f908e03dd6c6f319de57a21cf1be28}{are\_all\_toggled}}(\textcolor{keywordtype}{int}\ bits)\ \{\ \textcolor{keywordflow}{return}\ !(\doxymbox{\hyperlink{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15}{\string~toggles}}\ \&\ bits);\ \}}
+
+\end{DoxyCode}

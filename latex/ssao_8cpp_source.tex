@@ -1,0 +1,154 @@
+\doxysection{ssao.\+cpp}
+\hypertarget{ssao_8cpp_source}{}\label{ssao_8cpp_source}\index{src/ssao.cpp@{src/ssao.cpp}}
+\doxymbox{\hyperlink{ssao_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}ssao.h"{}}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}inputs.h"{}}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}main\_file.h"{}}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <glm/gtc/type\_ptr.hpp>}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00009}\doxymbox{\hyperlink{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}{00009}}\ GLuint\ \doxymbox{\hyperlink{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}{noiseTexture}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00010}\doxymbox{\hyperlink{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}{00010}}\ GLuint\ \doxymbox{\hyperlink{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}{ssaoBuffer}}\ =\ 0,\ \doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00011}\doxymbox{\hyperlink{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}{00011}}\ Shader\ *\doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}},\ *\doxymbox{\hyperlink{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}{blur}};}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00012}\doxymbox{\hyperlink{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}{00012}}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{ssao_8cpp_aac374e320caaadeca4874add33b62af2}{w}},\ \doxymbox{\hyperlink{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}{h}};}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00014}\doxymbox{\hyperlink{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5}{00014}}\ GLuint\ \doxymbox{\hyperlink{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5}{maskQuery}},\ \doxymbox{\hyperlink{ssao_8cpp_ad7fd48da8b1aed07593a5d8eb04c73dc}{ssaoQuery}};}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00016}\doxymbox{\hyperlink{ssao_8cpp_a656b57de5d8b307c1960afe738ea686f}{00016}}\ \textcolor{preprocessor}{\#define\ DOWNSCALE\ 1}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00017}\doxymbox{\hyperlink{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}{00017}}\ \textcolor{preprocessor}{\#define\ SAMPLE\_COUNT\ 16}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00018}\doxymbox{\hyperlink{ssao_8cpp_a65157f3972227efb687ea4c6509ef883}{00018}}\ glm::vec3\ \doxymbox{\hyperlink{ssao_8cpp_a65157f3972227efb687ea4c6509ef883}{ssaoKernel}}[\doxymbox{\hyperlink{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}{SAMPLE\_COUNT}}];}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00019}\doxymbox{\hyperlink{ssao_8cpp_a7d25e191373a1048e2f95783d36912f6}{00019}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ssao_8cpp_a7d25e191373a1048e2f95783d36912f6}{initializeRandomValues}}()\ \{}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00020}00020\ \ \ \ \ std::uniform\_real\_distribution<float>\ randomFloats(0.0,\ 1.0);\ \textcolor{comment}{//\ random\ floats\ between\ [0.0,\ 1.0]}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00021}00021\ \ \ \ \ std::default\_random\_engine\ generator;}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ \doxymbox{\hyperlink{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}{SAMPLE\_COUNT}};\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00024}00024\ \ \ \ \ \ \ \ \ glm::vec3\ sample(}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00025}00025\ \ \ \ \ \ \ \ \ \ \ \ \ randomFloats(generator)\ *\ 2.0\ -\/\ 1.0,\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ \ \ \ \ randomFloats(generator)\ *\ 2.0\ -\/\ 1.0,\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \ \ \ \ randomFloats(generator)}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00029}00029\ \ \ \ \ \ \ \ \ sample\ \ =\ glm::normalize(sample);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ sample\ *=\ randomFloats(generator);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ scale\ =\ (float)i\ /\ \doxymbox{\hyperlink{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}{SAMPLE\_COUNT}};\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ scale\ =\ 0.1f\ +\ scale\ *\ scale\ *\ 0.9f;}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ sample\ *=\ scale;}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{ssao_8cpp_a65157f3972227efb687ea4c6509ef883}{ssaoKernel}}[i]\ =\ sample;}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00036}00036\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00038}00038\ \ \ \ \ glm::vec3\ ssaoNoise[16];}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00039}00039\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 16;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ glm::vec3\ noise(}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \ \ \ \ randomFloats(generator)\ *\ 2.0\ -\/\ 1.0,\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00042}00042\ \ \ \ \ \ \ \ \ \ \ \ \ randomFloats(generator)\ *\ 2.0\ -\/\ 1.0,\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \ \ \ \ 0.0f);\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ ssaoNoise[i]\ =\ noise;}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00045}00045\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00047}00047\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}{noiseTexture}})\ glGenTextures(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}{noiseTexture}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00048}00048\ \ \ \ \ glBindTexture(GL\_TEXTURE\_2D,\ \doxymbox{\hyperlink{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}{noiseTexture}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00049}00049\ \ \ \ \ glTexImage2D(GL\_TEXTURE\_2D,\ 0,\ GL\_RGB16F,\ 4,\ 4,\ 0,\ GL\_RGB,\ GL\_FLOAT,\ \&ssaoNoise[0]);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00050}00050\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_MIN\_FILTER,\ GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00051}00051\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_MAG\_FILTER,\ GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00052}00052\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_WRAP\_S,\ GL\_REPEAT);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00053}00053\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_WRAP\_T,\ GL\_REPEAT);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00054}00054\ \}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00055}\doxymbox{\hyperlink{ssao_8cpp_aa1bd66f6b9b173f05fdd73010c91d26c}{00055}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ssao_8cpp_aa1bd66f6b9b173f05fdd73010c91d26c}{setScreenSize}}(\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4}{width}},\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534}{height}})\ \{}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00056}00056\ \ \ \ \ \doxymbox{\hyperlink{ssao_8cpp_aac374e320caaadeca4874add33b62af2}{w}}\ =\ \doxymbox{\hyperlink{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4}{width}}\ >>\ \doxymbox{\hyperlink{ssao_8cpp_a656b57de5d8b307c1960afe738ea686f}{DOWNSCALE}};}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00057}00057\ \ \ \ \ \doxymbox{\hyperlink{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}{h}}\ =\ \doxymbox{\hyperlink{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534}{height}}\ >>\ \doxymbox{\hyperlink{ssao_8cpp_a656b57de5d8b307c1960afe738ea686f}{DOWNSCALE}};}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00059}00059\ \ \ \ \ glBindTexture(GL\_TEXTURE\_2D,\ \doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00060}00060\ \ \ \ \ glTexImage2D(GL\_TEXTURE\_2D,\ 0,\ GL\_RED,\ \doxymbox{\hyperlink{ssao_8cpp_aac374e320caaadeca4874add33b62af2}{w}},\ \doxymbox{\hyperlink{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}{h}},\ 0,\ GL\_RED,\ GL\_FLOAT,\ NULL);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00061}00061\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_MIN\_FILTER,\ GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00062}00062\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_MAG\_FILTER,\ GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00063}00063\ \}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00066}\doxymbox{\hyperlink{ssao_8cpp_a807c33c67a1ec34aef16836a5a5edae5}{00066}}\ GLuint\ \doxymbox{\hyperlink{ssao_8cpp_a807c33c67a1ec34aef16836a5a5edae5}{maskSSAO}}()\ \{}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00067}00067\ \ \ \ \ glBeginQuery(GL\_TIME\_ELAPSED,\ \doxymbox{\hyperlink{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5}{maskQuery}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00068}00068\ \ \ \ \ glBindFramebuffer(GL\_FRAMEBUFFER,\ \doxymbox{\hyperlink{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}{ssaoBuffer}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00069}00069\ \ \ \ \ glClear(GL\_COLOR\_BUFFER\_BIT);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00070}00070\ \ \ \ \ glViewport(0,\ 0,\ \doxymbox{\hyperlink{ssao_8cpp_aac374e320caaadeca4874add33b62af2}{w}},\ \doxymbox{\hyperlink{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}{h}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00072}00072\ \ \ \ \ glDisable(GL\_BLEND);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00073}00073\ \ \ \ \ glDisable(GL\_DEPTH\_TEST);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00074}00074\ \ \ \ \ glDisable(GL\_DEPTH\_WRITEMASK);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00075}00075\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00076}00076\ \ \ \ \ \doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}-\/>use();}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00077}00077\ \ \ \ \ glUniformMatrix4fv(\doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}-\/>u(\textcolor{stringliteral}{"{}P"{}}),\ 1,\ \textcolor{keyword}{false},\ glm::value\_ptr(\doxymbox{\hyperlink{main__file_8cpp_a2d15e3bf3003f7d5560f350a836f97fa}{P}}));}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00078}00078\ \ \ \ \ glUniformMatrix4fv(\doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}-\/>u(\textcolor{stringliteral}{"{}V"{}}),\ 1,\ \textcolor{keyword}{false},\ glm::value\_ptr(\doxymbox{\hyperlink{main__file_8cpp_a6801fa81df175076c1ed8bc7032ba764}{V}}));}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00079}00079\ \ \ \ \ glUniform3fv(\doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}-\/>u(\textcolor{stringliteral}{"{}samples"{}}),\ \doxymbox{\hyperlink{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}{SAMPLE\_COUNT}},\ glm::value\_ptr(\doxymbox{\hyperlink{ssao_8cpp_a65157f3972227efb687ea4c6509ef883}{ssaoKernel}}[0]));}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00080}00080\ \ \ \ \ glUniform2f(\doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}-\/>u(\textcolor{stringliteral}{"{}noiseScale"{}}),\ \doxymbox{\hyperlink{ssao_8cpp_aac374e320caaadeca4874add33b62af2}{w}}\ /\ 4.0f,\ \doxymbox{\hyperlink{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}{h}}\ /\ 4.0f);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00082}00082\ \ \ \ \ glUniform1i(\doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}-\/>u(\textcolor{stringliteral}{"{}gPosition"{}}),\ G\_TEXTURE\_POSITION);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00083}00083\ \ \ \ \ glUniform1i(\doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}-\/>u(\textcolor{stringliteral}{"{}gNormal"{}}),\ G\_TEXTURE\_NORMAL);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00085}00085\ \ \ \ \ glActiveTexture(ACTIVATE(G\_TEXTURE\_LAST));}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00086}00086\ \ \ \ \ glBindTexture(GL\_TEXTURE\_2D,\ \doxymbox{\hyperlink{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}{noiseTexture}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00087}00087\ \ \ \ \ glUniform1i(\doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}-\/>u(\textcolor{stringliteral}{"{}texNoise"{}}),\ G\_TEXTURE\_LAST);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00089}00089\ \ \ \ \ glDrawArrays(GL\_TRIANGLES,\ 0,\ 3);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00090}00090\ \ \ \ \ glEndQuery(GL\_TIME\_ELAPSED);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00091}00091\ \ \ \ \ \doxymbox{\hyperlink{main__file_8cpp_acd2b637a2a2b67c98a3f39d9332bb790}{resetViewportSize}}();}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00092}00092\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}};}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00093}00093\ \}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00094}\doxymbox{\hyperlink{ssao_8cpp_ae35ff09286456afedb3c3e7e5df0cd4e}{00094}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ssao_8cpp_ae35ff09286456afedb3c3e7e5df0cd4e}{renderSSAO}}()\ \{}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00095}00095\ \ \ \ \ \textcolor{comment}{//\ GLuint\ mask\ =\ maskSSAO();}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00096}00096\ \ \ \ \ glBeginQuery(GL\_TIME\_ELAPSED,\ \doxymbox{\hyperlink{ssao_8cpp_ad7fd48da8b1aed07593a5d8eb04c73dc}{ssaoQuery}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00097}00097\ \ \ \ \ \textcolor{comment}{//\ glBindFramebuffer(GL\_FRAMEBUFFER,\ 0);}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00099}00099\ \ \ \ \ glEnable(GL\_BLEND);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00100}00100\ \ \ \ \ glDisable(GL\_DEPTH\_TEST);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00101}00101\ \ \ \ \ glDisable(GL\_DEPTH\_WRITEMASK);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00102}00102\ \ \ \ \ glBlendFunc(GL\_SRC\_ALPHA,\ GL\_ONE\_MINUS\_SRC\_ALPHA);\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00104}00104\ \ \ \ \ \doxymbox{\hyperlink{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}{blur}}-\/>use();}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00105}00105\ \ \ \ \ glUniform2f(\doxymbox{\hyperlink{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}{blur}}-\/>u(\textcolor{stringliteral}{"{}texelSize"{}}),\ 1.0f\ /\ \doxymbox{\hyperlink{ssao_8cpp_aac374e320caaadeca4874add33b62af2}{w}},\ 1.0f\ /\ \doxymbox{\hyperlink{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}{h}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00107}00107\ \ \ \ \ glActiveTexture(ACTIVATE(G\_TEXTURE\_LAST));}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00108}00108\ \ \ \ \ glBindTexture(GL\_TEXTURE\_2D,\ \doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00109}00109\ \ \ \ \ glUniform1i(\doxymbox{\hyperlink{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}{blur}}-\/>u(\textcolor{stringliteral}{"{}mask"{}}),\ G\_TEXTURE\_LAST);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00110}00110\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00111}00111\ \ \ \ \ glDrawArrays(GL\_TRIANGLES,\ 0,\ 3);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00112}00112\ \ \ \ \ glEndQuery(GL\_TIME\_ELAPSED);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00113}00113\ \}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00116}\doxymbox{\hyperlink{ssao_8cpp_aaae6f196212ea5208168738a36b81748}{00116}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ssao_8cpp_aaae6f196212ea5208168738a36b81748}{initSSAO}}()\ \{}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00117}00117\ \ \ \ \ \doxymbox{\hyperlink{inputs_8cpp_aa4b16b10c35497d3397d6eb647807ec9}{toggle\_on}}(SSAO\_BIT);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00118}00118\ \ \ \ \ \doxymbox{\hyperlink{ssao_8cpp_a7d25e191373a1048e2f95783d36912f6}{initializeRandomValues}}();}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00120}00120\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}})\ glGenTextures(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00121}00121\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}{ssaoBuffer}})\ glGenFramebuffers(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}{ssaoBuffer}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00122}00122\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00123}00123\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5}{maskQuery}})\ glGenQueries(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5}{maskQuery}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00124}00124\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{ssao_8cpp_ad7fd48da8b1aed07593a5d8eb04c73dc}{ssaoQuery}})\ glGenQueries(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_ad7fd48da8b1aed07593a5d8eb04c73dc}{ssaoQuery}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00126}00126\ \ \ \ \ glActiveTexture(GL\_TEXTURE0);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00127}00127\ \ \ \ \ glBindTexture(GL\_TEXTURE\_2D,\ \doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00128}00128\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00129}00129\ \ \ \ \ glBindFramebuffer(GL\_FRAMEBUFFER,\ \doxymbox{\hyperlink{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}{ssaoBuffer}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00130}00130\ \ \ \ \ glFramebufferTexture2D(GL\_FRAMEBUFFER,\ GL\_COLOR\_ATTACHMENT0,\ GL\_TEXTURE\_2D,\ \doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}},\ 0);}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00132}00132\ \ \ \ \ \doxymbox{\hyperlink{main__file_8cpp_ab4118c2bc75ed6444c39917e5f574efc}{resize\_callback}}.push\_back(\&\doxymbox{\hyperlink{ssao_8cpp_aa1bd66f6b9b173f05fdd73010c91d26c}{setScreenSize}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00134}00134\ \ \ \ \ \doxymbox{\hyperlink{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}{blur}}\ =\ \textcolor{keyword}{new}\ Shader(\textcolor{stringliteral}{"{}glsl/screen\_v.glsl"{}},\ NULL,\ \textcolor{stringliteral}{"{}glsl/ssao/blur\_f.glsl"{}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00135}00135\ \ \ \ \ \doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}\ =\ \textcolor{keyword}{new}\ Shader(\textcolor{stringliteral}{"{}glsl/screen\_v.glsl"{}},\ NULL,\ \textcolor{stringliteral}{"{}glsl/ssao/ssao\_f.glsl"{}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00136}00136\ \}}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00137}\doxymbox{\hyperlink{ssao_8cpp_a3ece3f1407c0c992b9284ce369410fbf}{00137}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ssao_8cpp_a3ece3f1407c0c992b9284ce369410fbf}{freeSSAO}}()\ \{}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00138}00138\ \ \ \ \ glDeleteTextures(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}{noiseTexture}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00139}00139\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00140}00140\ \ \ \ \ glDeleteFramebuffers(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}{ssaoBuffer}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00141}00141\ \ \ \ \ glDeleteTextures(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssaoValue}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00143}00143\ \ \ \ \ glDeleteQueries(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5}{maskQuery}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00144}00144\ \ \ \ \ glDeleteQueries(1,\ \&\doxymbox{\hyperlink{ssao_8cpp_ad7fd48da8b1aed07593a5d8eb04c73dc}{ssaoQuery}});}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00145}00145\ }
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00146}00146\ \ \ \ \ \textcolor{keyword}{delete}\ \doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}};}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00147}00147\ \ \ \ \ \textcolor{keyword}{delete}\ \doxymbox{\hyperlink{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}{blur}};}
+\DoxyCodeLine{\Hypertarget{ssao_8cpp_source_l00148}00148\ \}}
+
+\end{DoxyCode}

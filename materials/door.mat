@@ -4,7 +4,11 @@ float 4 albedoColor 1.0/1.0/1.0/0.0
 sampler albedoTex textures/doors/DOOR_01.png
 
 sampler normalMap textures/doors/DOOR_01_normal.png
-float 1 normalStrength 10.0
+float 1 normalStrength 4.0
 
 sampler emissionMap textures/black.png
 sampler materialMap textures/black.png
+
+float 1 roughness 0.75
+float 1 metallic 0.25
+float 1 specular 0.5

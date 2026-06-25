@@ -1,0 +1,100 @@
+\doxysection{all.\+cpp}
+\hypertarget{models_2all_8cpp_source}{}\label{models_2all_8cpp_source}\index{src/models/all.cpp@{src/models/all.cpp}}
+\doxymbox{\hyperlink{models_2all_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}nodes/all.h"{}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}models/all.h"{}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <glm/glm.hpp>}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <glm/gtc/type\_ptr.hpp>}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <glm/gtc/matrix\_transform.hpp>}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00009}00009\ \textcolor{comment}{//\ Node3D*\ instantaite\_claw(size\_t\ fingers,\ size\_t\ segments,\ glm::mat4\ *joint)\ \{}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00010}00010\ \textcolor{comment}{//\ \ \ \ \ Node3D\ *claw\ =\ new\ Node3D();}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00011}00011\ \textcolor{comment}{//\ \ \ \ \ claw-\/>setLocalTransform(}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00012}00012\ \textcolor{comment}{//\ \ \ \ \ \ glm::rotate(I,}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00013}00013\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ glm::radians(180.0f\ /\ fingers),}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00014}00014\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ glm::vec3(0,1,0)}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00015}00015\ \textcolor{comment}{//\ \ \ \ \ \ )}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00016}00016\ \textcolor{comment}{//\ \ );}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00017}00017\ \textcolor{comment}{//\ \ claw-\/>variant\_count\ =\ 4;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00018}00018\ \textcolor{comment}{//\ \ claw-\/>variants\ =\ new\ glm::mat4[4];}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00019}00019\ \textcolor{comment}{//\ \ glm::mat4\ R\ =\ glm::rotate(I,}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00020}00020\ \textcolor{comment}{//\ \ \ \ \ \ glm::radians(0.0f),}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00021}00021\ \textcolor{comment}{//\ \ \ \ \ \ glm::vec3(1,0,0)}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00022}00022\ \textcolor{comment}{//\ \ );}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00023}00023\ \textcolor{comment}{//\ \ for\ (size\_t\ i\ =\ 0;\ i\ <\ fingers;\ i++)\ \{}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00024}00024\ \textcolor{comment}{//\ \ \ \ \ \ claw-\/>variants[i]\ =\ glm::rotate(I,}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00025}00025\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ glm::radians(360.0f\ /\ fingers\ *\ i),}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00026}00026\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ glm::vec3(0,1,0)}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00027}00027\ \textcolor{comment}{//\ \ \ \ \ \ )\ *\ R;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00028}00028\ \textcolor{comment}{//\ \ \}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00029}00029\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00030}00030\ \textcolor{comment}{//\ \ glm::mat4\ M\ =\ glm::translate(}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00031}00031\ \textcolor{comment}{//\ \ \ \ \ \ glm::scale(I,\ glm::vec3(0.5f,0.2f,1.0f)),}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00032}00032\ \textcolor{comment}{//\ \ \ \ \ \ glm::vec3(0.0f,-\/0.1f,1.0f)}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00033}00033\ \textcolor{comment}{//\ \ );}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00034}00034\ \textcolor{comment}{//\ \ glm::mat4\ O\ =\ glm::translate(I,\ glm::vec3(0.0f,0.0f,2.0f));}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00036}00036\ \textcolor{comment}{//\ \ Node3D\ *finger[segments];}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00037}00037\ \textcolor{comment}{//\ \ if\ (segments\ >\ 0)\ \{}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00038}00038\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ Model3D\ *segment\ =\ new\ Model3D();}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00039}00039\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>shader\ =\ spLambert;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00040}00040\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>model\ =\ \&Models::cube;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00041}00041\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>variant\_count\ =\ 1;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00042}00042\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>variants\ =\ joint;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00043}00043\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>M\ =\ M;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00044}00044\ \textcolor{comment}{//\ \ \ \ \ \ segment-\/>setParent(claw);}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00045}00045\ \textcolor{comment}{//\ \ \ \ \ \ finger[0]\ =\ segment;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00046}00046\ \textcolor{comment}{//\ \ \}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00047}00047\ \textcolor{comment}{//\ \ else\ return\ claw;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00048}00048\ \textcolor{comment}{//\ \ for\ (size\_t\ i\ =\ 1;\ i\ <\ segments;\ i++)\ \{}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00049}00049\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ Model3D\ *segment\ =\ new\ Model3D();}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00050}00050\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>shader\ =\ spLambert;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00051}00051\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>model\ =\ \&Models::cube;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00052}00052\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>variant\_count\ =\ 1;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00053}00053\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>variants\ =\ joint;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00054}00054\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>setLocalTransform(O);}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00055}00055\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ segment-\/>M\ =\ M;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00056}00056\ \textcolor{comment}{//\ \ \ \ \ \ segment-\/>setParent(finger[i-\/1]);}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00057}00057\ \textcolor{comment}{//\ \ \ \ \ \ finger[i]\ =\ segment;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00058}00058\ \textcolor{comment}{//\ \ \}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00059}00059\ \textcolor{comment}{//\ \ \ \ \ return\ claw;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00060}00060\ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00062}00062\ \textcolor{comment}{//\ MultiModel3D*\ instantiate\_floor(size\_t\ size,\ glm::vec4\ first,\ glm::vec4\ second)\ \{}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00063}00063\ \textcolor{comment}{//\ \ \ \ \ MultiModel3D\ *node\ =\ new\ MultiModel3D();}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00064}00064\ \textcolor{comment}{//\ \ node-\/>shader\ =\ spConstant;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00065}00065\ \textcolor{comment}{//\ \ node-\/>model\ =\ \&Models::cube;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00067}00067\ \textcolor{comment}{//\ \ node-\/>color\ =\ glm::vec4(1,1,1,1);}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00068}00068\ \textcolor{comment}{//\ \ node-\/>color\_count\ =\ 2;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00069}00069\ \textcolor{comment}{//\ \ glm::vec4\ *colors\ =\ new\ glm::vec4[2];}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00070}00070\ \textcolor{comment}{//\ \ colors[0]\ =\ first;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00071}00071\ \textcolor{comment}{//\ \ colors[1]\ =\ second;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00072}00072\ \textcolor{comment}{//\ \ node-\/>colors\ =\ colors;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00073}00073\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00074}00074\ \textcolor{comment}{//\ \ node-\/>shared\ =\ glm::scale(I,\ glm::vec3(0.5f,0.5f,0.5f));}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00075}00075\ \textcolor{comment}{//\ \ node-\/>instance\_count\ =\ size\ *\ size;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00076}00076\ \textcolor{comment}{//\ \ glm::mat4\ *instances\ =\ new\ glm::mat4[size\ *\ size];}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00077}00077\ \textcolor{comment}{//\ \ for\ (size\_t\ x\ =\ 0;\ x\ <\ size;\ x++)\ \{}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00078}00078\ \textcolor{comment}{//\ \ \ \ \ \ for\ (size\_t\ y\ =\ 0;\ y\ <\ size;\ y++)\ \{}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00079}00079\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ size\_t\ i\ =\ y\ +\ size\ *\ x;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00080}00080\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ instances[i]\ =\ glm::translate(}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00081}00081\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ I,\ glm::vec3(x,0,y)}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00082}00082\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ );}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00083}00083\ \textcolor{comment}{//\ \ \ \ \ \ \}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00084}00084\ \textcolor{comment}{//\ \ \ \ \ \ if\ (++x\ >=\ size)\ break;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00085}00085\ \textcolor{comment}{//\ \ \ \ \ \ for\ (size\_t\ y\ =\ 0;\ y\ <\ size;\ y++)\ \{}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00086}00086\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ size\_t\ i\ =\ y\ +\ size\ *\ x;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00087}00087\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ instances[i]\ =\ glm::translate(}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00088}00088\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ I,\ glm::vec3(x,0,size-\/y-\/1)}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00089}00089\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ );}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00090}00090\ \textcolor{comment}{//\ \ \ \ \ \ \}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00091}00091\ \textcolor{comment}{//\ \ \}}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00092}00092\ \textcolor{comment}{//\ \ node-\/>instances\ =\ instances;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00093}00093\ \textcolor{comment}{//\ \ \ \ \ return\ node;}}
+\DoxyCodeLine{\Hypertarget{models_2all_8cpp_source_l00094}00094\ \textcolor{comment}{//\ \}}}
+
+\end{DoxyCode}

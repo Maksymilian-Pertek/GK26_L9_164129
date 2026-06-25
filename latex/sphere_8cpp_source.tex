@@ -1,0 +1,181 @@
+\doxysection{sphere.\+cpp}
+\hypertarget{sphere_8cpp_source}{}\label{sphere_8cpp_source}\index{src/models/sphere.cpp@{src/models/sphere.cpp}}
+\doxymbox{\hyperlink{sphere_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00002}00002\ \textcolor{comment}{Niniejszy\ program\ jest\ wolnym\ oprogramowaniem;\ możesz\ go}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00003}00003\ \textcolor{comment}{rozprowadzać\ dalej\ i\ /\ lub\ modyfikować\ na\ warunkach\ Powszechnej}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00004}00004\ \textcolor{comment}{Licencji\ Publicznej\ GNU,\ wydanej\ przez\ Fundację\ Wolnego}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00005}00005\ \textcolor{comment}{Oprogramowania\ -\/\ według\ wersji\ 2\ tej\ Licencji\ lub(według\ twojego}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00006}00006\ \textcolor{comment}{wyboru)\ którejś\ z\ późniejszych\ wersji.}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00007}00007\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00008}00008\ \textcolor{comment}{Niniejszy\ program\ rozpowszechniany\ jest\ z\ nadzieją,\ iż\ będzie\ on}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00009}00009\ \textcolor{comment}{użyteczny\ -\/\ jednak\ BEZ\ JAKIEJKOLWIEK\ GWARANCJI,\ nawet\ domyślnej}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00010}00010\ \textcolor{comment}{gwarancji\ PRZYDATNOŚCI\ HANDLOWEJ\ albo\ PRZYDATNOŚCI\ DO\ OKREŚLONYCH}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00011}00011\ \textcolor{comment}{ZASTOSOWAŃ.W\ celu\ uzyskania\ bliższych\ informacji\ sięgnij\ do}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00012}00012\ \textcolor{comment}{Powszechnej\ Licencji\ Publicznej\ GNU.}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00013}00013\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00014}00014\ \textcolor{comment}{Z\ pewnością\ wraz\ z\ niniejszym\ programem\ otrzymałeś\ też\ egzemplarz}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00015}00015\ \textcolor{comment}{Powszechnej\ Licencji\ Publicznej\ GNU(GNU\ General\ Public\ License);}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00016}00016\ \textcolor{comment}{jeśli\ nie\ -\/\ napisz\ do\ Free\ Software\ Foundation,\ Inc.,\ 59\ Temple}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00017}00017\ \textcolor{comment}{Place,\ Fifth\ Floor,\ Boston,\ MA\ \ 02110\ -\/\ 1301\ \ USA}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00018}00018\ \textcolor{comment}{*/}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00020}00020\ \textcolor{preprocessor}{\#include\ "{}models/sphere.h"{}}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00023}00023\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_models}{Models}}\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00024}\doxymbox{\hyperlink{sphere_8cpp_a3888b45ec53b8b62fa3fd04134056ef8}{00024}}\ \textcolor{preprocessor}{\ \ \ \ \#define\ vertSize\ (4\ *\ sizeof(float)\ *\ vertexCount)}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00025}\doxymbox{\hyperlink{sphere_8cpp_a5b6aeec01b6acc7f69fc97c8d8f1e865}{00025}}\ \textcolor{preprocessor}{\ \ \ \ \#define\ normSize\ (4\ *\ sizeof(float)\ *\ vertexCount)}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00026}\doxymbox{\hyperlink{sphere_8cpp_ae66ccf10f9d6659cc81d864dbd6a908c}{00026}}\ \textcolor{preprocessor}{\ \ \ \ \#define\ uvsSize\ (2\ *\ sizeof(float)\ *\ vertexCount)}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00027}\doxymbox{\hyperlink{sphere_8cpp_a151f9daebe90a66f1a224e7e4ffccc93}{00027}}\ \textcolor{preprocessor}{\ \ \ \ \#define\ colSize\ (4\ *\ sizeof(float)\ *\ vertexCount)}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00029}\doxymbox{\hyperlink{namespace_models_a2d783425eea86202934de921a257e1f8}{00029}}\ \ \ \ \ Sphere\ \doxymbox{\hyperlink{namespace_models_a2d783425eea86202934de921a257e1f8}{sphere}};}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00031}00031\ \ \ \ \ Sphere::Sphere()\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ buildSphere(1,12,12);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00033}00033\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00035}00035\ \ \ \ \ Sphere::Sphere(\textcolor{keywordtype}{float}\ r,\textcolor{keywordtype}{float}\ divs1,\textcolor{keywordtype}{float}\ divs2)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ buildSphere(r,divs1,divs2);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00037}00037\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00039}00039\ \ \ \ \ Sphere::\string~Sphere()\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00040}00040\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00042}00042\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ Sphere::d2r(\textcolor{keywordtype}{float}\ deg)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ PI*deg/180.0f;}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00044}00044\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00046}00046\ \ \ \ \ vec4\ Sphere::generateSpherePoint(\textcolor{keywordtype}{float}\ r,\textcolor{keywordtype}{float}\ alpha,\textcolor{keywordtype}{float}\ beta)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ alpha=d2r(alpha);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ beta=d2r(beta);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ vec4(r*cos(alpha)*cos(beta),r*cos(alpha)*sin(beta),r*sin(alpha),1.0f);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00050}00050\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00052}00052\ \ \ \ \ vec4\ Sphere::computeVertexNormal(\textcolor{keywordtype}{float}\ alpha,\textcolor{keywordtype}{float}\ beta)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ alpha=d2r(alpha);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ beta=d2r(beta);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ vec4(cos(alpha)*cos(beta),cos(alpha)*sin(beta),sin(alpha),0.0f);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00056}00056\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00058}00058\ \ \ \ \ vec4\ Sphere::computeFaceNormal(vector<vec4>\ \&face)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ vec3\ a=vec3(face[1]-\/face[0]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ vec3\ b=vec3(face[2]-\/face[0]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ normalize(vec4(cross(b,a),0.0f));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00063}00063\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00065}00065\ \ \ \ \ \textcolor{keywordtype}{void}\ Sphere::generateSphereFace(vector<vec4>\ \&vertices,\ vector<vec4>\ \&vertexNormals,\ vec4\ \&faceNormal,\textcolor{keywordtype}{float}\ r,\textcolor{keywordtype}{float}\ alpha,\textcolor{keywordtype}{float}\ beta,\textcolor{keywordtype}{float}\ step\_alpha,\textcolor{keywordtype}{float}\ step\_beta)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.clear();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.clear();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(generateSpherePoint(r,alpha,beta));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(generateSpherePoint(r,alpha+step\_alpha,beta));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(generateSpherePoint(r,alpha+step\_alpha,beta+step\_beta));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(generateSpherePoint(r,alpha,beta+step\_beta));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ faceNormal=computeFaceNormal(vertices);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.push\_back(computeVertexNormal(alpha,beta));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.push\_back(computeVertexNormal(alpha+step\_alpha,beta));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.push\_back(computeVertexNormal(alpha+step\_alpha,beta+step\_beta));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.push\_back(computeVertexNormal(alpha,beta+step\_beta));}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00080}00080\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00084}00084\ \ \ \ \ \textcolor{keywordtype}{void}\ Sphere::buildSphere(\textcolor{keywordtype}{float}\ r,\textcolor{keywordtype}{float}\ mainDivs,\textcolor{keywordtype}{float}\ tubeDivs)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ vector<vec4>\ face;}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00086}00086\ \ \ \ \ \ \ \ \ vector<vec4>\ faceVertexNormals;}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00087}00087\ \ \ \ \ \ \ \ \ vec4\ normal;}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00088}00088\ \ \ \ \ \ \ \ \ vec4\ white\ =\ vec4(1,1,1,1);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00090}00090\ \ \ \ \ \ \ \ \ internalVertices.clear();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00091}00091\ \ \ \ \ \ \ \ \ internalFaceNormals.clear();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ internalVertexNormals.clear();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ internalColors.clear();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00095}00095\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ mult\_alpha=180.0f/tubeDivs;}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00096}00096\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ mult\_beta=360.0f/mainDivs;}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00097}00097\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ alpha=0;alpha<round(tubeDivs);alpha++)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ beta=0;beta<round(mainDivs);beta++)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ generateSphereFace(face,faceVertexNormals,normal,r,alpha*mult\_alpha-\/90.0f,beta*mult\_beta,mult\_alpha,\ mult\_beta);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[0]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[1]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[2]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00107}00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[0]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00108}00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[2]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00109}00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[3]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[0]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[1]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[2]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[0]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[2]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[3]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i=0;i<6;i++)\ internalFaceNormals.push\_back(normal);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalColors.push\_back(white);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalColors.push\_back(white);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalColors.push\_back(white);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00125}00125\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00126}00126\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00127}00127\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}=(\textcolor{keywordtype}{float}*)internalVertices.data();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00128}00128\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a8e0b0990fc1120129c51c4553aee66e6}{normals}}=(\textcolor{keywordtype}{float}*)internalFaceNormals.data();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00129}00129\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}=(\textcolor{keywordtype}{float}*)internalVertexNormals.data();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00130}00130\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a5c30e49f3a2383588914c0d0e769c32a}{texCoords}}=\doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}};}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00131}00131\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a486682db6c8c8e7dadfdcf6e3b246938}{colors}}=(\textcolor{keywordtype}{float}*)internalVertexNormals.data();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00132}00132\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a4f7493149136be14eb4ace52bc8e5466}{vertexCount}}=internalVertices.size();}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00133}00133\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00135}00135\ \ \ \ \ \textcolor{keywordtype}{void}\ Sphere::drawSolid(\textcolor{keywordtype}{bool}\ smooth)\ \{}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00136}00136\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00137}00137\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ VAO;}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00138}00138\ \ \ \ \ \ \ \ \ glGenVertexArrays(1,\ \&VAO);\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00139}00139\ \ \ \ \ \ \ \ \ glBindVertexArray(VAO);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00140}00140\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00141}00141\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ VBO[4];}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00142}00142\ \ \ \ \ \ \ \ \ glGenBuffers(4,\ VBO);\ \ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00143}00143\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00144}00144\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO[0]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ \doxymbox{\hyperlink{cube_8cpp_a3888b45ec53b8b62fa3fd04134056ef8}{vertSize}},\ vertices,\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ glVertexAttribPointer(0,\ 4,\ GL\_FLOAT,\ GL\_FALSE,\ 0,\ (\textcolor{keywordtype}{void}*)0);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00147}00147\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(0);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00149}00149\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO[1]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00150}00150\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ \doxymbox{\hyperlink{cube_8cpp_a5b6aeec01b6acc7f69fc97c8d8f1e865}{normSize}},\ smooth\ ?\ vertexNormals\ :\ normals,\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00151}00151\ \ \ \ \ \ \ \ \ glVertexAttribPointer(1,\ 4,\ GL\_FLOAT,\ GL\_FALSE,\ 0,\ (\textcolor{keywordtype}{void}*)0);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00152}00152\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(1);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00153}00153\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00154}00154\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO[2]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00155}00155\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ \doxymbox{\hyperlink{cube_8cpp_ae66ccf10f9d6659cc81d864dbd6a908c}{uvsSize}},\ texCoords,\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00156}00156\ \ \ \ \ \ \ \ \ glVertexAttribPointer(2,\ 2,\ GL\_FLOAT,\ GL\_FALSE,\ 0,\ (\textcolor{keywordtype}{void}*)0);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00157}00157\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(2);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00158}00158\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00159}00159\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO[3]);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00160}00160\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ \doxymbox{\hyperlink{cube_8cpp_a151f9daebe90a66f1a224e7e4ffccc93}{colSize}},\ colors,\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00161}00161\ \ \ \ \ \ \ \ \ glVertexAttribPointer(3,\ 4,\ GL\_FLOAT,\ GL\_FALSE,\ 0,\ (\textcolor{keywordtype}{void}*)0);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00162}00162\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(3);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00163}00163\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00164}00164\ \ \ \ \ \ \ \ \ glBindVertexArray(VAO);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00165}00165\ \ \ \ \ \ \ \ \ glDrawArrays(GL\_TRIANGLES,0,vertexCount);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00166}00166\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00167}00167\ \ \ \ \ \ \ \ \ glDisableVertexAttribArray(0);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ glDisableVertexAttribArray(1);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00169}00169\ \ \ \ \ \ \ \ \ glDisableVertexAttribArray(2);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ glDisableVertexAttribArray(3);}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00172}00172\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00173}00173\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00174}00174\ }
+\DoxyCodeLine{\Hypertarget{sphere_8cpp_source_l00175}00175\ \}}
+
+\end{DoxyCode}

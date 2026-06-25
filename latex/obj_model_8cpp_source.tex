@@ -1,0 +1,185 @@
+\doxysection{obj\+Model.\+cpp}
+\hypertarget{obj_model_8cpp_source}{}\label{obj_model_8cpp_source}\index{src/models/objModel.cpp@{src/models/objModel.cpp}}
+\doxymbox{\hyperlink{obj_model_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}models/objModel.h"{}}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}models/cube.h"{}}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <OpenGL/gl3.h>}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00005}00005\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_models}{Models}}\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00007}00007\ \ \ \ \ ObjModel::ObjModel(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00008}00008\ \ \ \ \ \ \ \ \ loadOBJ(path);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00009}00009\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00010}00010\ \ \ \ \ ObjModel::\string~ObjModel()\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00011}00011\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (VAO)\ glDeleteVertexArrays(1,\ \&VAO);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00012}00012\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (VBO[0])\ glDeleteVertexArrays(3,\ VBO);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00013}00013\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00015}00015\ \ \ \ \ \textcolor{keywordtype}{bool}\ ObjModel::loadOBJ(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00016}00016\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!path)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00018}00018\ \ \ \ \ \ \ \ \ FILE\ *file\ =\ fopen(path,\ \textcolor{stringliteral}{"{}r"{}});}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00019}00019\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (file\ ==\ NULL)\{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00020}00020\ \ \ \ \ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Impossible\ to\ open\ the\ file\ !\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00021}00021\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00022}00022\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00024}00024\ \ \ \ \ \ \ \ \ std::vector<u\_int>\ vertexIndices,\ uvIndices,\ normalIndices;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00025}00025\ \ \ \ \ \ \ \ \ std::vector<glm::vec3>\ temp\_vertices;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ std::vector<glm::vec3>\ temp\_normals;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ std::vector<glm::vec2>\ temp\_uvs;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ lineHeader[128];}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}(1)\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ read\ the\ first\ word\ of\ the\ line}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ res\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%s"{}},\ lineHeader);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (res\ ==\ EOF)\ \textcolor{keywordflow}{break};\ \textcolor{comment}{//\ EOF\ =\ End\ Of\ File.\ Quit\ the\ loop.}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ else\ :\ parse\ lineHeader}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}v"{}})\ ==\ 0)\{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec4\ vertex;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%f\ \%f\ \%f\ \%f\(\backslash\)n"{}},\ \&vertex.x,\ \&vertex.y,\ \&vertex.z,\ \&vertex.w);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ printf("{}Vertex[\%d]\ found!\(\backslash\)n"{},\ matches);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temp\_vertices.push\_back(vertex);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}vt"{}})\ ==\ 0)\{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00042}00042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec4\ uv;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%f\ \%f\ \%f\ \%f\(\backslash\)n"{}},\ \&uv.x,\ \&uv.y,\ \&uv.z,\ \&uv.w);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ printf("{}UV[\%d]\ found!\(\backslash\)n"{},\ matches);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temp\_uvs.push\_back(uv);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}vn"{}})\ ==\ 0)\{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec4\ normal;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%f\ \%f\ \%f\ \%f\(\backslash\)n"{}},\ \&normal.x,\ \&normal.y,\ \&normal.z,\ \&normal.w);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ printf("{}Normal[\%d]\ found!\(\backslash\)n"{},\ matches);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temp\_normals.push\_back(normal);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}f"{}})\ ==\ 0)\{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ u\_int\ vertexIndex[4],\ uvIndex[4],\ normalIndex[4];}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%d/\%d/\%d\ \%d/\%d/\%d\ \%d/\%d/\%d\ \%d/\%d/\%d\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&vertexIndex[0],\ \&uvIndex[0],\ \&normalIndex[0],}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&vertexIndex[1],\ \&uvIndex[1],\ \&normalIndex[1],}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&vertexIndex[2],\ \&uvIndex[2],\ \&normalIndex[2],}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&vertexIndex[3],\ \&uvIndex[3],\ \&normalIndex[3]}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )\ /\ 3;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 3)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Models::VertData\ verts[4];}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ matches;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ verts[i].position\ =\ temp\_vertices[vertexIndex[i]-\/1];}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ verts[i].normal\ =\ temp\_normals[normalIndex[i]-\/1];}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ verts[i].uv\ =\ temp\_uvs[uvIndex[i]-\/1];}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ verts[i].uv.y\ *=\ -\/1;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pushFace(verts[0],\ verts[1],\ verts[2]);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 4)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pushFace(verts[0],\ verts[2],\ verts[3]);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00077}00077\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00078}00078\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00080}00080\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00081}00081\ \ \ \ \ \textcolor{keywordtype}{void}\ ObjModel::pushVert(glm::vec3\ vert,\ glm::vec3\ normal,\ glm::vec2\ uv,\ glm::vec3\ tangent)\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00082}00082\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(vert);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00083}00083\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a8e0b0990fc1120129c51c4553aee66e6}{normals}}.push\_back(normal);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00084}00084\ \ \ \ \ \ \ \ \ tangents.push\_back(tangent);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ uvs.push\_back(uv);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00086}00086\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00087}00087\ \ \ \ \ \textcolor{keywordtype}{void}\ ObjModel::pushFace(}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00088}00088\ \ \ \ \ \ \ \ \ glm::vec3\ vert0,\ glm::vec3\ normal0,\ glm::vec2\ uv0,}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00089}00089\ \ \ \ \ \ \ \ \ glm::vec3\ vert1,\ glm::vec3\ normal1,\ glm::vec2\ uv1,}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00090}00090\ \ \ \ \ \ \ \ \ glm::vec3\ vert2,\ glm::vec3\ normal2,\ glm::vec2\ uv2}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00091}00091\ \ \ \ \ )\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ normal0\ =\ glm::normalize(normal0);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ normal1\ =\ glm::normalize(normal1);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00094}00094\ \ \ \ \ \ \ \ \ normal2\ =\ glm::normalize(normal2);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00096}00096\ \ \ \ \ \ \ \ \ glm::vec3\ edge0\ =\ vert1\ -\/\ vert0;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ glm::vec3\ edge1\ =\ vert2\ -\/\ vert1;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ glm::vec3\ edge2\ =\ vert0\ -\/\ vert2;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00100}00100\ \ \ \ \ \ \ \ \ glm::vec2\ delta0\ =\ uv1\ -\/\ uv0;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ glm::vec2\ delta1\ =\ uv2\ -\/\ uv1;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ glm::vec2\ delta2\ =\ uv0\ -\/\ uv2;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ r1\ =\ 1.0f\ /\ (delta0.y\ *\ delta2.x\ -\/\ delta0.x\ *\ delta2.y);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ r2\ =\ 1.0f\ /\ (delta1.y\ *\ delta0.x\ -\/\ delta1.x\ *\ delta0.y);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00106}00106\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ r3\ =\ 1.0f\ /\ (delta2.y\ *\ delta1.x\ -\/\ delta2.x\ *\ delta1.y);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00108}00108\ \ \ \ \ \ \ \ \ glm::vec3\ tangent0\ =\ (edge2\ *\ delta0.y\ -\/\ edge0\ *\ delta2.y)\ *\ r1;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00109}00109\ \ \ \ \ \ \ \ \ glm::vec3\ tangent1\ =\ (edge0\ *\ delta1.y\ -\/\ edge1\ *\ delta0.y)\ *\ r2;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00110}00110\ \ \ \ \ \ \ \ \ glm::vec3\ tangent2\ =\ (edge1\ *\ delta2.y\ -\/\ edge2\ *\ delta1.y)\ *\ r3;}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00112}00112\ \ \ \ \ \ \ \ \ tangent0\ =\ glm::normalize(tangent0\ -\/\ normal0\ *\ glm::dot(normal0,\ tangent0));}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ tangent1\ =\ glm::normalize(tangent1\ -\/\ normal1\ *\ glm::dot(normal1,\ tangent1));}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00114}00114\ \ \ \ \ \ \ \ \ tangent2\ =\ glm::normalize(tangent2\ -\/\ normal2\ *\ glm::dot(normal2,\ tangent2));}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ pushVert(vert0,\ normal0,\ uv0,\ tangent0);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ pushVert(vert1,\ normal1,\ uv1,\ tangent1);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00118}00118\ \ \ \ \ \ \ \ \ pushVert(vert2,\ normal2,\ uv2,\ tangent2);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00119}00119\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00120}00120\ \ \ \ \ \textcolor{keywordtype}{void}\ ObjModel::pushFace(VertData\ vert0,\ VertData\ vert1,\ VertData\ vert2)\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ pushFace(}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ vert0.position,\ vert0.normal,\ vert0.uv,}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ vert1.position,\ vert1.normal,\ vert1.uv,}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ vert2.position,\ vert2.normal,\ vert2.uv}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00125}00125\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00126}00126\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00127}00127\ \ \ \ \ \textcolor{keywordtype}{void}\ ObjModel::flushModel()\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00128}00128\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.clear();}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00129}00129\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a8e0b0990fc1120129c51c4553aee66e6}{normals}}.clear();}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00130}00130\ \ \ \ \ \ \ \ \ uvs.clear();}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00131}00131\ \ \ \ \ \ \ \ \ tangents.clear();}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00132}00132\ \ \ \ \ \ \ \ \ bindModel();}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00133}00133\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00136}00136\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00137}00137\ \ \ \ \ \textcolor{keywordtype}{void}\ ObjModel::bindModel()\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00138}00138\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!VAO)\ glGenVertexArrays(1,\ \&VAO);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00139}00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!VBO[0])\ glGenBuffers(4,\ VBO);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00140}00140\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00141}00141\ \ \ \ \ \ \ \ \ glBindVertexArray(VAO);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00143}00143\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(0);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00144}00144\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(1);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(2);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(3);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00147}00147\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00148}00148\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO[0]);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00149}00149\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.size()\ *\ \textcolor{keyword}{sizeof}(glm::vec3),\ \&vertices[0],\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00150}00150\ \ \ \ \ \ \ \ \ glVertexAttribPointer(0,\ 3,\ GL\_FLOAT,\ GL\_FALSE,\ 0,\ (\textcolor{keywordtype}{void}*)0);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00151}00151\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00152}00152\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO[1]);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00153}00153\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a8e0b0990fc1120129c51c4553aee66e6}{normals}}.size()\ *\ \textcolor{keyword}{sizeof}(glm::vec3),\ \&normals[0],\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00154}00154\ \ \ \ \ \ \ \ \ glVertexAttribPointer(1,\ 3,\ GL\_FLOAT,\ GL\_FALSE,\ 0,\ (\textcolor{keywordtype}{void}*)0);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00155}00155\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00156}00156\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO[2]);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00157}00157\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ uvs.size()\ *\ \textcolor{keyword}{sizeof}(glm::vec2),\ \&uvs[0],\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00158}00158\ \ \ \ \ \ \ \ \ glVertexAttribPointer(2,\ 2,\ GL\_FLOAT,\ GL\_FALSE,\ 0,\ (\textcolor{keywordtype}{void}*)0);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00159}00159\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00160}00160\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO[3]);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00161}00161\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ tangents.size()\ *\ \textcolor{keyword}{sizeof}(glm::vec3),\ \&tangents[0],\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00162}00162\ \ \ \ \ \ \ \ \ glVertexAttribPointer(3,\ 3,\ GL\_FLOAT,\ GL\_FALSE,\ 0,\ (\textcolor{keywordtype}{void}*)0);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00163}00163\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00164}00164\ \ \ \ \ \textcolor{keywordtype}{void}\ ObjModel::drawSolid(\textcolor{keywordtype}{bool}\ smooth)\ \{}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00165}00165\ \ \ \ \ \ \ \ \ glBindVertexArray(VAO);}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00166}00166\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00167}00167\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glEnableVertexAttribArray(0);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glEnableVertexAttribArray(1);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00169}00169\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glEnableVertexAttribArray(2);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glEnableVertexAttribArray(3);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00171}00171\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00172}00172\ \ \ \ \ \ \ \ \ glDrawArrays(GL\_TRIANGLES,0,\doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.size());}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00173}00173\ }
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00174}00174\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glDisableVertexAttribArray(0);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00175}00175\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glDisableVertexAttribArray(1);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00176}00176\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glDisableVertexAttribArray(2);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00177}00177\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glDisableVertexAttribArray(3);}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00178}00178\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{obj_model_8cpp_source_l00179}00179\ \}}
+
+\end{DoxyCode}

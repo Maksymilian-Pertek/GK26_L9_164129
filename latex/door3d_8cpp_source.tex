@@ -1,0 +1,131 @@
+\doxysection{door3d.\+cpp}
+\hypertarget{door3d_8cpp_source}{}\label{door3d_8cpp_source}\index{src/rooms/door3d.cpp@{src/rooms/door3d.cpp}}
+\doxymbox{\hyperlink{door3d_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}rooms/door3d.h"{}}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}models/objModel.h"{}}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}materials.h"{}}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}inputs.h"{}}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}main\_file.h"{}}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <glm/gtc/matrix\_transform.hpp>}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00009}\doxymbox{\hyperlink{door3d_8cpp_aac83fea923b8c1787015a406f5cfab9a}{00009}}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{door3d_8cpp_aac83fea923b8c1787015a406f5cfab9a}{door\_opening\_damp}}\ =\ 5.0f;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00010}\doxymbox{\hyperlink{door3d_8cpp_a845d32725a657535129f28799c65375f}{00010}}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{door3d_8cpp_a845d32725a657535129f28799c65375f}{door\_collision\_treshold}}\ =\ 0.33f;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00011}\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{00011}}\ \textcolor{keyword}{const}\ glm::vec3\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}\ =\ glm::vec3(1.4f,\ 1.12f,\ 0.2f);}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00012}\doxymbox{\hyperlink{door3d_8cpp_aa0d7d8cc1117606c96931e1e22d85f9b}{00012}}\ Models::ObjModel\ *\doxymbox{\hyperlink{door3d_8cpp_aa0d7d8cc1117606c96931e1e22d85f9b}{door\_frame\_mesh}}\ =\ \textcolor{keyword}{new}\ Models::ObjModel(\textcolor{stringliteral}{"{}models/door\_frame.obj"{}});}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00013}\doxymbox{\hyperlink{door3d_8cpp_ac50cfec693b4a17566f0b4d64ec79b97}{00013}}\ Models::ObjModel\ *\doxymbox{\hyperlink{door3d_8cpp_ac50cfec693b4a17566f0b4d64ec79b97}{door\_mesh}}\ =\ \textcolor{keyword}{new}\ Models::ObjModel(\textcolor{stringliteral}{"{}models/door.obj"{}});}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00014}\doxymbox{\hyperlink{door3d_8cpp_a645ee77a61649291dce4e26b18ae81c2}{00014}}\ Material\ *\doxymbox{\hyperlink{door3d_8cpp_a645ee77a61649291dce4e26b18ae81c2}{door\_material}};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00016}00016\ \textcolor{keywordtype}{void}\ Door3D::initDoor3D()\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00017}00017\ \ \ \ \ \doxymbox{\hyperlink{door3d_8cpp_aa0d7d8cc1117606c96931e1e22d85f9b}{door\_frame\_mesh}}-\/>bindModel();}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00018}00018\ \ \ \ \ \doxymbox{\hyperlink{door3d_8cpp_ac50cfec693b4a17566f0b4d64ec79b97}{door\_mesh}}-\/>bindModel();}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00019}00019\ \ \ \ \ \doxymbox{\hyperlink{door3d_8cpp_a645ee77a61649291dce4e26b18ae81c2}{door\_material}}\ =\ \doxymbox{\hyperlink{materials_8cpp_ad85f19bcfa435b46441618342f872a11}{getMaterial}}(\textcolor{stringliteral}{"{}materials/door.mat"{}});}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00020}00020\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00022}00022\ Door3D::Door3D(\textcolor{keywordtype}{float}\ open)\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00023}00023\ \ \ \ \ name\ =\ \textcolor{stringliteral}{"{}door\_frame"{}};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00024}00024\ \ \ \ \ is\_player\_in\_range\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00025}00025\ \ \ \ \ open\_progress\ =\ open\_target\ =\ open;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00027}00027\ \ \ \ \ material\ =\ \doxymbox{\hyperlink{door3d_8cpp_a645ee77a61649291dce4e26b18ae81c2}{door\_material}};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00028}00028\ \ \ \ \ model\ =\ \doxymbox{\hyperlink{door3d_8cpp_aa0d7d8cc1117606c96931e1e22d85f9b}{door\_frame\_mesh}};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00030}00030\ \ \ \ \ collisions.push\_back(\textcolor{keyword}{new}\ WallCollision3D(}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ glm::vec3(-\/\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.x,\ 0.0f,\ -\/\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.z)\ /\ 2.0f,}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ glm::vec3(0.0f,\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.y,\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.z)}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00033}00033\ \ \ \ \ ));}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00034}00034\ \ \ \ \ collisions.push\_back(\textcolor{keyword}{new}\ WallCollision3D(}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ glm::vec3(\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.x,\ 0.0f,\ -\/\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.z)\ /\ 2.0f,}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ glm::vec3(0.0f,\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.y,\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.z)}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00037}00037\ \ \ \ \ ));}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00039}00039\ \ \ \ \ door\ =\ \textcolor{keyword}{new}\ Model3D();}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00040}00040\ \ \ \ \ door-\/>name\ =\ \textcolor{stringliteral}{"{}door"{}};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00041}00041\ \ \ \ \ door-\/>material\ =\ material;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00042}00042\ \ \ \ \ door-\/>model\ =\ \doxymbox{\hyperlink{door3d_8cpp_ac50cfec693b4a17566f0b4d64ec79b97}{door\_mesh}};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00044}00044\ \ \ \ \ glm::vec3\ door\_offset\ =\ glm::vec3(\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.x,\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.y,\ 0.0f)\ /\ 2.0f;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00045}00045\ \ \ \ \ door-\/>M\ =\ glm::translate(I,\ -\/door\_offset);}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00046}00046\ \ \ \ \ door-\/>setParent(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00047}00047\ \ \ \ \ update\_door\_progress();}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00049}00049\ \ \ \ \ door-\/>collisions.push\_back(\textcolor{keyword}{new}\ WallCollision3D(}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ glm::vec3(0.0f,\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.y,\ 0.0f),}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ glm::vec3(-\/\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.x,\ -\/\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.y,\ 0.0f)}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00052}00052\ \ \ \ \ ));}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00053}00053\ \ \ \ \ door-\/>has\_collision\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00054}00054\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00056}00056\ \textcolor{keywordtype}{void}\ Door3D::update\_door\_progress()\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00057}00057\ \ \ \ \ glm::mat4\ pivot\ =\ glm::translate(I,}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ glm::vec3(\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.x,\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.y,\ 0.0f)\ /\ 2.0f}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00059}00059\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00061}00061\ \ \ \ \ glm::mat4\ animation\ =\ glm::rotate(I,}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ glm::radians(90.0f\ *\ open\_progress),}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ glm::vec3(0.0f,\ 1.0f,\ 0.0f)}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00064}00064\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00066}00066\ \ \ \ \ door-\/>transform.set\_mat(pivot\ *\ animation);}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00067}00067\ \ \ \ \ door-\/>has\_collision\ =\ std::abs(open\_target\ -\/\ open\_progress)\ <=\ \doxymbox{\hyperlink{door3d_8cpp_a845d32725a657535129f28799c65375f}{door\_collision\_treshold}};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00068}00068\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00069}00069\ \textcolor{keywordtype}{bool}\ Door3D::recalcuate\_player\_distance()\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00070}00070\ \ \ \ \ player\_pos\ =\ \doxymbox{\hyperlink{main__file_8cpp_a08d48e49993e8e5875bf1d14da21f4c8}{player}}-\/>getGlobalTransform()[3];}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00071}00071\ \ \ \ \ player\_pos\ =\ toLocal(player\_pos);}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00072}00072\ \ \ \ \ \textcolor{keywordtype}{bool}\ player\_in\_range\ =\ glm::distance(player\_pos,}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ glm::vec3(0.0f,\ \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}}.y\ /\ 2.0f,\ 0.0f)}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00074}00074\ \ \ \ \ )\ <=\ glm::length(\doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\_size}})\ *\ 1.414f;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00075}00075\ \ \ \ \ \textcolor{keywordtype}{bool}\ result\ =\ is\_player\_in\_range\ !=\ player\_in\_range;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00076}00076\ \ \ \ \ is\_player\_in\_range\ =\ player\_in\_range;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00077}00077\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00078}00078\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00080}00080\ \textcolor{keywordtype}{void}\ Door3D::open()\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00081}00081\ \ \ \ \ \textcolor{keywordflow}{if}\ (is\_locked)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00082}00082\ \ \ \ \ open\_target\ =\ player\_pos.z\ <\ 0.0f\ ?\ 1.0f\ :\ -\/1.0f;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00083}00083\ \ \ \ \ \textcolor{keywordflow}{if}\ (opened\_callback)\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00084}00084\ \ \ \ \ \ \ \ \ opened\_callback(index);}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ opened\_callback\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00086}00086\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00087}00087\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00088}00088\ \textcolor{keywordtype}{void}\ Door3D::shut()\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00089}00089\ \ \ \ \ open\_progress\ =\ open\_target\ =\ 0.0f;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00090}00090\ \ \ \ \ update\_door\_progress();}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00091}00091\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00092}00092\ \textcolor{keywordtype}{void}\ Door3D::close()\ \{\ open\_target\ =\ 0.0f;\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00093}00093\ \textcolor{keywordtype}{bool}\ Door3D::is\_open()\ \{\ \textcolor{keywordflow}{return}\ open\_target\ !=\ 0.0f;\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00095}00095\ \textcolor{keywordtype}{void}\ Door3D::process(\textcolor{keywordtype}{double}\ delta\_time)\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00096}00096\ \ \ \ \ \textcolor{keywordflow}{if}\ (open\_target\ !=\ open\_progress)\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ open\_progress\ =\ exp\_lerp(}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ open\_progress,}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ open\_target,}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00100}00100\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{door3d_8cpp_aac83fea923b8c1787015a406f5cfab9a}{door\_opening\_damp}}\ *\ delta\_time}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ update\_door\_progress();}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00103}00103\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00104}00104\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00105}00105\ \ \ \ \ ;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00106}00106\ \ \ \ \ \textcolor{keywordflow}{if}\ (!recalcuate\_player\_distance())\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00107}00107\ \ \ \ \ \textcolor{keywordflow}{if}\ (!holding\_open\_key)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00108}00108\ \ \ \ \ \textcolor{keywordflow}{if}\ (!is\_player\_in\_range)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00109}00109\ \ \ \ \ open();}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00110}00110\ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00112}00112\ \textcolor{keywordtype}{bool}\ Door3D::handleInput(\textcolor{keywordtype}{int}\ key,\ \textcolor{keywordtype}{int}\ scancode,\ \textcolor{keywordtype}{int}\ action,\ \textcolor{keywordtype}{int}\ mods)\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00113}00113\ \ \ \ \ \textcolor{keywordflow}{switch}\ (key)\ \{}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00114}00114\ \ \ \ \ \textcolor{keywordflow}{case}\ GLFW\_KEY\_E:}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00115}00115\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ pressed\ =\ action\ !=\ GLFW\_RELEASE;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (holding\_open\_key\ ==\ pressed)\ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00118}00118\ \ \ \ \ \ \ \ \ holding\_open\_key\ =\ pressed;}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!holding\_open\_key)\ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!is\_player\_in\_range)\ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (is\_open())\ close();\ \textcolor{keywordflow}{else}\ open();}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00123}00123\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00124}00124\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{door3d_8cpp_source_l00125}00125\ \}}
+
+\end{DoxyCode}

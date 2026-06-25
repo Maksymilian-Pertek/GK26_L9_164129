@@ -60,7 +60,7 @@ void next_room(size_t next_index) {
 	Door3D *door = doors[last_index];
 	if (door) {
 		door->is_locked = true;
-		door->shut();
+		door->close();
 	}
 
 	door = doors[room_index];
@@ -262,7 +262,6 @@ void process(float delta_time) {
 	// printf("FPS: %f\n", 1.0f/delta_time);
 	if (queued_room) next_room(queued_room);
 	if (root) root->propagateProcess(delta_time);
-	if (camera) V = glm::inverse(camera->getGlobalTransform());
 }
 
 //Procedury rysujące
@@ -324,6 +323,7 @@ void drawScene(GLFWwindow* window) {
 	
 	// macierze, View oraz Perspective
 	root->propagateGlobalTransform();
+	if (camera) V = glm::inverse(camera->getCachedGlobalTransform());
 	for (size_t i = 0; i < worldShaders.size(); i++) {
 		Shader *shader = worldShaders[i]; shader->use();
 		glUniformMatrix4fv(shader->u("P"), 1, false, glm::value_ptr(P));
@@ -457,12 +457,13 @@ int main(void)
 		glfwSwapBuffers(window);
 		glfwPollEvents(); //Wykonaj procedury callback w zalezności od zdarzeń jakie zaszły.
 
-		printQuery("Opaque Pass", opaqueQuery);
-		Light3D::QueryLights();
+// Print Queries
+		// printQuery("Opaque Pass", opaqueQuery);
+		// Light3D::QueryLights();
 
-		printQuery("SSAO mask", maskQuery);
-		printQuery("SSAO draw", ssaoQuery);
-		printf("\n");
+		// printQuery("SSAO mask", maskQuery);
+		// printQuery("SSAO draw", ssaoQuery);
+		// printf("\n");
 	}
 
 

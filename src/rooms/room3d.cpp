@@ -109,8 +109,10 @@ void Room3D::AddLight(bool shadows, glm::vec3 pos, glm::vec4 color) {
     Light3D *light = new Light3D(shadows);
     light->transform.set_position(pos);
     light->light_color = color;
-    light->drawShadowMap(true);
+    light->getProjections();
     light->setParent(this);
+    light->cacheGlobalTransform(light->getGlobalTransform());
+    light->drawShadowMap(true);
 }
 
 void Room3D::ReadRoom3D(FILE *file) {
@@ -327,7 +329,6 @@ while (segments) {
             glm::vec3(0.0f, rotation + (float)(rand() % 91) - 45.0f, 180.0f),
             glm::vec3(0.0125f, 0.0125f, 0.0125f)
         );
-        printf("Skull spanwed!\n");
     }
 
     switch (turn) {

@@ -71,6 +71,7 @@ public:
 
 
     virtual glm::mat4 getGlobalTransform();
+    virtual glm::mat4 getCachedGlobalTransform();
     virtual void setGlobalTransform(glm::mat4 transform);
 
     virtual glm::mat4 toLocal(glm::mat4 local);
@@ -85,16 +86,16 @@ public:
     void setParent(Node3D *new_parent, bool keep_transform = true);
     
 
+    void propagateProcess(double delta_time);
 
     void propagateGlobalTransform(glm::mat4 to_global = I);
-    void propagateProcess(double delta_time);
+    virtual void cacheGlobalTransform(glm::mat4 to_global);
 
     bool propagateCollision(glm::vec3 bottom_s, glm::vec3 top_s, float radius, glm::vec3 &move);
     bool propagateInput(int key, int scancode, int action, int mods, bool consumed = false);
     bool propagateMouseDelta(double xdelta, double ydelta, bool consumed = false);
 
 protected:
-    virtual void cacheGlobalTransform(glm::mat4 to_global);
     virtual void process(double delta_time);
 
     virtual bool CollideCylinder(glm::vec3 bottom_s, glm::vec3 top_s, float radius, glm::vec3 &move);

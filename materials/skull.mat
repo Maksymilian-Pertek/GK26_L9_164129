@@ -9,3 +9,7 @@ float 4 emissionColor 1.0/1.0/0.0/1.0
 sampler emissionMap textures/skull_emission.png
 
 sampler materialMap textures/black.png
+
+float 1 roughness 1.0
+float 1 metallic 0.0
+float 1 specular 0.33

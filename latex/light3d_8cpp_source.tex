@@ -1,0 +1,182 @@
+\doxysection{light3d.\+cpp}
+\hypertarget{light3d_8cpp_source}{}\label{light3d_8cpp_source}\index{src/nodes/light3d.cpp@{src/nodes/light3d.cpp}}
+\doxymbox{\hyperlink{light3d_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}nodes/light3d.h"{}}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}nodes/model3d.h"{}}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}main\_file.h"{}}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <glm/gtc/type\_ptr.hpp>}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00010}\doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{00010}}\ Shader\ *\doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{lightShader}};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00011}\doxymbox{\hyperlink{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}{00011}}\ Shader\ *\doxymbox{\hyperlink{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}{shadowShader}};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00012}00012\ std::vector<Light3D*>\ Light3D::lights;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00014}\doxymbox{\hyperlink{light3d_8cpp_accdf46192574316fe35ccdd5e5a4b7cf}{00014}}\ glm::mat4\ \doxymbox{\hyperlink{light3d_8cpp_accdf46192574316fe35ccdd5e5a4b7cf}{directions}}[6]\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00015}00015\ \ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 1.0,\ \ 0.0,\ \ 0.0),\ glm::vec3(0.0,\ -\/1.0,\ \ 0.0)),}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00016}00016\ \ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(-\/1.0,\ \ 0.0,\ \ 0.0),\ glm::vec3(0.0,\ -\/1.0,\ \ 0.0)),}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00017}00017\ \ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 0.0,\ \ 1.0,\ \ 0.0),\ glm::vec3(0.0,\ \ 0.0,\ \ 1.0)),}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00018}00018\ \ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 0.0,\ -\/1.0,\ \ 0.0),\ glm::vec3(0.0,\ \ 0.0,\ -\/1.0)),}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00019}00019\ \ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 0.0,\ \ 0.0,\ \ 1.0),\ glm::vec3(0.0,\ -\/1.0,\ \ 0.0)),}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00020}00020\ \ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 0.0,\ \ 0.0,\ -\/1.0),\ glm::vec3(0.0,\ -\/1.0,\ \ 0.0))}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00021}00021\ \};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00022}00022\ \textcolor{keywordtype}{void}\ Light3D::getProjections()\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordtype}{float}\ range\ =\ SHADOW\_MAX\_RANGE\ *\ light\_color.a;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00024}00024\ \ \ \ \ \textcolor{keywordtype}{float}\ ratios[3]\ =\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00025}00025\ \ \ \ \ \ \ \ \ light\_extent.x\ /\ light\_extent.y,}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ light\_extent.x\ /\ light\_extent.z,}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ light\_extent.z\ /\ light\_extent.y}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00028}00028\ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00029}00029\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ 6;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ j\ =\ i\ >>\ 1;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ ratio\ =\ ratios[j];}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ ext\ =\ light\_extent[j];}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ projections[i]\ =\ glm::perspective(}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ glm::radians(90.0f),\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ ratio,\ 0.01f,\ range\ +\ ext}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00037}00037\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00038}00038\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00040}\doxymbox{\hyperlink{light3d_8cpp_a224ee0f0b251e1e016c753c49997bb10}{00040}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{light3d_8cpp_a224ee0f0b251e1e016c753c49997bb10}{initLights}}()\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00041}00041\ \ \ \ \ \doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{lightShader}}\ =\ \doxymbox{\hyperlink{shaderprogram_8cpp_a5add2276075ba7b97deb7ae5f681a764}{getShader}}(\textcolor{stringliteral}{"{}shaders/light.sp"{}});}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00042}00042\ \ \ \ \ \doxymbox{\hyperlink{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}{shadowShader}}\ =\ \doxymbox{\hyperlink{shaderprogram_8cpp_a5add2276075ba7b97deb7ae5f681a764}{getShader}}(\textcolor{stringliteral}{"{}shaders/shadow.sp"{}});}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00043}00043\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00047}00047\ Light3D::Light3D(\textcolor{keywordtype}{bool}\ shadows)\ :\ has\_shadows(shadows)\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00048}00048\ \ \ \ \ name\ =\ \textcolor{stringliteral}{"{}light"{}};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00049}00049\ \ \ \ \ lights.push\_back(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00050}00050\ \ \ \ \ glGenQueries(1,\ \&shadowQuery);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00051}00051\ \ \ \ \ glGenQueries(1,\ \&lightQuery);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{keywordflow}{if}\ (!has\_shadows)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00054}00054\ \ \ \ \ glGenTextures(1,\ \&depth);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00055}00055\ \ \ \ \ glBindTexture(GL\_TEXTURE\_CUBE\_MAP,\ depth);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00056}00056\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_CUBE\_MAP,\ GL\_TEXTURE\_MAG\_FILTER,\ GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00057}00057\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_CUBE\_MAP,\ GL\_TEXTURE\_MIN\_FILTER,\ GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00058}00058\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_CUBE\_MAP,\ GL\_TEXTURE\_WRAP\_S,\ GL\_CLAMP\_TO\_EDGE);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00059}00059\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_CUBE\_MAP,\ GL\_TEXTURE\_WRAP\_T,\ GL\_CLAMP\_TO\_EDGE);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00060}00060\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_CUBE\_MAP,\ GL\_TEXTURE\_WRAP\_R,\ GL\_CLAMP\_TO\_EDGE);\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00061}00061\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 6;\ ++i)\ glTexImage2D(}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ GL\_TEXTURE\_CUBE\_MAP\_POSITIVE\_X\ +\ i,\ 0,\ GL\_DEPTH\_COMPONENT,\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ SHADOW\_MAP\_RESOLUTION,\ SHADOW\_MAP\_RESOLUTION,\ 0,}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ GL\_DEPTH\_COMPONENT,\ GL\_FLOAT,\ NULL}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00065}00065\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00067}00067\ \ \ \ \ glGenFramebuffers(1,\ \&buffer);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00068}00068\ \ \ \ \ glBindFramebuffer(GL\_FRAMEBUFFER,\ buffer);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00069}00069\ \ \ \ \ glFramebufferTexture(GL\_FRAMEBUFFER,\ GL\_DEPTH\_ATTACHMENT,\ depth,\ 0);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00070}00070\ \ \ \ \ glDrawBuffer(GL\_NONE);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00071}00071\ \ \ \ \ glReadBuffer(GL\_NONE);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00073}00073\ \ \ \ \ getProjections();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00074}00074\ \ \ \ \ drawShadowMap();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00075}00075\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00076}00076\ Light3D::\string~Light3D()\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00077}00077\ \ \ \ \ lights.erase(}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00078}00078\ \ \ \ \ std::remove(}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ lights.begin(),}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ lights.end(),}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00081}00081\ \ \ \ \ \ \ \ \ \textcolor{keyword}{this}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00082}00082\ \ \ \ \ ),\ lights.end());}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{if}\ (!has\_shadows)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00085}00085\ \ \ \ \ glDeleteTextures(1,\ \&depth);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00086}00086\ \ \ \ \ glDeleteFramebuffers(1,\ \&buffer);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00087}00087\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00091}00091\ \textcolor{keywordtype}{void}\ Light3D::RenderLights()\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00092}00092\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ count\ =\ lights.size();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00094}00094\ \ \ \ \ \ \ \ \ lights[i]-\/>drawLight();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00095}00095\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00096}00096\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00097}00097\ \textcolor{keywordtype}{void}\ Light3D::drawLight()\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00098}00098\ \ \ \ \ \textcolor{keywordflow}{if}\ (has\_shadows\ \&\&\ !drawn\_shadows)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00099}00099\ \ \ \ \ glm::vec3\ world\_pos\ =\ glm::vec3(global[3]);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00100}00100\ \ \ \ \ glBeginQuery(GL\_TIME\_ELAPSED,\ lightQuery);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00101}00101\ \ \ \ \ glm::vec3\ view\_pos\ =\ \doxymbox{\hyperlink{main__file_8cpp_a6801fa81df175076c1ed8bc7032ba764}{V}}\ *\ glm::vec4(world\_pos,\ 1.0);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00102}00102\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00103}00103\ \ \ \ \ \doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{lightShader}}-\/>use();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00104}00104\ \ \ \ \ glActiveTexture(GL\_TEXTURE5);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00105}00105\ \ \ \ \ glBindTexture(GL\_TEXTURE\_CUBE\_MAP,\ depth);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00106}00106\ \ \ \ \ glUniform1i(\doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{lightShader}}-\/>u(\textcolor{stringliteral}{"{}shadowMap"{}}),\ 5);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00107}00107\ \ \ \ \ \textcolor{keywordtype}{float}\ shadow\_range\ =\ SHADOW\_MAX\_RANGE\ *\ light\_color.a;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00108}00108\ \ \ \ \ glUniform1f(\doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{lightShader}}-\/>u(\textcolor{stringliteral}{"{}far\_plane"{}}),\ shadow\_range);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00109}00109\ \ \ \ \ glUniform1i(\doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{lightShader}}-\/>u(\textcolor{stringliteral}{"{}draw\_shadows"{}}),\ has\_shadows);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00110}00110\ \ \ \ \ \textcolor{comment}{//\ glUniformMatrix4fv(lightShader-\/>u("{}M"{}),\ 1,\ false,\ glm::value\_ptr(M));}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00111}00111\ \ \ \ \ glUniform3fv(\doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{lightShader}}-\/>u(\textcolor{stringliteral}{"{}lightPos"{}}),\ 1,\ glm::value\_ptr(world\_pos));}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00112}00112\ \ \ \ \ \textcolor{comment}{//\ glUniform3fv(lightShader-\/>u("{}lightExtent"{}),\ 1,\ glm::value\_ptr(light\_extent));}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00113}00113\ \ \ \ \ glUniform4fv(\doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{lightShader}}-\/>u(\textcolor{stringliteral}{"{}lightColor"{}}),\ 1,\ glm::value\_ptr(light\_color));}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00114}00114\ \ \ \ \ glDrawArrays(GL\_TRIANGLES,\ 0,\ 3);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00115}00115\ \ \ \ \ glEndQuery(GL\_TIME\_ELAPSED);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00116}00116\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00118}\doxymbox{\hyperlink{light3d_8cpp_abc9dba64b8cf01894f94d04e9688c4ef}{00118}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{light3d_8cpp_abc9dba64b8cf01894f94d04e9688c4ef}{force\_all\_shadows}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00119}\doxymbox{\hyperlink{light3d_8cpp_a5d4399d0a9eb8ccf929ffe87ae13f410}{00119}}\ \textcolor{preprocessor}{\#define\ shadow\_budget\ 4}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00120}\doxymbox{\hyperlink{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb}{00120}}\ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb}{shadow\_index}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00121}00121\ \textcolor{keywordtype}{void}\ Light3D::RedrawShadows()\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00122}00122\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ count\ =\ lights.size();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00123}00123\ \ \ \ \ \textcolor{keywordflow}{if}\ (count\ ==\ 0)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00124}00124\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00125}00125\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{light3d_8cpp_abc9dba64b8cf01894f94d04e9688c4ef}{force\_all\_shadows}})\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00126}00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00127}00127\ \ \ \ \ \ \ \ \ \ \ \ \ lights[i]-\/>drawShadowMap(\textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00128}00128\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00129}00129\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00130}00130\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00131}00131\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ \doxymbox{\hyperlink{light3d_8cpp_a5d4399d0a9eb8ccf929ffe87ae13f410}{shadow\_budget}};\ )\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00132}00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lights[\doxymbox{\hyperlink{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb}{shadow\_index}}++]-\/>drawShadowMap())\ i++;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00133}00133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb}{shadow\_index}}\ >=\ count)\ \textcolor{keywordflow}{goto}\ reset\_index;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00134}00134\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00135}00135\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb}{shadow\_index}}\ <\ count)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00136}00136\ reset\_index:\ \doxymbox{\hyperlink{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb}{shadow\_index}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00137}00137\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00138}00138\ \textcolor{keywordtype}{bool}\ Light3D::drawShadowMap(\textcolor{keywordtype}{bool}\ force)\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00139}00139\ \ \ \ \ \textcolor{keywordflow}{if}\ (!has\_shadows)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00140}00140\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00141}00141\ \ \ \ \ glm::vec3\ world\_pos\ =\ glm::vec3(global[3]);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00142}00142\ \ \ \ \ \textcolor{keywordtype}{float}\ range\ =\ SHADOW\_MAX\_RANGE\ *\ light\_color.a;}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00144}00144\ \ \ \ \ \textcolor{keywordflow}{if}\ (!force)\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ glm::vec3\ player\_pos\ =\ \doxymbox{\hyperlink{main__file_8cpp_a08d48e49993e8e5875bf1d14da21f4c8}{player}}-\/>transform.get\_position();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (glm::distance(world\_pos,\ player\_pos)\ >\ range)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00147}00147\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00149}00149\ \ \ \ \ glBeginQuery(GL\_TIME\_ELAPSED,\ shadowQuery);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00150}00150\ \ \ \ \ glBindFramebuffer(GL\_FRAMEBUFFER,\ buffer);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00151}00151\ \ \ \ \ glViewport(0,\ 0,\ SHADOW\_MAP\_RESOLUTION,\ SHADOW\_MAP\_RESOLUTION);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00152}00152\ \ \ \ \ glClear(GL\_DEPTH\_BUFFER\_BIT);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00153}00153\ \ \ \ \ glEnable(GL\_DEPTH\_TEST);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00154}00154\ \ \ \ \ glEnable(GL\_DEPTH\_WRITEMASK);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00155}00155\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00156}00156\ \ \ \ \ \doxymbox{\hyperlink{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}{shadowShader}}-\/>use();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00157}00157\ \ \ \ \ glUniform1f(\doxymbox{\hyperlink{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}{shadowShader}}-\/>u(\textcolor{stringliteral}{"{}far\_plane"{}}),\ range);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00158}00158\ \ \ \ \ glUniformMatrix4fv(\doxymbox{\hyperlink{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}{shadowShader}}-\/>u(\textcolor{stringliteral}{"{}P"{}}),\ 6,\ \textcolor{keyword}{false},\ glm::value\_ptr(projections[0]));}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00159}00159\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00160}00160\ \ \ \ \ glm::mat4\ M\ =\ glm::translate(I,\ -\/world\_pos);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00161}00161\ \ \ \ \ Model3D::renderGeometry(M,\ \doxymbox{\hyperlink{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}{shadowShader}});}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00162}00162\ \ \ \ \ glEndQuery(GL\_TIME\_ELAPSED);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00163}00163\ \ \ \ \ drawn\_shadows\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00164}00164\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00165}00165\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00166}00166\ }
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00167}00167\ \textcolor{keywordtype}{void}\ Light3D::QueryLights()\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00168}00168\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ count\ =\ lights.size();}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00169}00169\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ lights[i]-\/>printLightQuery(i);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00171}00171\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00172}00172\ \}}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00173}00173\ \textcolor{keywordtype}{void}\ Light3D::printLightQuery(\textcolor{keywordtype}{int}\ index)\ \{}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00174}00174\ \ \ \ \ \doxymbox{\hyperlink{main__file_8cpp_a5a4bf41d1b22664dea0f9237bddd7621}{printQuery}}(\textcolor{stringliteral}{"{}Light"{}},\ lightQuery,\ index);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00175}00175\ \ \ \ \ \textcolor{keywordflow}{if}\ (has\_shadows)\ \doxymbox{\hyperlink{main__file_8cpp_a5a4bf41d1b22664dea0f9237bddd7621}{printQuery}}(\textcolor{stringliteral}{"{}\(\backslash\)tShadows"{}},\ shadowQuery,\ index);}
+\DoxyCodeLine{\Hypertarget{light3d_8cpp_source_l00176}00176\ \}}
+
+\end{DoxyCode}

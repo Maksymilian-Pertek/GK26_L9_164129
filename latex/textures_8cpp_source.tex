@@ -1,0 +1,169 @@
+\doxysection{textures.\+cpp}
+\hypertarget{textures_8cpp_source}{}\label{textures_8cpp_source}\index{src/textures.cpp@{src/textures.cpp}}
+\doxymbox{\hyperlink{textures_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}textures.h"{}}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <sys/types.h>}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <dirent.h>}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <cstdlib>}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00012}\doxymbox{\hyperlink{textures_8cpp_a0dde4748a86cce7da437ef90878afe46}{00012}}\ GLuint\ \doxymbox{\hyperlink{textures_8cpp_a0dde4748a86cce7da437ef90878afe46}{defaultTextures}}[D\_TEXTURE\_LAST];}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00013}\doxymbox{\hyperlink{textures_8cpp_a7d59b1c1f99f595001249670dbfeacc1}{00013}}\ std::map<std::string,GLuint>\ \doxymbox{\hyperlink{textures_8cpp_a7d59b1c1f99f595001249670dbfeacc1}{texture\_map}};}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00014}\doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{00014}}\ std::map<std::string,TexturePack>\ \doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\_packs}};}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00016}\doxymbox{\hyperlink{textures_8cpp_a052a3c016cd0af4daa901f62769a2cf9}{00016}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{textures_8cpp_a052a3c016cd0af4daa901f62769a2cf9}{loadTextures}}()\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00017}00017\ \ \ \ \ glGenTextures(D\_TEXTURE\_LAST,\ \doxymbox{\hyperlink{textures_8cpp_a0dde4748a86cce7da437ef90878afe46}{defaultTextures}});\ \textcolor{comment}{//Zainicjuj\ uchwyty}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00018}00018\ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a203958a4151a0145a748c814c76dec12}{loadTexture}}(\doxymbox{\hyperlink{textures_8cpp_a0dde4748a86cce7da437ef90878afe46}{defaultTextures}}[D\_TEXTURE\_BLACK],\ \textcolor{stringliteral}{"{}textures/black.png"{}},\ GL\_NEAREST,\ GL\_NEAREST,\ GL\_REPEAT,\ GL\_REPEAT,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00019}00019\ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a203958a4151a0145a748c814c76dec12}{loadTexture}}(\doxymbox{\hyperlink{textures_8cpp_a0dde4748a86cce7da437ef90878afe46}{defaultTextures}}[D\_TEXTURE\_WHITE],\ \textcolor{stringliteral}{"{}textures/white.png"{}},\ GL\_NEAREST,\ GL\_NEAREST,\ GL\_REPEAT,\ GL\_REPEAT,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00020}00020\ \ \ \ \ \textcolor{comment}{//\ loadTexture(defaultTextures[D\_TEXTURE\_NORMAL],\ "{}textures/normal.png"{},\ GL\_NEAREST,\ GL\_NEAREST,\ GL\_REPEAT,\ GL\_REPEAT,\ false);}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00021}00021\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00022}\doxymbox{\hyperlink{textures_8cpp_a1d0a01c68612d559309b36bbbfcf1130}{00022}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{textures_8cpp_a1d0a01c68612d559309b36bbbfcf1130}{freeTextures}}()\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00023}00023\ \ \ \ \ glDeleteTextures(D\_TEXTURE\_LAST,\ \doxymbox{\hyperlink{textures_8cpp_a0dde4748a86cce7da437ef90878afe46}{defaultTextures}});}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00024}00024\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00026}\doxymbox{\hyperlink{textures_8cpp_a203958a4151a0145a748c814c76dec12}{00026}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{textures_8cpp_a203958a4151a0145a748c814c76dec12}{loadTexture}}(GLuint\ tex,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename,\ GLint\ min\_filter,\ GLint\ mag\_filter,\ GLint\ wrap\_s,\ GLint\ wrap\_t,\ \textcolor{keywordtype}{bool}\ mipmaps)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00027}00027\ \ \ \ \ \textcolor{comment}{//Wczytanie\ do\ pamięci\ komputera}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00028}00028\ \ \ \ \ std::vector<unsigned\ char>\ image;\ \textcolor{comment}{//Alokuj\ wektor\ do\ wczytania\ obrazka}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00029}00029\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4}{width}},\ \doxymbox{\hyperlink{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534}{height}};\ \textcolor{comment}{//Zmienne\ do\ których\ wczytamy\ wymiary\ obrazka}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00031}00031\ \ \ \ \ \textcolor{comment}{//Wczytaj\ obrazek}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00032}00032\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ error\ =\ lodepng::decode(image,\ \doxymbox{\hyperlink{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4}{width}},\ \doxymbox{\hyperlink{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534}{height}},\ filename);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00033}00033\ \ \ \ \ \textcolor{keywordflow}{if}\ (error)\ printf(\textcolor{stringliteral}{"{}Error\ \%u!\(\backslash\)n"{}},\ error);\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00035}00035\ \ \ \ \ \textcolor{comment}{//Import\ do\ pamięci\ karty\ graficznej}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00036}00036\ \ \ \ \ glActiveTexture(GL\_TEXTURE0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00037}00037\ \ \ \ \ glBindTexture(GL\_TEXTURE\_2D,\ tex);\ \textcolor{comment}{//Uaktywnij\ uchwyt}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00038}00038\ \ \ \ \ \textcolor{comment}{//Wczytaj\ obrazek\ do\ pamięci\ KG\ skojarzonej\ z\ uchwytem}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00039}00039\ \ \ \ \ glTexImage2D(}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ GL\_TEXTURE\_2D,\ 0,\ GL\_RGBA,\ \doxymbox{\hyperlink{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4}{width}},\ \doxymbox{\hyperlink{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534}{height}},\ 0,}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ GL\_RGBA,\ GL\_UNSIGNED\_BYTE,\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}*)\ image.data()}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00042}00042\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00044}00044\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_MIN\_FILTER,\ min\_filter);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00045}00045\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_MAG\_FILTER,\ mag\_filter);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00046}00046\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_WRAP\_S,\ wrap\_s);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00047}00047\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_WRAP\_T,\ wrap\_t);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{if}\ (mipmaps)\ glGenerateMipmap(GL\_TEXTURE\_2D);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00050}00050\ \ \ \ \ std::string\ key\ =\ filename;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00051}00051\ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a7d59b1c1f99f595001249670dbfeacc1}{texture\_map}}[key]\ =\ tex;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00052}00052\ \ \ \ \ \textcolor{comment}{//\ printf("{}Texture:\ \%s\ loaded!\(\backslash\)n"{},\ filename);}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00053}00053\ \ \ \ \ glBindTexture(GL\_TEXTURE\_2D,\ 0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00054}00054\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00055}\doxymbox{\hyperlink{textures_8cpp_adfc19e8b05412a755a02a74e53d516af}{00055}}\ GLuint\ \doxymbox{\hyperlink{textures_8cpp_adfc19e8b05412a755a02a74e53d516af}{getTexture}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename,\ GLint\ min\_filter,\ GLint\ mag\_filter,\ GLint\ wrap\_s,\ GLint\ wrap\_t,\ \textcolor{keywordtype}{bool}\ mipmaps)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00056}00056\ \ \ \ \ std::string\ key\ =\ filename;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00057}00057\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{textures_8cpp_a7d59b1c1f99f595001249670dbfeacc1}{texture\_map}}.count(key))\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{textures_8cpp_a7d59b1c1f99f595001249670dbfeacc1}{texture\_map}}.at(key);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00058}00058\ \ \ \ \ GLuint\ tex;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00059}00059\ \ \ \ \ glGenTextures(1,\ \&tex);\ \textcolor{comment}{//Zainicjuj\ uchwyty}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00060}00060\ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a203958a4151a0145a748c814c76dec12}{loadTexture}}(tex,\ filename,\ min\_filter,\ mag\_filter,\ wrap\_s,\ wrap\_t,\ mipmaps);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00061}00061\ \ \ \ \ \textcolor{keywordflow}{return}\ tex;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00062}00062\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00063}\doxymbox{\hyperlink{textures_8cpp_a6610fef58fb9095759f457c7b1c2ed0a}{00063}}\ GLuint\ \doxymbox{\hyperlink{textures_8cpp_adfc19e8b05412a755a02a74e53d516af}{getTexture}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00064}00064\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{textures_8cpp_adfc19e8b05412a755a02a74e53d516af}{getTexture}}(filename,\ GL\_LINEAR,\ GL\_LINEAR,\ GL\_REPEAT,\ GL\_REPEAT,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00065}00065\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00067}\doxymbox{\hyperlink{textures_8cpp_a998deb04e6640190715f3eb48f2f1a52}{00067}}\ TexturePack\ \doxymbox{\hyperlink{textures_8cpp_a998deb04e6640190715f3eb48f2f1a52}{loadTexturePackFromDirectory}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00068}00068\ \ \ \ \ DIR\ *dp;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00069}00069\ \ \ \ \ \textcolor{keyword}{struct\ }dirent\ *ent;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00070}00070\ \ \ \ \ std::vector<std::string>\ textures;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00071}00071\ \ \ \ \ dp\ =\ opendir\ (path);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00072}00072\ \ \ \ \ std::string\ key\ =\ path;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00074}00074\ \ \ \ \ \textcolor{keywordflow}{if}\ (dp\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ ((ent\ =\ readdir(dp))\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ent-\/>d\_name[0]\ ==\ \textcolor{charliteral}{'.'})\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ printf("{}\%s\(\backslash\)n"{},\ ent-\/>d\_name);}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \ \ \ \ textures.push\_back(key\ +\ ent-\/>d\_name);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ (void)closedir(dp);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00081}00081\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{else}\ perror(\textcolor{stringliteral}{"{}Couldn't\ open\ the\ directory"{}});}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00084}00084\ \ \ \ \ \textcolor{keywordtype}{int}\ count\ =\ textures.size();}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00085}00085\ \ \ \ \ \textcolor{keywordflow}{if}\ (count\ <=\ 0)\ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00087}00087\ \ \ \ \ TexturePack\ pack((GLuint*)calloc(count,\ \textcolor{keyword}{sizeof}(GLuint)),\ count);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00088}00088\ \ \ \ \ glGenTextures(count,\ pack.textures);\ \textcolor{comment}{//Zainicjuj\ uchwyty}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00089}00089\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00090}00090\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a203958a4151a0145a748c814c76dec12}{loadTexture}}(pack.textures[i],\ textures[i].c\_str(),\ GL\_LINEAR,\ GL\_LINEAR,\ GL\_REPEAT,\ GL\_REPEAT,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00091}00091\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00092}00092\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00093}00093\ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\_packs}}[key]\ =\ pack;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00094}00094\ \ \ \ \ \textcolor{keywordflow}{return}\ pack;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00095}00095\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00096}\doxymbox{\hyperlink{textures_8cpp_a2a6ca20b336b821a086c95dec52bd205}{00096}}\ TexturePack\ \doxymbox{\hyperlink{textures_8cpp_a2a6ca20b336b821a086c95dec52bd205}{loadTexturePackFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00097}00097\ \ \ \ \ std::string\ key\ =\ path;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00098}00098\ \ \ \ \ std::ifstream\ fsFile(path);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00099}00099\ \ \ \ \ std::vector<std::string>\ textures;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00100}00100\ \ \ \ \ std::string\ line;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00101}00101\ \ \ \ \ \textcolor{keywordflow}{if}\ (!fsFile)\ perror(\textcolor{stringliteral}{"{}Couldn't\ open\ the\ pack"{}});}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00102}00102\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{while}(std::getline(fsFile,\ line))\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ textures.push\_back(line);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00104}00104\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00106}00106\ \ \ \ \ \textcolor{keywordtype}{int}\ count\ =\ textures.size();}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00107}00107\ \ \ \ \ \textcolor{keywordflow}{if}\ (count\ <=\ 0)\ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00109}00109\ \ \ \ \ TexturePack\ pack((GLuint*)calloc(count,\ \textcolor{keyword}{sizeof}(GLuint)),\ count);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00110}00110\ \ \ \ \ glGenTextures(count,\ pack.textures);\ \textcolor{comment}{//Zainicjuj\ uchwyty}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00111}00111\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00112}00112\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a203958a4151a0145a748c814c76dec12}{loadTexture}}(pack.textures[i],\ textures[i].c\_str(),\ GL\_NEAREST,\ GL\_NEAREST,\ GL\_REPEAT,\ GL\_REPEAT,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00113}00113\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00114}00114\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00115}00115\ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\_packs}}[key]\ =\ pack;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00116}00116\ \ \ \ \ \textcolor{keywordflow}{return}\ pack;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00117}00117\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00118}\doxymbox{\hyperlink{textures_8cpp_abc39046a00fb473b03c908a392432143}{00118}}\ TexturePack\ \doxymbox{\hyperlink{textures_8cpp_abc39046a00fb473b03c908a392432143}{getTexturePack}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00119}00119\ \ \ \ \ std::string\ key\ =\ path;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00120}00120\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\_packs}}.count(key))\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\_packs}}.at(key);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00121}00121\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{textures_8cpp_a2a6ca20b336b821a086c95dec52bd205}{loadTexturePackFile}}(path);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00122}00122\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00123}\doxymbox{\hyperlink{textures_8cpp_a5c33f40f6e0b9ad4d03bfdf1a8d40715}{00123}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{textures_8cpp_a5c33f40f6e0b9ad4d03bfdf1a8d40715}{freeTexturePack}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00124}00124\ \ \ \ \ std::string\ key\ =\ path;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00125}00125\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\_packs}}.count(key))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00126}00126\ \ \ \ \ TexturePack\ pack\ =\ \doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\_packs}}.at(key);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00127}00127\ \ \ \ \ \doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\_packs}}.erase(key);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00128}00128\ \ \ \ \ \textcolor{keywordflow}{if}\ (!pack)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00129}00129\ \ \ \ \ glDeleteTextures(pack.count,\ pack.textures);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00130}00130\ \ \ \ \ \textcolor{keyword}{delete}\ pack.textures;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00131}00131\ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00132}00132\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00135}\doxymbox{\hyperlink{textures_8cpp_ae8e5fdcf10f8903dc9a5638e41f309f2}{00135}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{textures_8cpp_ae8e5fdcf10f8903dc9a5638e41f309f2}{generateColorMIPMaps}}(GLuint\ tex)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00136}00136\ \ \ \ \ glActiveTexture(GL\_TEXTURE0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00137}00137\ \ \ \ \ std::vector<unsigned\ char>\ reds(256\ *\ 256\ *\ 3,0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00138}00138\ \ \ \ \ std::vector<unsigned\ char>\ greens(256\ *\ 256\ *\ 3,\ 0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00139}00139\ \ \ \ \ std::vector<unsigned\ char>\ blues(256\ *\ 256\ *\ 3,\ 0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00140}00140\ \ \ \ \ std::vector<unsigned\ char>\ yellows(256\ *\ 256\ *\ 3,\ 0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00141}00141\ \ \ \ \ std::vector<unsigned\ char>\ magentas(256\ *\ 256\ *\ 3,\ 0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00142}00142\ \ \ \ \ std::vector<unsigned\ char>\ cyans(256\ *\ 256\ *\ 3,\ 0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00143}00143\ \ \ \ \ std::vector<unsigned\ char>\ whites(256\ *\ 256\ *\ 3,\ 0);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00144}00144\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 256\ *\ 256\ *\ 3;\ i\ +=\ 3)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ reds[i\ +\ 0]\ =\ 0xff;\ greens[i\ +\ 1]\ =\ 0xff;\ blues[i\ +\ 2]\ =\ 0xff;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ yellows[i\ +\ 0]\ =\ 0xff;\ yellows[i\ +\ 1]\ =\ 0xff;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00147}00147\ \ \ \ \ \ \ \ \ magentas[i\ +\ 0]\ =\ 0xff;\ magentas[i\ +\ 2]\ =\ 0xff;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00148}00148\ \ \ \ \ \ \ \ \ cyans[i\ +\ 1]\ =\ 0xff;\ cyans[i\ +\ 2]\ =\ 0xff;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00149}00149\ \ \ \ \ \ \ \ \ whites[i\ +\ 0]\ =\ 0xff;\ whites[i\ +\ 1]\ =\ 0xff;\ whites[i\ +\ 2]\ =\ 0xff;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00150}00150\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00151}00151\ \ \ \ \ glBindTexture(GL\_TEXTURE\_2D,\ tex);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00152}00152\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}*\ pointers[]\ =\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00153}00153\ \ \ \ \ reds.data(),greens.data(),blues.data(),yellows.data(),}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00154}00154\ \ \ \ \ magentas.data(),cyans.data(),whites.data()\};}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00155}00155\ \ \ \ \ \textcolor{keywordtype}{int}\ dim\ =\ 256;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00156}00156\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ level\ =\ 0;\ level\ <=\ 8;\ level++)\ \{}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00157}00157\ \ \ \ \ \ \ \ \ glTexImage2D(GL\_TEXTURE\_2D,\ level,\ GL\_RGB8,\ dim,\ dim,\ 0,}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00158}00158\ \ \ \ \ \ \ \ \ GL\_RGB,\ GL\_UNSIGNED\_BYTE,\ pointers[(level+1)\%7]);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00159}00159\ \ \ \ \ \ \ \ \ dim\ /=\ 2;}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00160}00160\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00161}00161\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_MIN\_FILTER,\ GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00162}00162\ \ \ \ \ glTexParameteri(GL\_TEXTURE\_2D,\ GL\_TEXTURE\_MAG\_FILTER,\ GL\_NEAREST);}
+\DoxyCodeLine{\Hypertarget{textures_8cpp_source_l00163}00163\ \}}
+
+\end{DoxyCode}

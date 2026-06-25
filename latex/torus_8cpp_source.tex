@@ -1,0 +1,160 @@
+\doxysection{torus.\+cpp}
+\hypertarget{torus_8cpp_source}{}\label{torus_8cpp_source}\index{src/models/torus.cpp@{src/models/torus.cpp}}
+\doxymbox{\hyperlink{torus_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00001}00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00002}00002\ \textcolor{comment}{Niniejszy\ program\ jest\ wolnym\ oprogramowaniem;\ możesz\ go}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00003}00003\ \textcolor{comment}{rozprowadzać\ dalej\ i\ /\ lub\ modyfikować\ na\ warunkach\ Powszechnej}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00004}00004\ \textcolor{comment}{Licencji\ Publicznej\ GNU,\ wydanej\ przez\ Fundację\ Wolnego}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00005}00005\ \textcolor{comment}{Oprogramowania\ -\/\ według\ wersji\ 2\ tej\ Licencji\ lub(według\ twojego}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00006}00006\ \textcolor{comment}{wyboru)\ którejś\ z\ późniejszych\ wersji.}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00007}00007\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00008}00008\ \textcolor{comment}{Niniejszy\ program\ rozpowszechniany\ jest\ z\ nadzieją,\ iż\ będzie\ on}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00009}00009\ \textcolor{comment}{użyteczny\ -\/\ jednak\ BEZ\ JAKIEJKOLWIEK\ GWARANCJI,\ nawet\ domyślnej}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00010}00010\ \textcolor{comment}{gwarancji\ PRZYDATNOŚCI\ HANDLOWEJ\ albo\ PRZYDATNOŚCI\ DO\ OKREŚLONYCH}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00011}00011\ \textcolor{comment}{ZASTOSOWAŃ.W\ celu\ uzyskania\ bliższych\ informacji\ sięgnij\ do}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00012}00012\ \textcolor{comment}{Powszechnej\ Licencji\ Publicznej\ GNU.}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00013}00013\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00014}00014\ \textcolor{comment}{Z\ pewnością\ wraz\ z\ niniejszym\ programem\ otrzymałeś\ też\ egzemplarz}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00015}00015\ \textcolor{comment}{Powszechnej\ Licencji\ Publicznej\ GNU(GNU\ General\ Public\ License);}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00016}00016\ \textcolor{comment}{jeśli\ nie\ -\/\ napisz\ do\ Free\ Software\ Foundation,\ Inc.,\ 59\ Temple}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00017}00017\ \textcolor{comment}{Place,\ Fifth\ Floor,\ Boston,\ MA\ \ 02110\ -\/\ 1301\ \ USA}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00018}00018\ \textcolor{comment}{*/}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00020}00020\ \textcolor{preprocessor}{\#include\ "{}models/torus.h"{}}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00023}00023\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_models}{Models}}\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00025}\doxymbox{\hyperlink{namespace_models_adfdff6fb7f9ee00b7d60de02f1f5be61}{00025}}\ \ \ \ \ Torus\ \doxymbox{\hyperlink{namespace_models_adfdff6fb7f9ee00b7d60de02f1f5be61}{torus}};}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00027}00027\ \ \ \ \ Torus::Torus()\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ buildTorus(0.75,0.25,20,20);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00029}00029\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00031}00031\ \ \ \ \ Torus::Torus(\textcolor{keywordtype}{float}\ R,\textcolor{keywordtype}{float}\ r,\textcolor{keywordtype}{float}\ mainDivs,\textcolor{keywordtype}{float}\ tubeDivs)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ buildTorus(R,r,mainDivs,tubeDivs);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00033}00033\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00035}00035\ \ \ \ \ Torus::\string~Torus()\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00036}00036\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00038}00038\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ Torus::d2r(\textcolor{keywordtype}{float}\ deg)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ PI*deg/180.0f;}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00040}00040\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00042}00042\ \ \ \ \ vec4\ Torus::generateTorusPoint(\textcolor{keywordtype}{float}\ R,\textcolor{keywordtype}{float}\ r,\textcolor{keywordtype}{float}\ alpha,\textcolor{keywordtype}{float}\ beta)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ alpha=d2r(alpha);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ beta=d2r(beta);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ vec4((R+r*cos(alpha))*cos(beta),(R+r*cos(alpha))*sin(beta),r*sin(alpha),1.0f);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00046}00046\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00048}00048\ \ \ \ \ vec4\ Torus::computeVertexNormal(\textcolor{keywordtype}{float}\ alpha,\textcolor{keywordtype}{float}\ beta)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ alpha=d2r(alpha);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ beta=d2r(beta);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ vec4(cos(alpha)*cos(beta),cos(alpha)*sin(beta),sin(alpha),0.0f);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00052}00052\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00054}00054\ \ \ \ \ vec4\ Torus::computeFaceNormal(vector<vec4>\ \&face)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ vec3\ a=vec3(face[1]-\/face[0]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ vec3\ b=vec3(face[2]-\/face[0]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ normalize(vec4(cross(b,a),0.0f));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00059}00059\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00061}00061\ \ \ \ \ \textcolor{keywordtype}{void}\ Torus::generateTorusFace(vector<vec4>\ \&vertices,\ vector<vec4>\ \&vertexNormals,\ vec4\ \&faceNormal,\textcolor{keywordtype}{float}\ R,\textcolor{keywordtype}{float}\ r,\textcolor{keywordtype}{float}\ alpha,\textcolor{keywordtype}{float}\ beta,\textcolor{keywordtype}{float}\ step\_alpha,\textcolor{keywordtype}{float}\ step\_beta)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.clear();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.clear();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(generateTorusPoint(R,r,alpha,beta));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(generateTorusPoint(R,r,alpha+step\_alpha,beta));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(generateTorusPoint(R,r,alpha+step\_alpha,beta+step\_beta));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}.push\_back(generateTorusPoint(R,r,alpha,beta+step\_beta));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ faceNormal=computeFaceNormal(vertices);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.push\_back(computeVertexNormal(alpha,beta));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.push\_back(computeVertexNormal(alpha+step\_alpha,beta));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.push\_back(computeVertexNormal(alpha+step\_alpha,beta+step\_beta));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}.push\_back(computeVertexNormal(alpha,beta+step\_beta));}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00076}00076\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00080}00080\ \ \ \ \ \textcolor{keywordtype}{void}\ Torus::buildTorus(\textcolor{keywordtype}{float}\ R,\textcolor{keywordtype}{float}\ r,\textcolor{keywordtype}{float}\ mainDivs,\textcolor{keywordtype}{float}\ tubeDivs)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00081}00081\ \ \ \ \ \ \ \ \ vector<vec4>\ face;}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00082}00082\ \ \ \ \ \ \ \ \ vector<vec4>\ faceVertexNormals;}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00083}00083\ \ \ \ \ \ \ \ \ vec4\ normal;}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ internalVertices.clear();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00086}00086\ \ \ \ \ \ \ \ \ internalFaceNormals.clear();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00087}00087\ \ \ \ \ \ \ \ \ internalVertexNormals.clear();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00089}00089\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ mult\_alpha=360.0f/tubeDivs;}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00090}00090\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ mult\_beta=360.0f/mainDivs;}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ alpha=0;alpha<round(tubeDivs);alpha++)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ beta=0;beta<round(mainDivs);beta++)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ generateTorusFace(face,faceVertexNormals,normal,R,r,alpha*mult\_alpha,beta*mult\_beta,mult\_alpha,\ mult\_beta);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[0]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[1]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[2]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[0]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[2]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertices.push\_back(face[3]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00104}00104\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[0]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[1]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00107}00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[2]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00109}00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[0]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[2]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ internalVertexNormals.push\_back(faceVertexNormals[3]);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i=0;i<6;i++)\ internalFaceNormals.push\_back(normal);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00119}00119\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_abfab4ce9d1b2a2e45a6a4b6f7a6e16a2}{vertices}}=(\textcolor{keywordtype}{float}*)internalVertices.data();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a8e0b0990fc1120129c51c4553aee66e6}{normals}}=(\textcolor{keywordtype}{float}*)internalFaceNormals.data();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}}=(\textcolor{keywordtype}{float}*)internalVertexNormals.data();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a5c30e49f3a2383588914c0d0e769c32a}{texCoords}}=\doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a3a84cf8f59b7bf3f3b541bf8a52bae71}{vertexNormals}};}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_models_1_1_cube_internal_a4f7493149136be14eb4ace52bc8e5466}{vertexCount}}=internalVertices.size();}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00124}00124\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00126}00126\ \ \ \ \ \textcolor{keywordtype}{void}\ Torus::drawSolid(\textcolor{keywordtype}{bool}\ smooth)\ \{}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00127}00127\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ VBO;}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00128}00128\ \ \ \ \ \ \ \ \ glGenBuffers(1,\ \&VBO);\ \ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00129}00129\ \ \ \ \ \ \ \ \ glBindBuffer(GL\_ARRAY\_BUFFER,\ VBO);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00130}00130\ \ \ \ \ \ \ \ \ glBufferData(GL\_ARRAY\_BUFFER,\ \textcolor{keyword}{sizeof}(vertices),\ vertices,\ GL\_STATIC\_DRAW);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00132}00132\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(0);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00133}00133\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(1);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00134}00134\ \ \ \ \ \ \ \ \ glEnableVertexAttribArray(2);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00135}00135\ \ \ \ \ \ \ \ \ \textcolor{comment}{//glEnableVertexAttribArray(3);}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00136}00136\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00138}00138\ \ \ \ \ \ \ \ \ glVertexAttribPointer(0,4,GL\_FLOAT,\textcolor{keyword}{false},0,vertices);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00139}00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!smooth)\ glVertexAttribPointer(1,4,GL\_FLOAT,\textcolor{keyword}{false},0,normals);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00140}00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ glVertexAttribPointer(1,4,GL\_FLOAT,\textcolor{keyword}{false},0,vertexNormals);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00141}00141\ \ \ \ \ \ \ \ \ glVertexAttribPointer(2,4,GL\_FLOAT,\textcolor{keyword}{false},0,texCoords);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00142}00142\ \ \ \ \ \ \ \ \ \textcolor{comment}{//glVertexAttribPointer(3,4,GL\_FLOAT,false,0,Models::CubeInternal::colors);}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00144}00144\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ glBindVertexArray(VAO);}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ glDrawArrays(GL\_TRIANGLES,0,vertexCount);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00146}00146\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00147}00147\ \ \ \ \ \ \ \ \ glDisableVertexAttribArray(0);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00148}00148\ \ \ \ \ \ \ \ \ glDisableVertexAttribArray(1);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00149}00149\ \ \ \ \ \ \ \ \ glDisableVertexAttribArray(2);}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00150}00150\ \ \ \ \ \ \ \ \ \textcolor{comment}{//glDisableVertexAttribArray(3);}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00151}00151\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00152}00152\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00153}00153\ }
+\DoxyCodeLine{\Hypertarget{torus_8cpp_source_l00154}00154\ \}}
+
+\end{DoxyCode}

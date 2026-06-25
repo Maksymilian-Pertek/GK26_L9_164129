@@ -290,6 +290,7 @@ void main(void) {
     float lightDst = length(fromLight);
     // float surfDist = length(fromSurface);
     float surfDist = lightDst;
+    if (surfDist >= far_plane) discard;
 
 
 

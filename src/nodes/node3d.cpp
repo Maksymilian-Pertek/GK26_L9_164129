@@ -89,6 +89,7 @@ glm::mat4 Node3D::getGlobalTransform() {
     if (!parent) return mat;
     return parent->toGlobal(mat);
 }
+glm::mat4 Node3D::getCachedGlobalTransform() { return global; }
 void Node3D::setGlobalTransform(glm::mat4 global) {
     if (parent) global = parent->toLocal(global);
     transform.set_mat(global);

@@ -1,0 +1,421 @@
+\doxysection{room3d.\+cpp}
+\hypertarget{room3d_8cpp_source}{}\label{room3d_8cpp_source}\index{src/rooms/room3d.cpp@{src/rooms/room3d.cpp}}
+\doxymbox{\hyperlink{room3d_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}rooms/room3d.h"{}}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}nodes/model3d.h"{}}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}nodes/light3d.h"{}}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <cstdlib>}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00008}00008\ \textcolor{keywordtype}{void}\ Room3D::AddFloor(glm::vec3\ start,\ glm::vec3\ end,\ Models::ObjModel\ *model)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00009}00009\ \ \ \ \ glm::vec3}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00010}00010\ \ \ \ \ a\ =\ glm::vec3(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00011}00011\ \ \ \ \ \ \ \ \ std::max(start.x,\ end.x),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00012}00012\ \ \ \ \ \ \ \ \ std::min(start.y,\ end.y),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00013}00013\ \ \ \ \ \ \ \ \ std::min(start.z,\ end.z)}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00014}00014\ \ \ \ \ ),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00015}00015\ \ \ \ \ d\ =\ glm::vec3(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00016}00016\ \ \ \ \ \ \ \ \ std::min(start.x,\ end.x),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00017}00017\ \ \ \ \ \ \ \ \ std::max(start.y,\ end.y),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00018}00018\ \ \ \ \ \ \ \ \ std::max(start.z,\ end.z)}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00019}00019\ \ \ \ \ ),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00020}00020\ \ \ \ \ b\ =\ glm::vec3(d.x,\ a.y,\ a.z),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00021}00021\ \ \ \ \ c\ =\ glm::vec3(a.x,\ d.y,\ d.z);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00023}00023\ \ \ \ \ glm::vec2\ uvs[4];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00024}00024\ \ \ \ \ uvs[0]\ =\ glm::vec2(a.x,\ a.z)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00025}00025\ \ \ \ \ uvs[1]\ =\ glm::vec2(b.x,\ b.z)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00026}00026\ \ \ \ \ uvs[2]\ =\ glm::vec2(c.x,\ c.z)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00027}00027\ \ \ \ \ uvs[3]\ =\ glm::vec2(d.x,\ d.z)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00028}00028\ \ \ \ \ glm::vec3\ normal\ =\ glm::vec3(0.0f,\ 1.0f,\ 0.0f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00030}00030\ \ \ \ \ model-\/>pushFace(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ b,\ normal,\ uvs[1],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ d,\ normal,\ uvs[3],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ a,\ normal,\ uvs[0]}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00034}00034\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00035}00035\ \ \ \ \ model-\/>pushFace(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ a,\ normal,\ uvs[0],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ d,\ normal,\ uvs[3],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ c,\ normal,\ uvs[2]}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00039}00039\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00041}00041\ \ \ \ \ glm::vec3\ size\ =\ d\ -\/\ a;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00042}00042\ \ \ \ \ collisions.push\_back(\textcolor{keyword}{new}\ FloorCollision3D(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ glm::vec3(std::min(a.x,\ d.x),\ (a.y\ +\ d.y)\ /\ 2.0f,\ std::min(a.z,\ d.z)),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ glm::vec2(std::abs(size.x),\ std::abs(size.z))}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00045}00045\ \ \ \ \ ));}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00046}00046\ \ \ \ \ has\_collision\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00047}00047\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00048}00048\ \textcolor{keywordtype}{void}\ Room3D::AddRoof(glm::vec3\ start,\ glm::vec3\ end,\ Models::ObjModel\ *model)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00049}00049\ \ \ \ \ glm::vec3}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00050}00050\ \ \ \ \ a\ =\ glm::vec3(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ std::max(start.x,\ end.x),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ std::min(start.y,\ end.y),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ std::min(start.z,\ end.z)}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00054}00054\ \ \ \ \ ),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00055}00055\ \ \ \ \ d\ =\ glm::vec3(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ std::min(start.x,\ end.x),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ std::max(start.y,\ end.y),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ std::max(start.z,\ end.z)}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00059}00059\ \ \ \ \ ),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00060}00060\ \ \ \ \ b\ =\ glm::vec3(d.x,\ a.y,\ a.z),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00061}00061\ \ \ \ \ c\ =\ glm::vec3(a.x,\ d.y,\ d.z);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00063}00063\ \ \ \ \ glm::vec2\ uvs[4];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00064}00064\ \ \ \ \ uvs[0]\ =\ glm::vec2(a.x,\ a.z)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00065}00065\ \ \ \ \ uvs[1]\ =\ glm::vec2(b.x,\ b.z)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00066}00066\ \ \ \ \ uvs[2]\ =\ glm::vec2(c.x,\ c.z)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00067}00067\ \ \ \ \ uvs[3]\ =\ glm::vec2(d.x,\ d.z)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00068}00068\ \ \ \ \ glm::vec3\ normal\ =\ glm::vec3(0.0f,\ -\/1.0f,\ 0.0f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00070}00070\ \ \ \ \ model-\/>pushFace(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ a,\ normal,\ uvs[0],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ d,\ normal,\ uvs[3],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ b,\ normal,\ uvs[1]}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00074}00074\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00075}00075\ \ \ \ \ model-\/>pushFace(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ c,\ normal,\ uvs[2],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ d,\ normal,\ uvs[3],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ a,\ normal,\ uvs[0]}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00079}00079\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00080}00080\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00081}00081\ \textcolor{keywordtype}{void}\ Room3D::AddWall(glm::vec3\ a,\ glm::vec3\ d,\ Models::ObjModel\ *model)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00082}00082\ \ \ \ \ glm::vec3\ b\ =\ glm::vec3(d.x,\ a.y,\ d.z);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00083}00083\ \ \ \ \ glm::vec3\ c\ =\ glm::vec3(a.x,\ d.y,\ a.z);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00085}00085\ \ \ \ \ glm::vec2\ uvs[4];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00086}00086\ \ \ \ \ uvs[0]\ =\ glm::vec2(a.x\ +\ a.z,\ a.y)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00087}00087\ \ \ \ \ uvs[1]\ =\ glm::vec2(b.x\ +\ b.z,\ b.y)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00088}00088\ \ \ \ \ uvs[2]\ =\ glm::vec2(c.x\ +\ c.z,\ c.y)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00089}00089\ \ \ \ \ uvs[3]\ =\ glm::vec2(d.x\ +\ d.z,\ d.y)\ /\ 3.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00090}00090\ \ \ \ \ glm::vec3\ normal\ =\ glm::cross(glm::vec3(0.0f,\ 1.0f,\ 0.0f),\ d\ -\/\ a);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00092}00092\ \ \ \ \ model-\/>pushFace(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ a,\ normal,\ uvs[0],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00094}00094\ \ \ \ \ \ \ \ \ d,\ normal,\ uvs[3],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00095}00095\ \ \ \ \ \ \ \ \ b,\ normal,\ uvs[1]}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00096}00096\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00097}00097\ \ \ \ \ model-\/>pushFace(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ c,\ normal,\ uvs[2],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ d,\ normal,\ uvs[3],}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00100}00100\ \ \ \ \ \ \ \ \ a,\ normal,\ uvs[0]}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00101}00101\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00103}00103\ \ \ \ \ collisions.push\_back(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}\ WallCollision3D(a,\ d\ -\/\ a)}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00105}00105\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00106}00106\ \ \ \ \ has\_collision\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00107}00107\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00108}00108\ \textcolor{keywordtype}{void}\ Room3D::AddLight(\textcolor{keywordtype}{bool}\ shadows,\ glm::vec3\ pos,\ glm::vec4\ color)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00109}00109\ \ \ \ \ Light3D\ *light\ =\ \textcolor{keyword}{new}\ Light3D(shadows);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00110}00110\ \ \ \ \ light-\/>transform.set\_position(pos);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00111}00111\ \ \ \ \ light-\/>light\_color\ =\ color;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00112}00112\ \ \ \ \ light-\/>drawShadowMap(\textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00113}00113\ \ \ \ \ light-\/>setParent(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00114}00114\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00116}00116\ \textcolor{keywordtype}{void}\ Room3D::ReadRoom3D(FILE\ *file)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00117}00117\ \ \ \ \ std::vector<Models::ObjModel*>\ models;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00118}00118\ \ \ \ \ \textcolor{keywordtype}{char}\ lineHeader[128];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00119}00119\ \ \ \ \ \textcolor{keywordflow}{while}(1)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ read\ the\ first\ word\ of\ the\ line}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ res\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%s"{}},\ lineHeader);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (res\ ==\ EOF)\ \textcolor{keywordflow}{break};\ \textcolor{comment}{//\ EOF\ =\ End\ Of\ File.\ Quit\ the\ loop.}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ else\ :\ parse\ lineHeader}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00124}00124\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00125}00125\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lineHeader[0]\ ==\ \textcolor{charliteral}{'\#'})\ fscanf(file,\ \textcolor{stringliteral}{"{}\%*[\string^\(\backslash\)n]"{}});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00126}00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}abort"{}})\ ==\ 0)\ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00127}00127\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}material"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00128}00128\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ pathname[128];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00129}00129\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%s\(\backslash\)n"{}},\ pathname);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00130}00130\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 1)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00131}00131\ \ \ \ \ \ \ \ \ \ \ \ \ Material\ *material\ =\ \doxymbox{\hyperlink{materials_8cpp_ad85f19bcfa435b46441618342f872a11}{getMaterial}}(pathname);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00132}00132\ \ \ \ \ \ \ \ \ \ \ \ \ models.push\_back(CreateRoomModel(material));}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00133}00133\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00134}00134\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}pack"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ packname[128];\ \textcolor{keywordtype}{char}\ binary[33];\ uint\ mask;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%s\ \%32[01]\(\backslash\)n"{}},\ packname,\ binary);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 1)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00138}00138\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 2)\ mask\ =\ \string~0;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00139}00139\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ binary[i];\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00140}00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mask\ =\ (mask\ <<\ 1)\ |\ (binary[i]\ -\/\ \textcolor{charliteral}{'0'});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00141}00141\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ MaterialPack\ pack\ =\ \doxymbox{\hyperlink{materials_8cpp_a6dd61ed0b56078db2bc14652f0d55e7d}{getMaterialPack}}(packname);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!pack)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ pack.count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\string~mask\ \&\ (1\ <<\ i))\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00147}00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Material\ *material\ =\ pack.materials[i];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00148}00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ models.push\_back(CreateRoomModel(material));}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00149}00149\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00150}00150\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00151}00151\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}model"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ pathname[128];\ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00153}00153\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,\ \textcolor{stringliteral}{"{}\%d\ \%s\(\backslash\)n"{}},\ \&\textcolor{keywordtype}{id},\ pathname);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 2)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (id\ <\ 0\ ||\ id\ >=\ models.size())\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ models[id]-\/>loadOBJ(pathname);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00157}00157\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00158}00158\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}transform"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ id;\ glm::vec3\ pos,\ rot,\ scale;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00160}00160\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00161}00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%d\ \%f/\%f/\%f\ \%f/\%f/\%f\ \%f/\%f/\%f\(\backslash\)n"{}},\ \&\textcolor{keywordtype}{id},}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00162}00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&pos.x,\ \&pos.y,\ \&pos.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&rot.x,\ \&rot.y,\ \&rot.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&scale.x,\ \&scale.y,\ \&scale.z}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 3)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 6)\ rot\ =\ glm::vec3(0.0f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 9)\ scale\ =\ glm::vec3(1.0);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00169}00169\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (id\ <\ 0\ ||\ id\ >=\ models.size())\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ \ \ getChild(\textcolor{keywordtype}{id})-\/>transform.set(pos,\ rot,\ scale);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00171}00171\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00172}00172\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}light"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00173}00173\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ shadows\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00174}00174\ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec3\ pos\ =\ glm::vec3(0.0f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00175}00175\ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec4\ color\ =\ glm::vec4(1.0);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00176}00176\ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec3\ extent\ =\ glm::vec3(0.001f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00177}00177\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00178}00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%d\ \%f/\%f/\%f\ \%f\ \%f/\%f/\%f\ \%f/\%f/\%f\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&shadows,\ \&pos.x,\ \&pos.y,\ \&pos.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00180}00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&color.a,\ \&color.r,\ \&color.g,\ \&color.b,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00181}00181\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&extent.x,\ \&extent.y,\ \&extent.z}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00182}00182\ \ \ \ \ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00183}00183\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ <\ 5)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00184}00184\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (matches)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00185}00185\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 6:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00186}00186\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color\ =\ glm::vec4(glm::vec3(color.r),\ color.a);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00187}00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00188}00188\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 7:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color.b\ =\ 0.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00192}00192\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 9:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ extent\ =\ glm::vec3(extent.x);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00195}00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00196}00196\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 10:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ extent.z\ =\ extent.x;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ AddLight(shadows,\ pos,\ color);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00202}00202\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00203}00203\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}floor"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec3\ a,\ d;\ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%f/\%f/\%f\ \%f/\%f/\%f\ \%d\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&a.x,\ \&a.y,\ \&a.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00208}00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&d.x,\ \&d.y,\ \&d.z,\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00209}00209\ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{keywordtype}{id});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00210}00210\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ !=\ 7)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00212}00212\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (id\ <\ 0\ ||\ id\ >=\ models.size())\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00213}00213\ \ \ \ \ \ \ \ \ \ \ \ \ AddFloor(a,\ d,\ models[\textcolor{keywordtype}{id}]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00214}00214\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00215}00215\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}roof"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00216}00216\ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec3\ a,\ d;\ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00217}00217\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00218}00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%f/\%f/\%f\ \%f/\%f/\%f\ \%d\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00219}00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&a.x,\ \&a.y,\ \&a.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00220}00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&d.x,\ \&d.y,\ \&d.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00221}00221\ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{keywordtype}{id});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00222}00222\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00223}00223\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ !=\ 7)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00224}00224\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (id\ <\ 0\ ||\ id\ >=\ models.size())\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00225}00225\ \ \ \ \ \ \ \ \ \ \ \ \ AddRoof(a,\ d,\ models[\textcolor{keywordtype}{id}]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00226}00226\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00227}00227\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}wall"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00228}00228\ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec3\ a,\ d;\ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00229}00229\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matches\ =\ fscanf(file,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00230}00230\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%f/\%f/\%f\ \%f/\%f/\%f\ \%d\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&a.x,\ \&a.y,\ \&a.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&d.x,\ \&d.y,\ \&d.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00233}00233\ \ \ \ \ \ \ \ \ \ \ \ \ \&\textcolor{keywordtype}{id});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00234}00234\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00235}00235\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matches\ !=\ 7)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00236}00236\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (id\ <\ 0\ ||\ id\ >=\ models.size())\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00237}00237\ \ \ \ \ \ \ \ \ \ \ \ \ AddWall(a,\ d,\ models[\textcolor{keywordtype}{id}]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00238}00238\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00239}00239\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (strcmp(lineHeader,\ \textcolor{stringliteral}{"{}exit"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00240}00240\ \ \ \ \ \ \ \ \ \ \ \ \ fscanf(file,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\%f/\%f/\%f\ \%f/\%f/\%f\(\backslash\)n"{}},}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00242}00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&exit\_pos.x,\ \&exit\_pos.y,\ \&exit\_pos.z,}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00243}00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&exit\_rot.x,\ \&exit\_rot.y,\ \&exit\_rot.z}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00244}00244\ \ \ \ \ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00245}00245\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00246}00246\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00247}00247\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00248}00248\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ models.size();\ i++)\ models[i]-\/>bindModel();}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00249}00249\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00250}00250\ \textcolor{keywordtype}{void}\ Room3D::GenerateRoom3D(\textcolor{keywordtype}{int}\ number)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00251}00251\ \ \ \ \ std::vector<Models::ObjModel*>\ models;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00252}00252\ \ \ \ \ MaterialPack\ pack\ =\ \doxymbox{\hyperlink{materials_8cpp_a6dd61ed0b56078db2bc14652f0d55e7d}{getMaterialPack}}(\textcolor{stringliteral}{"{}materials/packs/room\_0-\/50.txt"{}});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00253}00253\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ pack.count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00254}00254\ \ \ \ \ \ \ \ \ Material\ *material\ =\ pack.materials[i];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00255}00255\ \ \ \ \ \ \ \ \ models.push\_back(CreateRoomModel(material));}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00256}00256\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00257}00257\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00258}00258\ \ \ \ \ std::vector<glm::vec3>\ left,\ right;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00259}00259\ \ \ \ \ glm::vec3\ pos\ =\ glm::vec3(0.0f,\ 0.0f,\ 1.5f),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00260}00260\ \ \ \ \ direction\ =\ glm::vec3(0.0f,\ 0.0f,\ 3.0f),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00261}00261\ \ \ \ \ corner\ =\ glm::vec3(-\/1.5f,\ 0.0f,\ 1.5f),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00262}00262\ \ \ \ \ forward,\ two\_less,\ one\_less;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00263}00263\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00264}00264\ \ \ \ \ \textcolor{keyword}{const}\ glm::vec3}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00265}00265\ \ \ \ \ wall\_height\ =\ glm::vec3(0.0f,\ 3.0f,\ 0.0f),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00266}00266\ \ \ \ \ door\_height\ =\ glm::vec3(0.0f,\ 2.5f,\ 0.0f),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00267}00267\ \ \ \ \ light\_height\ =\ glm::vec3(0.0f,\ 1.5f,\ 0.0f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00268}00268\ \ \ \ \ glm::vec4\ light\_color\ =\ glm::vec4(1.0f,\ 1.0f,\ 1.0f,\ 2.4f);;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00269}00269\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00270}00270\ \ \ \ \ right.push\_back(direction);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00271}00271\ \ \ \ \ left.push\_back(direction);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00272}00272\ \ \ \ \ AddFloor(pos\ -\/\ corner,\ pos\ +\ corner,\ models[0]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00273}00273\ \ \ \ \ AddRoof(pos\ -\/\ corner\ +\ wall\_height,\ pos\ +\ corner\ +\ wall\_height,\ models[2]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00274}00274\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00275}00275\ \ \ \ \ \textcolor{keywordtype}{int}\ turn\ =\ 0,\ last\_turn\ =\ 0,\ \doxymbox{\hyperlink{wall_collision3d_8cpp_a2ce54add6101f73bd0271f07e58c53aa}{length}};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00276}00276\ \ \ \ \ \textcolor{keywordtype}{float}\ rotation\ =\ 0.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00277}00277\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00278}00278\ \textcolor{keywordtype}{int}\ segments\ =\ (rand()\ \%\ 3)\ +\ 1;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00279}00279\ \textcolor{keywordflow}{while}\ (segments)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00280}00280\ \ \ \ \ \doxymbox{\hyperlink{wall_collision3d_8cpp_a2ce54add6101f73bd0271f07e58c53aa}{length}}\ =\ (rand()\ \%\ 4)\ +\ 2;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00281}00281\ \ \ \ \ forward\ =\ direction\ *\ \doxymbox{\hyperlink{wall_collision3d_8cpp_a2ce54add6101f73bd0271f07e58c53aa}{length}};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00282}00282\ \ \ \ \ one\_less\ =\ direction\ *\ (\doxymbox{\hyperlink{wall_collision3d_8cpp_a2ce54add6101f73bd0271f07e58c53aa}{length}}\ -\/\ 1);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00283}00283\ \ \ \ \ two\_less\ =\ direction\ *\ (\doxymbox{\hyperlink{wall_collision3d_8cpp_a2ce54add6101f73bd0271f07e58c53aa}{length}}\ -\/\ 2);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00284}00284\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00285}00285\ \ \ \ \ pos\ +=\ direction;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00286}00286\ \ \ \ \ AddFloor(pos\ -\/\ corner,\ pos\ +\ one\_less\ +\ corner,\ models[0]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00287}00287\ \ \ \ \ AddRoof(pos\ -\/\ corner\ +\ wall\_height,\ pos\ +\ one\_less\ +\ corner\ +\ wall\_height,\ models[2]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00288}00288\ \ \ \ \ right.push\_back(forward);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00289}00289\ \ \ \ \ left.push\_back(forward);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00290}00290\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00291}00291\ \ \ \ \ \textcolor{keywordflow}{switch}\ (rand()\ \%\ 20)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00292}00292\ \ \ \ \ \textcolor{keywordflow}{case}\ 0:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00293}00293\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{goto}\ skip\_light;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00294}00294\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00295}00295\ \ \ \ \ \textcolor{keywordflow}{case}\ 1:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00296}00296\ \ \ \ \ \textcolor{keywordflow}{case}\ 2:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00297}00297\ \ \ \ \ \ \ \ \ light\_color\ =\ glm::vec4(1.0f,\ 0.0f,\ 0.0f,\ 3.6f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00298}00298\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00299}00299\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00300}00300\ \ \ \ \ \textcolor{keywordflow}{case}\ 3:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00301}00301\ \ \ \ \ \ \ \ \ light\_color\ =\ glm::vec4(0.0f,\ 0.0f,\ 1.0f,\ 3.0f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00302}00302\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00303}00303\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00304}00304\ \ \ \ \ \textcolor{keywordflow}{case}\ 4:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00305}00305\ \ \ \ \ \ \ \ \ light\_color\ =\ glm::vec4(1.0f,\ 0.0f,\ 1.0f,\ 1.8f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00306}00306\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00307}00307\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00308}00308\ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00309}00309\ \ \ \ \ \ \ \ \ light\_color\ =\ glm::vec4(1.0f,\ 1.0f,\ 1.0f,\ 2.4f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00310}00310\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00311}00311\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00312}00312\ \ \ \ \ AddLight(\textcolor{keyword}{true},\ pos\ +\ forward\ *\ 0.5f\ +\ light\_height,\ light\_color);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00313}00313\ \ \ \ \ skip\_light:}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00314}00314\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00315}00315\ \ \ \ \ pos\ +=\ one\_less;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00316}00316\ \ \ \ \ segments-\/-\/;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00317}00317\ \ \ \ \ \textcolor{keywordflow}{if}\ (segments\ <=\ 0)\ \textcolor{keywordflow}{break};\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00318}00318\ \ \ \ \ turn\ =\ (rand()\ \%\ 3)\ -\/\ 1;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00319}00319\ \ \ \ \ \textcolor{keywordflow}{if}\ (turn\ ==\ last\_turn)\ turn\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00320}00320\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00321}00321\ \ \ \ \ \textcolor{keywordflow}{if}\ ((rand()\ \%\ 4)\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00322}00322\ \ \ \ \ \ \ \ \ Material\ *material\ =\ \doxymbox{\hyperlink{materials_8cpp_ad85f19bcfa435b46441618342f872a11}{getMaterial}}(\textcolor{stringliteral}{"{}materials/skull.mat"{}});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00323}00323\ \ \ \ \ \ \ \ \ models.push\_back(CreateRoomModel(material));}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00324}00324\ \ \ \ \ \ \ \ \ models[models.size()-\/1]-\/>loadOBJ(\textcolor{stringliteral}{"{}./models/skull.obj"{}});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00325}00325\ \ \ \ \ \ \ \ \ getChild(getChildCount()-\/1)-\/>transform.set(}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00326}00326\ \ \ \ \ \ \ \ \ \ \ \ \ pos\ +\ direction\ *\ 0.4f\ +\ glm::vec3((\textcolor{keywordtype}{float})(rand()\ \%\ 11)\ /\ 7.5f\ -\/\ 0.5f,\ 0.0f,\ 0.0f),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00327}00327\ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec3(0.0f,\ rotation\ +\ (\textcolor{keywordtype}{float})(rand()\ \%\ 91)\ -\/\ 45.0f,\ 180.0f),}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00328}00328\ \ \ \ \ \ \ \ \ \ \ \ \ glm::vec3(0.0125f,\ 0.0125f,\ 0.0125f)}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00329}00329\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00330}00330\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Skull\ spanwed!\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00331}00331\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00332}00332\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00333}00333\ \ \ \ \ \textcolor{keywordflow}{switch}\ (turn)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00334}00334\ \ \ \ \ \textcolor{keywordflow}{case}\ -\/1:\ \textcolor{comment}{//\ turn\ right}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00335}00335\ \ \ \ \ \ \ \ \ last\_turn\ =\ turn;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00336}00336\ \ \ \ \ \ \ \ \ right[right.size()-\/1]\ -\/=\ direction;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00337}00337\ \ \ \ \ \ \ \ \ corner\ =\ glm::vec3(-\/corner.z,\ 0.0f,\ corner.x);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00338}00338\ \ \ \ \ \ \ \ \ direction\ =\ glm::vec3(-\/direction.z,\ 0.0f,\ direction.x);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00339}00339\ \ \ \ \ \ \ \ \ left.push\_back(direction);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00340}00340\ \ \ \ \ \ \ \ \ rotation\ -\/=\ 90.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00341}00341\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00342}00342\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00343}00343\ \ \ \ \ \textcolor{keywordflow}{case}\ 1:\ \textcolor{comment}{//\ turn\ left}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00344}00344\ \ \ \ \ \ \ \ \ last\_turn\ =\ turn;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00345}00345\ \ \ \ \ \ \ \ \ left[left.size()-\/1]\ -\/=\ direction;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00346}00346\ \ \ \ \ \ \ \ \ corner\ =\ glm::vec3(corner.z,\ 0.0f,\ -\/corner.x);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00347}00347\ \ \ \ \ \ \ \ \ direction\ =\ glm::vec3(direction.z,\ 0.0f,\ -\/direction.x);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00348}00348\ \ \ \ \ \ \ \ \ right.push\_back(direction);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00349}00349\ \ \ \ \ \ \ \ \ rotation\ +=\ 90.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00350}00350\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00351}00351\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00352}00352\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00353}00353\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00354}00354\ \ \ \ \ AddWall(glm::vec3(1.5f,\ 0.0f,\ 0.04f),\ glm::vec3(0.75f,\ 3.0f,\ 0.04f),\ models[1]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00355}00355\ \ \ \ \ AddWall(glm::vec3(0.75f,\ 2.5f,\ 0.04f),\ glm::vec3(-\/0.75f,\ 3.0f,\ 0.04f),\ models[1]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00356}00356\ \ \ \ \ AddWall(glm::vec3(-\/0.75f,\ 0.0f,\ 0.04f),\ glm::vec3(-\/1.5f,\ 3.0f,\ 0.04f),\ models[1]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00357}00357\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00358}00358\ \ \ \ \ direction\ *=\ 0.5f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00359}00359\ \ \ \ \ pos\ +=\ direction;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00360}00360\ \ \ \ \ exit\_pos\ =\ pos;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00361}00361\ \ \ \ \ exit\_rot\ =\ glm::vec3(0.0f,\ rotation,\ 0.0f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00362}00362\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00363}00363\ \ \ \ \ direction\ =\ glm::vec3(direction.z,\ 0.0f,\ -\/direction.x);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00364}00364\ \ \ \ \ pos\ -\/=\ direction;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00365}00365\ \ \ \ \ direction\ *=\ 0.5f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00366}00366\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00367}00367\ \ \ \ \ AddWall(pos,\ pos\ +\ direction\ +\ wall\_height,\ models[1]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00368}00368\ \ \ \ \ pos\ +=\ direction\ +\ door\_height;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00369}00369\ \ \ \ \ AddWall(pos,\ pos\ +\ direction\ *\ 2.0f\ +\ wall\_height\ -\/\ door\_height,\ models[1]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00370}00370\ \ \ \ \ pos\ +=\ direction\ *\ 2.0f\ -\/\ door\_height;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00371}00371\ \ \ \ \ AddWall(pos,\ pos\ +\ direction\ +\ wall\_height,\ models[1]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00372}00372\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00373}00373\ \ \ \ \ pos\ =\ glm::vec3(-\/1.5f,\ 0.0f,\ 0.0f);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00374}00374\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ count\ =\ right.size();}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00375}00375\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00376}00376\ \ \ \ \ \ \ \ \ glm::vec3\ end\ =\ pos\ +\ right[i];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00377}00377\ \ \ \ \ \ \ \ \ AddWall(pos,\ end\ +\ wall\_height,\ models[1]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00378}00378\ \ \ \ \ \ \ \ \ pos\ =\ end;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00379}00379\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00380}00380\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00381}00381\ \ \ \ \ pos\ +=\ direction\ *\ 4.0f;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00382}00382\ \ \ \ \ count\ =\ left.size();}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00383}00383\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ count;\ i\ >\ 0;\ i-\/-\/)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00384}00384\ \ \ \ \ \ \ \ \ glm::vec3\ end\ =\ pos\ -\/\ left[i-\/1];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00385}00385\ \ \ \ \ \ \ \ \ AddWall(pos,\ end\ +\ wall\_height,\ models[1]);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00386}00386\ \ \ \ \ \ \ \ \ pos\ =\ end;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00387}00387\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00388}00388\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00389}00389\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ models.size();\ i++)\ models[i]-\/>bindModel();}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00390}00390\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00391}00391\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00392}00392\ Models::ObjModel*\ Room3D::CreateRoomModel(Material\ *material)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00393}00393\ \ \ \ \ Model3D\ *model\ =\ \textcolor{keyword}{new}\ Model3D();}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00394}00394\ \ \ \ \ Models::ObjModel\ *obj\ =\ \textcolor{keyword}{new}\ Models::ObjModel();}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00395}00395\ \ \ \ \ model-\/>name\ =\ \textcolor{stringliteral}{"{}room\_model"{}};}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00396}00396\ \ \ \ \ model-\/>model\ =\ obj;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00397}00397\ \ \ \ \ model-\/>material\ =\ material;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00398}00398\ \ \ \ \ model-\/>setParent(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00399}00399\ \ \ \ \ \textcolor{keywordflow}{return}\ obj;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00400}00400\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00401}00401\ }
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00402}00402\ Room3D::Room3D(\textcolor{keywordtype}{int}\ number)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00403}00403\ \ \ \ \ \textcolor{keywordtype}{char}\ path[128];}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00404}00404\ \ \ \ \ snprintf(path,\ \textcolor{keyword}{sizeof}(path),\ \textcolor{stringliteral}{"{}rooms/room\%03d.txt"{}},\ number);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00405}00405\ \ \ \ \ name\ =\ path;}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00406}00406\ \ \ \ \ printf(\textcolor{stringliteral}{"{}\%s\(\backslash\)n"{}},\ path);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00407}00407\ \ \ \ \ FILE\ *file\ =\ fopen(path,\ \textcolor{stringliteral}{"{}r"{}});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00408}00408\ \ \ \ \ \textcolor{keywordflow}{if}\ (file)\ ReadRoom3D(file);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00409}00409\ \ \ \ \ \textcolor{keywordflow}{else}\ GenerateRoom3D(number);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00410}00410\ \}}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00411}00411\ Room3D::Room3D(\textcolor{keywordtype}{char}*\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00412}00412\ \ \ \ \ printf(\textcolor{stringliteral}{"{}\%s\(\backslash\)n"{}},\ path);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00413}00413\ \ \ \ \ FILE\ *file\ =\ fopen(path,\ \textcolor{stringliteral}{"{}r"{}});}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00414}00414\ \ \ \ \ \textcolor{keywordflow}{if}\ (file)\ ReadRoom3D(file);}
+\DoxyCodeLine{\Hypertarget{room3d_8cpp_source_l00415}00415\ \}}
+
+\end{DoxyCode}

@@ -3,7 +3,7 @@
 
 #include "nodes/node3d.h"
 #define SHADOW_MAP_RESOLUTION 256
-#define SHADOW_MAX_RANGE 16
+#define SHADOW_MAX_RANGE 64
 #include <vector>
 
 extern bool force_all_shadows;
@@ -17,8 +17,6 @@ private:
     GLuint lightQuery, shadowQuery;
     bool has_shadows, drawn_shadows;
 
-    void getProjections();
-
 public:
     glm::vec4 light_color = glm::vec4(1.0f);
     glm::vec3 light_extent = glm::vec3(0.001f);
@@ -28,6 +26,8 @@ public:
     
     static void RenderLights();
     static void RedrawShadows();
+
+    void getProjections();
     virtual bool drawShadowMap(bool force = false);
     static void QueryLights();
 

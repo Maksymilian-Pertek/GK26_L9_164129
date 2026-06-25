@@ -69,9 +69,6 @@ Light3D::Light3D(bool shadows) : has_shadows(shadows) {
     glFramebufferTexture(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, depth, 0);
     glDrawBuffer(GL_NONE);
     glReadBuffer(GL_NONE);
-
-    getProjections();
-    drawShadowMap();
 }
 Light3D::~Light3D() {
 	lights.erase(
@@ -116,23 +113,24 @@ void Light3D::drawLight() {
 }
 
 bool force_all_shadows = false;
-#define shadow_budget 4
+float distance_budget = 0.25f;
+size_t shadows_budget = 2;
 size_t shadow_index = 0;
 void Light3D::RedrawShadows() {
     size_t count = lights.size();
     if (count == 0) return;
     
     if (force_all_shadows) {
-        for (size_t i = 0; i < count; i++) {
-            lights[i]->drawShadowMap(true);
+        while (count--) {
+            lights[count]->drawShadowMap(true);
         }
         return;
     }
-    for (size_t i = 0; i < shadow_budget; ) {
-        if (lights[shadow_index++]->drawShadowMap()) i++;
-        if (shadow_index >= count) goto reset_index;
+    while (count) {
+        if (lights[shadow_index++]->drawShadowMap()) count--;
+        if (shadow_index >= lights.size()) goto reset_index;
     }
-    if (shadow_index < count) return;
+    if (shadow_index < lights.size()) return;
 reset_index: shadow_index = 0;
 }
 bool Light3D::drawShadowMap(bool force) {
@@ -143,7 +141,7 @@ bool Light3D::drawShadowMap(bool force) {
 
     if (!force) {
         glm::vec3 player_pos = player->transform.get_position();
-        if (glm::distance(world_pos, player_pos) > range) return false;
+        if (glm::distance(world_pos, player_pos) > range * distance_budget) return false;
     }
 
     glBeginQuery(GL_TIME_ELAPSED, shadowQuery);
