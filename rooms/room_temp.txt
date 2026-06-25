@@ -1,0 +1,6 @@
+# texture <nazwa:str> <- ładuje jedną teksturę po nazwie
+# pack <nazwa:str> <maks:int> <- ładuje kilka tekstur z foderu po nazwie na bazie maski bitowej
+# model <id:int> <nazwa:str> <- ładuje model o teksturze
+# floor/wall/ceil <from:vec3> <to:vec3> <- tworzy daną powierzchnię z kolizją
+# ^ dodanie <id:int> na końcu dodaje ją do siatki
+# transform <id:int> <pos:vec3> <rot:vec3> <scale:vec3> <- transformuje połozenie modelu

@@ -1,0 +1,121 @@
+\doxysection{src/\+shaderprogram.cpp File Reference}
+\hypertarget{shaderprogram_8cpp}{}\label{shaderprogram_8cpp}\index{src/shaderprogram.cpp@{src/shaderprogram.cpp}}
+{\ttfamily \+\#include "{}shaderprogram.\+h"{}}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$map$>$}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$fstream$>$}\newline
+{\ttfamily \+\#include $<$sys/\+types.\+h$>$}\newline
+{\ttfamily \+\#include $<$dirent.\+h$>$}\newline
+{\ttfamily \+\#include $<$cstdlib$>$}\newline
+Include dependency graph for shaderprogram.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{shaderprogram_8cpp_a9f0fe0c105c553fe28c933db8169ef60}{init\+Shaders}} ()
+\item 
+void \doxymbox{\hyperlink{shaderprogram_8cpp_a44c3ba0f6f8027c728dc718518ce898e}{free\+Shaders}} ()
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{shaderprogram_8cpp_a1a7593fc75b5a15cfc21eaad982283b4}{load\+Shader}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{shaderprogram_8cpp_a5add2276075ba7b97deb7ae5f681a764}{get\+Shader}} (const char \texorpdfstring{$\ast$}{*}filename)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{shaderprogram_8cpp_ae2e39c67dd51ca0edadd72a7cd3f45fc}{screen\+Shader}}
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{shaderprogram_8cpp_a1911b0518b9aa607c5120f4ff3175808}{global\+Light\+Shader}}
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{shaderprogram_8cpp_a0dc2af0a5c8ee22e3bab8de3aa6ac359}{emission\+Shader}}
+\item 
+std::\+vector$<$ Shader \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{shaderprogram_8cpp_a69f882263c5ee2bf8d53b4e5f9578a03}{world\+Shaders}}
+\item 
+std::\+vector$<$ Shader \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{shaderprogram_8cpp_adcec1da9a71768b96d714921420494d3}{screen\+Shaders}}
+\item 
+std::\+map$<$ std::\+string, Shader \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{shaderprogram_8cpp_af55a7b51a82b53caf0684c90640a1a3d}{shader\+\_\+map}}
+\end{DoxyCompactItemize}
+
+
+\label{shaderprogram_8cpp_doc-func-members}
+\Hypertarget{shaderprogram_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{shaderprogram_8cpp_a44c3ba0f6f8027c728dc718518ce898e}\index{shaderprogram.cpp@{shaderprogram.cpp}!freeShaders@{freeShaders}}
+\index{freeShaders@{freeShaders}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{freeShaders()}{freeShaders()}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_a44c3ba0f6f8027c728dc718518ce898e} 
+void free\+Shaders (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 1
+\Hypertarget{shaderprogram_8cpp_a5add2276075ba7b97deb7ae5f681a764}\index{shaderprogram.cpp@{shaderprogram.cpp}!getShader@{getShader}}
+\index{getShader@{getShader}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{getShader()}{getShader()}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_a5add2276075ba7b97deb7ae5f681a764} 
+Shader \texorpdfstring{$\ast$}{*} get\+Shader (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 2
+Here is the caller graph for this function:\+
+% FIG 3
+\Hypertarget{shaderprogram_8cpp_a9f0fe0c105c553fe28c933db8169ef60}\index{shaderprogram.cpp@{shaderprogram.cpp}!initShaders@{initShaders}}
+\index{initShaders@{initShaders}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{initShaders()}{initShaders()}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_a9f0fe0c105c553fe28c933db8169ef60} 
+void init\+Shaders (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 4
+Here is the caller graph for this function:\+
+% FIG 5
+\Hypertarget{shaderprogram_8cpp_a1a7593fc75b5a15cfc21eaad982283b4}\index{shaderprogram.cpp@{shaderprogram.cpp}!loadShader@{loadShader}}
+\index{loadShader@{loadShader}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{loadShader()}{loadShader()}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_a1a7593fc75b5a15cfc21eaad982283b4} 
+Shader \texorpdfstring{$\ast$}{*} load\+Shader (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 6
+
+
+\label{shaderprogram_8cpp_doc-var-members}
+\Hypertarget{shaderprogram_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{shaderprogram_8cpp_a0dc2af0a5c8ee22e3bab8de3aa6ac359}\index{shaderprogram.cpp@{shaderprogram.cpp}!emissionShader@{emissionShader}}
+\index{emissionShader@{emissionShader}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{emissionShader}{emissionShader}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_a0dc2af0a5c8ee22e3bab8de3aa6ac359} 
+Shader\texorpdfstring{$\ast$}{*} emission\+Shader}
+
+\Hypertarget{shaderprogram_8cpp_a1911b0518b9aa607c5120f4ff3175808}\index{shaderprogram.cpp@{shaderprogram.cpp}!globalLightShader@{globalLightShader}}
+\index{globalLightShader@{globalLightShader}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{globalLightShader}{globalLightShader}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_a1911b0518b9aa607c5120f4ff3175808} 
+Shader\texorpdfstring{$\ast$}{*} global\+Light\+Shader}
+
+\Hypertarget{shaderprogram_8cpp_ae2e39c67dd51ca0edadd72a7cd3f45fc}\index{shaderprogram.cpp@{shaderprogram.cpp}!screenShader@{screenShader}}
+\index{screenShader@{screenShader}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{screenShader}{screenShader}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_ae2e39c67dd51ca0edadd72a7cd3f45fc} 
+Shader\texorpdfstring{$\ast$}{*} screen\+Shader}
+
+\Hypertarget{shaderprogram_8cpp_adcec1da9a71768b96d714921420494d3}\index{shaderprogram.cpp@{shaderprogram.cpp}!screenShaders@{screenShaders}}
+\index{screenShaders@{screenShaders}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{screenShaders}{screenShaders}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_adcec1da9a71768b96d714921420494d3} 
+std::\+vector$<$Shader\texorpdfstring{$\ast$}{*}$>$ screen\+Shaders}
+
+\Hypertarget{shaderprogram_8cpp_af55a7b51a82b53caf0684c90640a1a3d}\index{shaderprogram.cpp@{shaderprogram.cpp}!shader\_map@{shader\_map}}
+\index{shader\_map@{shader\_map}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{shader\_map}{shader\_map}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_af55a7b51a82b53caf0684c90640a1a3d} 
+std::\+map$<$std::\+string,Shader\texorpdfstring{$\ast$}{*}$>$ shader\+\_\+map}
+
+\Hypertarget{shaderprogram_8cpp_a69f882263c5ee2bf8d53b4e5f9578a03}\index{shaderprogram.cpp@{shaderprogram.cpp}!worldShaders@{worldShaders}}
+\index{worldShaders@{worldShaders}!shaderprogram.cpp@{shaderprogram.cpp}}
+\doxysubsubsection{\texorpdfstring{worldShaders}{worldShaders}}
+{\footnotesize\ttfamily \label{shaderprogram_8cpp_a69f882263c5ee2bf8d53b4e5f9578a03} 
+std::\+vector$<$Shader\texorpdfstring{$\ast$}{*}$>$ world\+Shaders}
+

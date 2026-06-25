@@ -1,0 +1,116 @@
+\doxysection{src/\+inputs.cpp File Reference}
+\hypertarget{inputs_8cpp}{}\label{inputs_8cpp}\index{src/inputs.cpp@{src/inputs.cpp}}
+{\ttfamily \+\#include "{}inputs.\+h"{}}\newline
+{\ttfamily \+\#include "{}main\+\_\+file.\+h"{}}\newline
+Include dependency graph for inputs.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{inputs_8cpp_aa9a7509d7113cfe6be6c0bdebb5dec0b}{set\+\_\+cursor}} (int mode)
+\item 
+float \doxymbox{\hyperlink{inputs_8cpp_aa543416528fb6652c87f8a3d7d9226ba}{key\+\_\+axis}} (int positive, int negative)
+\item 
+void \doxymbox{\hyperlink{inputs_8cpp_aa4b16b10c35497d3397d6eb647807ec9}{toggle\+\_\+on}} (int bits)
+\item 
+void \doxymbox{\hyperlink{inputs_8cpp_ad53c012e80d89429c20e28955fd72b9c}{toggle\+\_\+off}} (int bits)
+\item 
+bool \doxymbox{\hyperlink{inputs_8cpp_a85eaa07e8d9e846743173655c9adf446}{is\+\_\+any\+\_\+toggled}} (int bits)
+\item 
+bool \doxymbox{\hyperlink{inputs_8cpp_a85f908e03dd6c6f319de57a21cf1be28}{are\+\_\+all\+\_\+toggled}} (int bits)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{inputs_8cpp_abc276e47b85df9dd59f248e663b3b971}{total\+\_\+time}} = 0
+\item 
+double \doxymbox{\hyperlink{inputs_8cpp_a14b63b1237cbab23c02957e583b5c404}{xpos}} = 0
+\item 
+double \doxymbox{\hyperlink{inputs_8cpp_a0cdebacabf02eca9293328d9ae7e2b49}{ypos}} = 0
+\item 
+int \doxymbox{\hyperlink{inputs_8cpp_af3b2b8ffe2b1effcf3983354beb28099}{cursor}} = GLFW\+\_\+\+CURSOR\+\_\+\+NORMAL
+\item 
+unsigned int \doxymbox{\hyperlink{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15}{toggles}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{inputs_8cpp_doc-func-members}
+\Hypertarget{inputs_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{inputs_8cpp_a85f908e03dd6c6f319de57a21cf1be28}\index{inputs.cpp@{inputs.cpp}!are\_all\_toggled@{are\_all\_toggled}}
+\index{are\_all\_toggled@{are\_all\_toggled}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{are\_all\_toggled()}{are\_all\_toggled()}}
+{\footnotesize\ttfamily \label{inputs_8cpp_a85f908e03dd6c6f319de57a21cf1be28} 
+bool are\+\_\+all\+\_\+toggled (\begin{DoxyParamCaption}\item[{int}]{bits}{}\end{DoxyParamCaption})}
+
+\Hypertarget{inputs_8cpp_a85eaa07e8d9e846743173655c9adf446}\index{inputs.cpp@{inputs.cpp}!is\_any\_toggled@{is\_any\_toggled}}
+\index{is\_any\_toggled@{is\_any\_toggled}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{is\_any\_toggled()}{is\_any\_toggled()}}
+{\footnotesize\ttfamily \label{inputs_8cpp_a85eaa07e8d9e846743173655c9adf446} 
+bool is\+\_\+any\+\_\+toggled (\begin{DoxyParamCaption}\item[{int}]{bits}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 1
+\Hypertarget{inputs_8cpp_aa543416528fb6652c87f8a3d7d9226ba}\index{inputs.cpp@{inputs.cpp}!key\_axis@{key\_axis}}
+\index{key\_axis@{key\_axis}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{key\_axis()}{key\_axis()}}
+{\footnotesize\ttfamily \label{inputs_8cpp_aa543416528fb6652c87f8a3d7d9226ba} 
+float key\+\_\+axis (\begin{DoxyParamCaption}\item[{int}]{positive}{, }\item[{int}]{negative}{}\end{DoxyParamCaption})}
+
+\Hypertarget{inputs_8cpp_aa9a7509d7113cfe6be6c0bdebb5dec0b}\index{inputs.cpp@{inputs.cpp}!set\_cursor@{set\_cursor}}
+\index{set\_cursor@{set\_cursor}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{set\_cursor()}{set\_cursor()}}
+{\footnotesize\ttfamily \label{inputs_8cpp_aa9a7509d7113cfe6be6c0bdebb5dec0b} 
+void set\+\_\+cursor (\begin{DoxyParamCaption}\item[{int}]{mode}{}\end{DoxyParamCaption})}
+
+\Hypertarget{inputs_8cpp_ad53c012e80d89429c20e28955fd72b9c}\index{inputs.cpp@{inputs.cpp}!toggle\_off@{toggle\_off}}
+\index{toggle\_off@{toggle\_off}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{toggle\_off()}{toggle\_off()}}
+{\footnotesize\ttfamily \label{inputs_8cpp_ad53c012e80d89429c20e28955fd72b9c} 
+void toggle\+\_\+off (\begin{DoxyParamCaption}\item[{int}]{bits}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 2
+\Hypertarget{inputs_8cpp_aa4b16b10c35497d3397d6eb647807ec9}\index{inputs.cpp@{inputs.cpp}!toggle\_on@{toggle\_on}}
+\index{toggle\_on@{toggle\_on}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{toggle\_on()}{toggle\_on()}}
+{\footnotesize\ttfamily \label{inputs_8cpp_aa4b16b10c35497d3397d6eb647807ec9} 
+void toggle\+\_\+on (\begin{DoxyParamCaption}\item[{int}]{bits}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 3
+
+
+\label{inputs_8cpp_doc-var-members}
+\Hypertarget{inputs_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{inputs_8cpp_af3b2b8ffe2b1effcf3983354beb28099}\index{inputs.cpp@{inputs.cpp}!cursor@{cursor}}
+\index{cursor@{cursor}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{cursor}{cursor}}
+{\footnotesize\ttfamily \label{inputs_8cpp_af3b2b8ffe2b1effcf3983354beb28099} 
+int cursor = GLFW\+\_\+\+CURSOR\+\_\+\+NORMAL}
+
+\Hypertarget{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15}\index{inputs.cpp@{inputs.cpp}!toggles@{toggles}}
+\index{toggles@{toggles}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{toggles}{toggles}}
+{\footnotesize\ttfamily \label{inputs_8cpp_a6b5a7e3cc416d4ee97512aa3372abd15} 
+unsigned int toggles = 0}
+
+\Hypertarget{inputs_8cpp_abc276e47b85df9dd59f248e663b3b971}\index{inputs.cpp@{inputs.cpp}!total\_time@{total\_time}}
+\index{total\_time@{total\_time}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{total\_time}{total\_time}}
+{\footnotesize\ttfamily \label{inputs_8cpp_abc276e47b85df9dd59f248e663b3b971} 
+double total\+\_\+time = 0}
+
+\Hypertarget{inputs_8cpp_a14b63b1237cbab23c02957e583b5c404}\index{inputs.cpp@{inputs.cpp}!xpos@{xpos}}
+\index{xpos@{xpos}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{xpos}{xpos}}
+{\footnotesize\ttfamily \label{inputs_8cpp_a14b63b1237cbab23c02957e583b5c404} 
+double xpos = 0}
+
+\Hypertarget{inputs_8cpp_a0cdebacabf02eca9293328d9ae7e2b49}\index{inputs.cpp@{inputs.cpp}!ypos@{ypos}}
+\index{ypos@{ypos}!inputs.cpp@{inputs.cpp}}
+\doxysubsubsection{\texorpdfstring{ypos}{ypos}}
+{\footnotesize\ttfamily \label{inputs_8cpp_a0cdebacabf02eca9293328d9ae7e2b49} 
+double ypos = 0}
+

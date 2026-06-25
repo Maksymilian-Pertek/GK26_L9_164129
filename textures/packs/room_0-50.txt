@@ -1,0 +1,3 @@
+textures/room_0-50/FLOOR_01.png
+textures/room_0-50/WALL_01.png
+textures/room_0-50/ROOF_01.png

@@ -1,0 +1,194 @@
+\doxysection{src/\+ssao.cpp File Reference}
+\hypertarget{ssao_8cpp}{}\label{ssao_8cpp}\index{src/ssao.cpp@{src/ssao.cpp}}
+{\ttfamily \+\#include "{}ssao.\+h"{}}\newline
+{\ttfamily \+\#include "{}inputs.\+h"{}}\newline
+{\ttfamily \+\#include "{}main\+\_\+file.\+h"{}}\newline
+{\ttfamily \+\#include $<$glm/\+gtc/\+type\+\_\+ptr.\+hpp$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$random$>$}\newline
+Include dependency graph for ssao.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{ssao_8cpp_a656b57de5d8b307c1960afe738ea686f}{DOWNSCALE}}~1
+\item 
+\+\#define \doxymbox{\hyperlink{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}{SAMPLE\+\_\+\+COUNT}}~16
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{ssao_8cpp_a7d25e191373a1048e2f95783d36912f6}{initialize\+Random\+Values}} ()
+\item 
+void \doxymbox{\hyperlink{ssao_8cpp_aa1bd66f6b9b173f05fdd73010c91d26c}{set\+Screen\+Size}} (int width, int height)
+\item 
+GLuint \doxymbox{\hyperlink{ssao_8cpp_a807c33c67a1ec34aef16836a5a5edae5}{mask\+SSAO}} ()
+\item 
+void \doxymbox{\hyperlink{ssao_8cpp_ae35ff09286456afedb3c3e7e5df0cd4e}{render\+SSAO}} ()
+\item 
+void \doxymbox{\hyperlink{ssao_8cpp_aaae6f196212ea5208168738a36b81748}{init\+SSAO}} ()
+\item 
+void \doxymbox{\hyperlink{ssao_8cpp_a3ece3f1407c0c992b9284ce369410fbf}{free\+SSAO}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+GLuint \doxymbox{\hyperlink{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}{noise\+Texture}} = 0
+\item 
+GLuint \doxymbox{\hyperlink{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}{ssao\+Buffer}} = 0
+\item 
+GLuint \doxymbox{\hyperlink{ssao_8cpp_ae110d8e473a82863577a25337a000b83}{ssao\+Value}} = 0
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}{ssao}}
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}{blur}}
+\item 
+int \doxymbox{\hyperlink{ssao_8cpp_aac374e320caaadeca4874add33b62af2}{w}}
+\item 
+int \doxymbox{\hyperlink{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}{h}}
+\item 
+GLuint \doxymbox{\hyperlink{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5}{mask\+Query}}
+\item 
+GLuint \doxymbox{\hyperlink{ssao_8cpp_ad7fd48da8b1aed07593a5d8eb04c73dc}{ssao\+Query}}
+\item 
+glm::\+vec3 \doxymbox{\hyperlink{ssao_8cpp_a65157f3972227efb687ea4c6509ef883}{ssao\+Kernel}} \+[\doxymbox{\hyperlink{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}{SAMPLE\+\_\+\+COUNT}}]\+
+\end{DoxyCompactItemize}
+
+
+\label{ssao_8cpp_doc-define-members}
+\Hypertarget{ssao_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{ssao_8cpp_a656b57de5d8b307c1960afe738ea686f}\index{ssao.cpp@{ssao.cpp}!DOWNSCALE@{DOWNSCALE}}
+\index{DOWNSCALE@{DOWNSCALE}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{DOWNSCALE}{DOWNSCALE}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a656b57de5d8b307c1960afe738ea686f} 
+\+\#define DOWNSCALE~1}
+
+\Hypertarget{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}\index{ssao.cpp@{ssao.cpp}!SAMPLE\_COUNT@{SAMPLE\_COUNT}}
+\index{SAMPLE\_COUNT@{SAMPLE\_COUNT}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{SAMPLE\_COUNT}{SAMPLE\_COUNT}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a1682c770d91c5d167b621a782be940d4} 
+\+\#define SAMPLE\+\_\+\+COUNT~16}
+
+
+
+\label{ssao_8cpp_doc-func-members}
+\Hypertarget{ssao_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{ssao_8cpp_a3ece3f1407c0c992b9284ce369410fbf}\index{ssao.cpp@{ssao.cpp}!freeSSAO@{freeSSAO}}
+\index{freeSSAO@{freeSSAO}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{freeSSAO()}{freeSSAO()}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a3ece3f1407c0c992b9284ce369410fbf} 
+void free\+SSAO (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 1
+\Hypertarget{ssao_8cpp_a7d25e191373a1048e2f95783d36912f6}\index{ssao.cpp@{ssao.cpp}!initializeRandomValues@{initializeRandomValues}}
+\index{initializeRandomValues@{initializeRandomValues}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{initializeRandomValues()}{initializeRandomValues()}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a7d25e191373a1048e2f95783d36912f6} 
+void initialize\+Random\+Values (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 2
+\Hypertarget{ssao_8cpp_aaae6f196212ea5208168738a36b81748}\index{ssao.cpp@{ssao.cpp}!initSSAO@{initSSAO}}
+\index{initSSAO@{initSSAO}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{initSSAO()}{initSSAO()}}
+{\footnotesize\ttfamily \label{ssao_8cpp_aaae6f196212ea5208168738a36b81748} 
+void init\+SSAO (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 3
+Here is the caller graph for this function:\+
+% FIG 4
+\Hypertarget{ssao_8cpp_a807c33c67a1ec34aef16836a5a5edae5}\index{ssao.cpp@{ssao.cpp}!maskSSAO@{maskSSAO}}
+\index{maskSSAO@{maskSSAO}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{maskSSAO()}{maskSSAO()}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a807c33c67a1ec34aef16836a5a5edae5} 
+GLuint mask\+SSAO (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 5
+Here is the caller graph for this function:\+
+% FIG 6
+\Hypertarget{ssao_8cpp_ae35ff09286456afedb3c3e7e5df0cd4e}\index{ssao.cpp@{ssao.cpp}!renderSSAO@{renderSSAO}}
+\index{renderSSAO@{renderSSAO}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{renderSSAO()}{renderSSAO()}}
+{\footnotesize\ttfamily \label{ssao_8cpp_ae35ff09286456afedb3c3e7e5df0cd4e} 
+void render\+SSAO (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 7
+\Hypertarget{ssao_8cpp_aa1bd66f6b9b173f05fdd73010c91d26c}\index{ssao.cpp@{ssao.cpp}!setScreenSize@{setScreenSize}}
+\index{setScreenSize@{setScreenSize}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{setScreenSize()}{setScreenSize()}}
+{\footnotesize\ttfamily \label{ssao_8cpp_aa1bd66f6b9b173f05fdd73010c91d26c} 
+void set\+Screen\+Size (\begin{DoxyParamCaption}\item[{int}]{width}{, }\item[{int}]{height}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 8
+
+
+\label{ssao_8cpp_doc-var-members}
+\Hypertarget{ssao_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2}\index{ssao.cpp@{ssao.cpp}!blur@{blur}}
+\index{blur@{blur}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{blur}{blur}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a0f5e826b921becac45e78c2565d631d2} 
+Shader \texorpdfstring{$\ast$}{*} blur}
+
+\Hypertarget{ssao_8cpp_a16611451551e3d15916bae723c3f59f7}\index{ssao.cpp@{ssao.cpp}!h@{h}}
+\index{h@{h}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{h}{h}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a16611451551e3d15916bae723c3f59f7} 
+int h}
+
+\Hypertarget{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5}\index{ssao.cpp@{ssao.cpp}!maskQuery@{maskQuery}}
+\index{maskQuery@{maskQuery}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{maskQuery}{maskQuery}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a803dd15fda083bbec1ed9e9e93b92ab5} 
+GLuint mask\+Query}
+
+\Hypertarget{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a}\index{ssao.cpp@{ssao.cpp}!noiseTexture@{noiseTexture}}
+\index{noiseTexture@{noiseTexture}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{noiseTexture}{noiseTexture}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a3c656d66e493b5aaf997a8d102f0fc0a} 
+GLuint noise\+Texture = 0}
+
+\Hypertarget{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a}\index{ssao.cpp@{ssao.cpp}!ssao@{ssao}}
+\index{ssao@{ssao}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{ssao}{ssao}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a1fa61358c7f05aa4756561b48344e49a} 
+Shader\texorpdfstring{$\ast$}{*} ssao}
+
+\Hypertarget{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2}\index{ssao.cpp@{ssao.cpp}!ssaoBuffer@{ssaoBuffer}}
+\index{ssaoBuffer@{ssaoBuffer}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{ssaoBuffer}{ssaoBuffer}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a70ac69f7f77625046144117b078a2ab2} 
+GLuint ssao\+Buffer = 0}
+
+\Hypertarget{ssao_8cpp_a65157f3972227efb687ea4c6509ef883}\index{ssao.cpp@{ssao.cpp}!ssaoKernel@{ssaoKernel}}
+\index{ssaoKernel@{ssaoKernel}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{ssaoKernel}{ssaoKernel}}
+{\footnotesize\ttfamily \label{ssao_8cpp_a65157f3972227efb687ea4c6509ef883} 
+glm::\+vec3 ssao\+Kernel\+[\doxymbox{\hyperlink{ssao_8cpp_a1682c770d91c5d167b621a782be940d4}{SAMPLE\+\_\+\+COUNT}}]\+}
+
+\Hypertarget{ssao_8cpp_ad7fd48da8b1aed07593a5d8eb04c73dc}\index{ssao.cpp@{ssao.cpp}!ssaoQuery@{ssaoQuery}}
+\index{ssaoQuery@{ssaoQuery}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{ssaoQuery}{ssaoQuery}}
+{\footnotesize\ttfamily \label{ssao_8cpp_ad7fd48da8b1aed07593a5d8eb04c73dc} 
+GLuint ssao\+Query}
+
+\Hypertarget{ssao_8cpp_ae110d8e473a82863577a25337a000b83}\index{ssao.cpp@{ssao.cpp}!ssaoValue@{ssaoValue}}
+\index{ssaoValue@{ssaoValue}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{ssaoValue}{ssaoValue}}
+{\footnotesize\ttfamily \label{ssao_8cpp_ae110d8e473a82863577a25337a000b83} 
+GLuint ssao\+Value = 0}
+
+\Hypertarget{ssao_8cpp_aac374e320caaadeca4874add33b62af2}\index{ssao.cpp@{ssao.cpp}!w@{w}}
+\index{w@{w}!ssao.cpp@{ssao.cpp}}
+\doxysubsubsection{\texorpdfstring{w}{w}}
+{\footnotesize\ttfamily \label{ssao_8cpp_aac374e320caaadeca4874add33b62af2} 
+int w}
+

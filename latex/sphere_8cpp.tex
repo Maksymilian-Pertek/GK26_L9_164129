@@ -1,0 +1,55 @@
+\doxysection{src/\+models/\+sphere.cpp File Reference}
+\hypertarget{sphere_8cpp}{}\label{sphere_8cpp}\index{src/models/sphere.cpp@{src/models/sphere.cpp}}
+{\ttfamily \+\#include "{}models/\+sphere.\+h"{}}\newline
+Include dependency graph for sphere.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespace_models}{Models}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{sphere_8cpp_a3888b45ec53b8b62fa3fd04134056ef8}{vert\+Size}}~(4 \texorpdfstring{$\ast$}{*} sizeof(float) \texorpdfstring{$\ast$}{*} vertex\+Count)
+\item 
+\+\#define \doxymbox{\hyperlink{sphere_8cpp_a5b6aeec01b6acc7f69fc97c8d8f1e865}{norm\+Size}}~(4 \texorpdfstring{$\ast$}{*} sizeof(float) \texorpdfstring{$\ast$}{*} vertex\+Count)
+\item 
+\+\#define \doxymbox{\hyperlink{sphere_8cpp_ae66ccf10f9d6659cc81d864dbd6a908c}{uvs\+Size}}~(2 \texorpdfstring{$\ast$}{*} sizeof(float) \texorpdfstring{$\ast$}{*} vertex\+Count)
+\item 
+\+\#define \doxymbox{\hyperlink{sphere_8cpp_a151f9daebe90a66f1a224e7e4ffccc93}{col\+Size}}~(4 \texorpdfstring{$\ast$}{*} sizeof(float) \texorpdfstring{$\ast$}{*} vertex\+Count)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+Sphere \doxymbox{\hyperlink{namespace_models_a2d783425eea86202934de921a257e1f8}{Models::\+sphere}}
+\end{DoxyCompactItemize}
+
+
+\label{sphere_8cpp_doc-define-members}
+\Hypertarget{sphere_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{sphere_8cpp_a151f9daebe90a66f1a224e7e4ffccc93}\index{sphere.cpp@{sphere.cpp}!colSize@{colSize}}
+\index{colSize@{colSize}!sphere.cpp@{sphere.cpp}}
+\doxysubsubsection{\texorpdfstring{colSize}{colSize}}
+{\footnotesize\ttfamily \label{sphere_8cpp_a151f9daebe90a66f1a224e7e4ffccc93} 
+\+\#define col\+Size~(4 \texorpdfstring{$\ast$}{*} sizeof(float) \texorpdfstring{$\ast$}{*} vertex\+Count)}
+
+\Hypertarget{sphere_8cpp_a5b6aeec01b6acc7f69fc97c8d8f1e865}\index{sphere.cpp@{sphere.cpp}!normSize@{normSize}}
+\index{normSize@{normSize}!sphere.cpp@{sphere.cpp}}
+\doxysubsubsection{\texorpdfstring{normSize}{normSize}}
+{\footnotesize\ttfamily \label{sphere_8cpp_a5b6aeec01b6acc7f69fc97c8d8f1e865} 
+\+\#define norm\+Size~(4 \texorpdfstring{$\ast$}{*} sizeof(float) \texorpdfstring{$\ast$}{*} vertex\+Count)}
+
+\Hypertarget{sphere_8cpp_ae66ccf10f9d6659cc81d864dbd6a908c}\index{sphere.cpp@{sphere.cpp}!uvsSize@{uvsSize}}
+\index{uvsSize@{uvsSize}!sphere.cpp@{sphere.cpp}}
+\doxysubsubsection{\texorpdfstring{uvsSize}{uvsSize}}
+{\footnotesize\ttfamily \label{sphere_8cpp_ae66ccf10f9d6659cc81d864dbd6a908c} 
+\+\#define uvs\+Size~(2 \texorpdfstring{$\ast$}{*} sizeof(float) \texorpdfstring{$\ast$}{*} vertex\+Count)}
+
+\Hypertarget{sphere_8cpp_a3888b45ec53b8b62fa3fd04134056ef8}\index{sphere.cpp@{sphere.cpp}!vertSize@{vertSize}}
+\index{vertSize@{vertSize}!sphere.cpp@{sphere.cpp}}
+\doxysubsubsection{\texorpdfstring{vertSize}{vertSize}}
+{\footnotesize\ttfamily \label{sphere_8cpp_a3888b45ec53b8b62fa3fd04134056ef8} 
+\+\#define vert\+Size~(4 \texorpdfstring{$\ast$}{*} sizeof(float) \texorpdfstring{$\ast$}{*} vertex\+Count)}
+

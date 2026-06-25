@@ -1,0 +1,169 @@
+\doxysection{src/\+lodepng.cpp File Reference}
+\hypertarget{lodepng_8cpp}{}\label{lodepng_8cpp}\index{src/lodepng.cpp@{src/lodepng.cpp}}
+{\ttfamily \+\#include "{}lodepng.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+Include dependency graph for lodepng.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structucvector}{ucvector}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{lodepng_8cpp_af803b1b42c6d252d173df9cd0b32725a}{CERROR\+\_\+\+BREAK}}(errorvar,  code)
+\item 
+\+\#define \doxymbox{\hyperlink{lodepng_8cpp_a691b23954341613b96b6d98ce67d339c}{ERROR\+\_\+\+BREAK}}(code)
+\item 
+\+\#define \doxymbox{\hyperlink{lodepng_8cpp_a22b750f75293315981ee75cada129717}{CERROR\+\_\+\+RETURN\+\_\+\+ERROR}}(errorvar,  code)
+\item 
+\+\#define \doxymbox{\hyperlink{lodepng_8cpp_a84c132ca96d56cac57db68734db152b0}{CERROR\+\_\+\+TRY\+\_\+\+RETURN}}(call)
+\item 
+\+\#define \doxymbox{\hyperlink{lodepng_8cpp_ac432c606cccae0b22f9ec10948f56ec4}{CERROR\+\_\+\+RETURN}}(errorvar,  code)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct ucvector \doxymbox{\hyperlink{lodepng_8cpp_a114d783ee4ee8e014094926912e2670d}{ucvector}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{lodepng_8cpp_afc760090c0f595d55570902860e2c0e3}{lodepng\+\_\+malloc}} (size\+\_\+t size)
+\item 
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{lodepng_8cpp_a48c3bcc6cea26de36496ea0e5b18fc73}{lodepng\+\_\+realloc}} (void \texorpdfstring{$\ast$}{*}ptr, size\+\_\+t new\+\_\+size)
+\item 
+void \doxymbox{\hyperlink{lodepng_8cpp_adae0da5edc0a51a5873a3e80487875bf}{lodepng\+\_\+free}} (void \texorpdfstring{$\ast$}{*}ptr)
+\item 
+unsigned \doxymbox{\hyperlink{lodepng_8cpp_ae0cbc68bfc44dcf1f3186c076272113b}{lodepng\+\_\+read32bit\+Int}} (const unsigned char \texorpdfstring{$\ast$}{*}buffer)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{lodepng_8cpp_a8b5b5e358236bf8112bd6e58ae8da1b2}{LODEPNG\+\_\+\+VERSION\+\_\+\+STRING}} = "{}20160124"{}
+\end{DoxyCompactItemize}
+
+
+\label{lodepng_8cpp_doc-define-members}
+\Hypertarget{lodepng_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{lodepng_8cpp_af803b1b42c6d252d173df9cd0b32725a}\index{lodepng.cpp@{lodepng.cpp}!CERROR\_BREAK@{CERROR\_BREAK}}
+\index{CERROR\_BREAK@{CERROR\_BREAK}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{CERROR\_BREAK}{CERROR\_BREAK}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_af803b1b42c6d252d173df9cd0b32725a} 
+\+\#define CERROR\+\_\+\+BREAK(\begin{DoxyParamCaption}\item[{}]{errorvar}{, }\item[{}]{code}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\(\backslash\)}
+\DoxyCodeLine{\ \ errorvar\ =\ code;\(\backslash\)}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{break};\(\backslash\)}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{lodepng_8cpp_ac432c606cccae0b22f9ec10948f56ec4}\index{lodepng.cpp@{lodepng.cpp}!CERROR\_RETURN@{CERROR\_RETURN}}
+\index{CERROR\_RETURN@{CERROR\_RETURN}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{CERROR\_RETURN}{CERROR\_RETURN}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_ac432c606cccae0b22f9ec10948f56ec4} 
+\+\#define CERROR\+\_\+\+RETURN(\begin{DoxyParamCaption}\item[{}]{errorvar}{, }\item[{}]{code}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\(\backslash\)}
+\DoxyCodeLine{\ \ errorvar\ =\ code;\(\backslash\)}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{return};\(\backslash\)}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{lodepng_8cpp_a22b750f75293315981ee75cada129717}\index{lodepng.cpp@{lodepng.cpp}!CERROR\_RETURN\_ERROR@{CERROR\_RETURN\_ERROR}}
+\index{CERROR\_RETURN\_ERROR@{CERROR\_RETURN\_ERROR}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{CERROR\_RETURN\_ERROR}{CERROR\_RETURN\_ERROR}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_a22b750f75293315981ee75cada129717} 
+\+\#define CERROR\+\_\+\+RETURN\+\_\+\+ERROR(\begin{DoxyParamCaption}\item[{}]{errorvar}{, }\item[{}]{code}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\(\backslash\)}
+\DoxyCodeLine{\ \ errorvar\ =\ code;\(\backslash\)}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{return}\ code;\(\backslash\)}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{lodepng_8cpp_a84c132ca96d56cac57db68734db152b0}\index{lodepng.cpp@{lodepng.cpp}!CERROR\_TRY\_RETURN@{CERROR\_TRY\_RETURN}}
+\index{CERROR\_TRY\_RETURN@{CERROR\_TRY\_RETURN}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{CERROR\_TRY\_RETURN}{CERROR\_TRY\_RETURN}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_a84c132ca96d56cac57db68734db152b0} 
+\+\#define CERROR\+\_\+\+TRY\+\_\+\+RETURN(\begin{DoxyParamCaption}\item[{}]{call}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\(\backslash\)}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{unsigned}\ error\ =\ call;\(\backslash\)}
+\DoxyCodeLine{\ \ if(error)\ \textcolor{keywordflow}{return}\ error;\(\backslash\)}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{lodepng_8cpp_a691b23954341613b96b6d98ce67d339c}\index{lodepng.cpp@{lodepng.cpp}!ERROR\_BREAK@{ERROR\_BREAK}}
+\index{ERROR\_BREAK@{ERROR\_BREAK}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{ERROR\_BREAK}{ERROR\_BREAK}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_a691b23954341613b96b6d98ce67d339c} 
+\+\#define ERROR\+\_\+\+BREAK(\begin{DoxyParamCaption}\item[{}]{code}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{lodepng_8cpp_af803b1b42c6d252d173df9cd0b32725a}{CERROR\_BREAK}}(error,\ code)}
+
+\end{DoxyCode}
+
+
+\label{lodepng_8cpp_doc-typedef-members}
+\Hypertarget{lodepng_8cpp_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{lodepng_8cpp_a114d783ee4ee8e014094926912e2670d}\index{lodepng.cpp@{lodepng.cpp}!ucvector@{ucvector}}
+\index{ucvector@{ucvector}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{ucvector}{ucvector}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_a114d783ee4ee8e014094926912e2670d} 
+typedef struct ucvector ucvector}
+
+
+
+\label{lodepng_8cpp_doc-func-members}
+\Hypertarget{lodepng_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{lodepng_8cpp_adae0da5edc0a51a5873a3e80487875bf}\index{lodepng.cpp@{lodepng.cpp}!lodepng\_free@{lodepng\_free}}
+\index{lodepng\_free@{lodepng\_free}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{lodepng\_free()}{lodepng\_free()}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_adae0da5edc0a51a5873a3e80487875bf} 
+void lodepng\+\_\+free (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{ptr}{}\end{DoxyParamCaption})}
+
+\Hypertarget{lodepng_8cpp_afc760090c0f595d55570902860e2c0e3}\index{lodepng.cpp@{lodepng.cpp}!lodepng\_malloc@{lodepng\_malloc}}
+\index{lodepng\_malloc@{lodepng\_malloc}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{lodepng\_malloc()}{lodepng\_malloc()}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_afc760090c0f595d55570902860e2c0e3} 
+void \texorpdfstring{$\ast$}{*} lodepng\+\_\+malloc (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{size}{}\end{DoxyParamCaption})}
+
+\Hypertarget{lodepng_8cpp_ae0cbc68bfc44dcf1f3186c076272113b}\index{lodepng.cpp@{lodepng.cpp}!lodepng\_read32bitInt@{lodepng\_read32bitInt}}
+\index{lodepng\_read32bitInt@{lodepng\_read32bitInt}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{lodepng\_read32bitInt()}{lodepng\_read32bitInt()}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_ae0cbc68bfc44dcf1f3186c076272113b} 
+unsigned lodepng\+\_\+read32bit\+Int (\begin{DoxyParamCaption}\item[{const unsigned char \texorpdfstring{$\ast$}{*}}]{buffer}{}\end{DoxyParamCaption})}
+
+\Hypertarget{lodepng_8cpp_a48c3bcc6cea26de36496ea0e5b18fc73}\index{lodepng.cpp@{lodepng.cpp}!lodepng\_realloc@{lodepng\_realloc}}
+\index{lodepng\_realloc@{lodepng\_realloc}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{lodepng\_realloc()}{lodepng\_realloc()}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_a48c3bcc6cea26de36496ea0e5b18fc73} 
+void \texorpdfstring{$\ast$}{*} lodepng\+\_\+realloc (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{size\+\_\+t}]{new\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+\label{lodepng_8cpp_doc-var-members}
+\Hypertarget{lodepng_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{lodepng_8cpp_a8b5b5e358236bf8112bd6e58ae8da1b2}\index{lodepng.cpp@{lodepng.cpp}!LODEPNG\_VERSION\_STRING@{LODEPNG\_VERSION\_STRING}}
+\index{LODEPNG\_VERSION\_STRING@{LODEPNG\_VERSION\_STRING}!lodepng.cpp@{lodepng.cpp}}
+\doxysubsubsection{\texorpdfstring{LODEPNG\_VERSION\_STRING}{LODEPNG\_VERSION\_STRING}}
+{\footnotesize\ttfamily \label{lodepng_8cpp_a8b5b5e358236bf8112bd6e58ae8da1b2} 
+const char\texorpdfstring{$\ast$}{*} LODEPNG\+\_\+\+VERSION\+\_\+\+STRING = "{}20160124"{}}
+

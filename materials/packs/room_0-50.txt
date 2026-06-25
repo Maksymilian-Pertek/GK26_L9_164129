@@ -1,0 +1,3 @@
+materials/room_0-50/FLOOR_01.mat
+materials/room_0-50/WALL_01.mat
+materials/room_0-50/ROOF_01.mat

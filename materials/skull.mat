@@ -1,0 +1,11 @@
+shader shaders/textured.sp
+
+float 4 albedoColor 1.0/1.0/1.0/0.0
+sampler albedoTex textures/skull.png
+
+sampler normalMap textures/black.png
+
+float 4 emissionColor 1.0/1.0/0.0/1.0
+sampler emissionMap textures/skull_emission.png
+
+sampler materialMap textures/black.png

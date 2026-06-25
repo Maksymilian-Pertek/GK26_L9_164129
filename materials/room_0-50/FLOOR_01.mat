@@ -1,0 +1,10 @@
+shader shaders/textured.sp
+
+float 4 albedoColor 1.0/1.0/1.0/0.0
+sampler albedoTex textures/room_0-50/FLOOR_01.png
+
+sampler normalMap textures/room_0-50/FLOOR_01_normal.png
+float 1 normalStrength 4.0
+
+sampler emissionMap textures/black.png
+sampler materialMap textures/black.png

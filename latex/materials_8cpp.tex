@@ -1,0 +1,124 @@
+\doxysection{src/\+materials.cpp File Reference}
+\hypertarget{materials_8cpp}{}\label{materials_8cpp}\index{src/materials.cpp@{src/materials.cpp}}
+{\ttfamily \+\#include "{}materials.\+h"{}}\newline
+{\ttfamily \+\#include "{}constants.\+h"{}}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$map$>$}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$fstream$>$}\newline
+{\ttfamily \+\#include $<$sys/\+types.\+h$>$}\newline
+{\ttfamily \+\#include $<$dirent.\+h$>$}\newline
+{\ttfamily \+\#include $<$cstdlib$>$}\newline
+Include dependency graph for materials.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{materials_8cpp_aab1bbd47b0ec839bb155d496ac4d2f6f}{load\+Materials}} ()
+\item 
+void \doxymbox{\hyperlink{materials_8cpp_ac64c22d8c766a523c5fff4c23d5660b7}{free\+Materials}} ()
+\item 
+Material \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{materials_8cpp_a561750107d178cc76e68a51b65e22df1}{load\+Material}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+Material \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{materials_8cpp_ad85f19bcfa435b46441618342f872a11}{get\+Material}} (const char \texorpdfstring{$\ast$}{*}filename)
+\item 
+Material\+Pack \doxymbox{\hyperlink{materials_8cpp_a4d33d10bac19c04542d6b77beb4bea78}{load\+Material\+Pack\+From\+Directory}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+Material\+Pack \doxymbox{\hyperlink{materials_8cpp_a4c3892ed95d09dca38636a6877810345}{load\+Material\+Pack\+File}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+Material\+Pack \doxymbox{\hyperlink{materials_8cpp_a6dd61ed0b56078db2bc14652f0d55e7d}{get\+Material\+Pack}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+void \doxymbox{\hyperlink{materials_8cpp_a19a2b0a507e2595b1ee68386a918ab9f}{free\+Material\+Pack}} (const char \texorpdfstring{$\ast$}{*}path)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+std::\+map$<$ std::\+string, Material \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{materials_8cpp_a3c3cc6da7d37a3b8d0909e13816a5499}{material\+\_\+map}}
+\item 
+std::\+map$<$ std::\+string, Material\+Pack $>$ \doxymbox{\hyperlink{materials_8cpp_a55b62b0f5e3a89dc05a3b64d080a2bb5}{material\+\_\+packs}}
+\end{DoxyCompactItemize}
+
+
+\label{materials_8cpp_doc-func-members}
+\Hypertarget{materials_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{materials_8cpp_a19a2b0a507e2595b1ee68386a918ab9f}\index{materials.cpp@{materials.cpp}!freeMaterialPack@{freeMaterialPack}}
+\index{freeMaterialPack@{freeMaterialPack}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{freeMaterialPack()}{freeMaterialPack()}}
+{\footnotesize\ttfamily \label{materials_8cpp_a19a2b0a507e2595b1ee68386a918ab9f} 
+void free\+Material\+Pack (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+\Hypertarget{materials_8cpp_ac64c22d8c766a523c5fff4c23d5660b7}\index{materials.cpp@{materials.cpp}!freeMaterials@{freeMaterials}}
+\index{freeMaterials@{freeMaterials}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{freeMaterials()}{freeMaterials()}}
+{\footnotesize\ttfamily \label{materials_8cpp_ac64c22d8c766a523c5fff4c23d5660b7} 
+void free\+Materials (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{materials_8cpp_ad85f19bcfa435b46441618342f872a11}\index{materials.cpp@{materials.cpp}!getMaterial@{getMaterial}}
+\index{getMaterial@{getMaterial}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{getMaterial()}{getMaterial()}}
+{\footnotesize\ttfamily \label{materials_8cpp_ad85f19bcfa435b46441618342f872a11} 
+Material \texorpdfstring{$\ast$}{*} get\+Material (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 1
+\Hypertarget{materials_8cpp_a6dd61ed0b56078db2bc14652f0d55e7d}\index{materials.cpp@{materials.cpp}!getMaterialPack@{getMaterialPack}}
+\index{getMaterialPack@{getMaterialPack}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{getMaterialPack()}{getMaterialPack()}}
+{\footnotesize\ttfamily \label{materials_8cpp_a6dd61ed0b56078db2bc14652f0d55e7d} 
+Material\+Pack get\+Material\+Pack (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 2
+\Hypertarget{materials_8cpp_a561750107d178cc76e68a51b65e22df1}\index{materials.cpp@{materials.cpp}!loadMaterial@{loadMaterial}}
+\index{loadMaterial@{loadMaterial}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{loadMaterial()}{loadMaterial()}}
+{\footnotesize\ttfamily \label{materials_8cpp_a561750107d178cc76e68a51b65e22df1} 
+Material \texorpdfstring{$\ast$}{*} load\+Material (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 3
+Here is the caller graph for this function:\+
+% FIG 4
+\Hypertarget{materials_8cpp_a4c3892ed95d09dca38636a6877810345}\index{materials.cpp@{materials.cpp}!loadMaterialPackFile@{loadMaterialPackFile}}
+\index{loadMaterialPackFile@{loadMaterialPackFile}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{loadMaterialPackFile()}{loadMaterialPackFile()}}
+{\footnotesize\ttfamily \label{materials_8cpp_a4c3892ed95d09dca38636a6877810345} 
+Material\+Pack load\+Material\+Pack\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 5
+Here is the caller graph for this function:\+
+% FIG 6
+\Hypertarget{materials_8cpp_a4d33d10bac19c04542d6b77beb4bea78}\index{materials.cpp@{materials.cpp}!loadMaterialPackFromDirectory@{loadMaterialPackFromDirectory}}
+\index{loadMaterialPackFromDirectory@{loadMaterialPackFromDirectory}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{loadMaterialPackFromDirectory()}{loadMaterialPackFromDirectory()}}
+{\footnotesize\ttfamily \label{materials_8cpp_a4d33d10bac19c04542d6b77beb4bea78} 
+Material\+Pack load\+Material\+Pack\+From\+Directory (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 7
+\Hypertarget{materials_8cpp_aab1bbd47b0ec839bb155d496ac4d2f6f}\index{materials.cpp@{materials.cpp}!loadMaterials@{loadMaterials}}
+\index{loadMaterials@{loadMaterials}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{loadMaterials()}{loadMaterials()}}
+{\footnotesize\ttfamily \label{materials_8cpp_aab1bbd47b0ec839bb155d496ac4d2f6f} 
+void load\+Materials (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{materials_8cpp_doc-var-members}
+\Hypertarget{materials_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{materials_8cpp_a3c3cc6da7d37a3b8d0909e13816a5499}\index{materials.cpp@{materials.cpp}!material\_map@{material\_map}}
+\index{material\_map@{material\_map}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{material\_map}{material\_map}}
+{\footnotesize\ttfamily \label{materials_8cpp_a3c3cc6da7d37a3b8d0909e13816a5499} 
+std::\+map$<$std::\+string,Material\texorpdfstring{$\ast$}{*}$>$ material\+\_\+map}
+
+\Hypertarget{materials_8cpp_a55b62b0f5e3a89dc05a3b64d080a2bb5}\index{materials.cpp@{materials.cpp}!material\_packs@{material\_packs}}
+\index{material\_packs@{material\_packs}!materials.cpp@{materials.cpp}}
+\doxysubsubsection{\texorpdfstring{material\_packs}{material\_packs}}
+{\footnotesize\ttfamily \label{materials_8cpp_a55b62b0f5e3a89dc05a3b64d080a2bb5} 
+std::\+map$<$std::\+string,Material\+Pack$>$ material\+\_\+packs}
+

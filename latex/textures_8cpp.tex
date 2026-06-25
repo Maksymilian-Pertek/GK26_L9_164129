@@ -1,0 +1,155 @@
+\doxysection{src/\+textures.cpp File Reference}
+\hypertarget{textures_8cpp}{}\label{textures_8cpp}\index{src/textures.cpp@{src/textures.cpp}}
+{\ttfamily \+\#include "{}textures.\+h"{}}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$map$>$}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$fstream$>$}\newline
+{\ttfamily \+\#include $<$sys/\+types.\+h$>$}\newline
+{\ttfamily \+\#include $<$dirent.\+h$>$}\newline
+{\ttfamily \+\#include $<$cstdlib$>$}\newline
+Include dependency graph for textures.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{textures_8cpp_a052a3c016cd0af4daa901f62769a2cf9}{load\+Textures}} ()
+\item 
+void \doxymbox{\hyperlink{textures_8cpp_a1d0a01c68612d559309b36bbbfcf1130}{free\+Textures}} ()
+\item 
+void \doxymbox{\hyperlink{textures_8cpp_a203958a4151a0145a748c814c76dec12}{load\+Texture}} (GLuint tex, const char \texorpdfstring{$\ast$}{*}filename, GLint min\+\_\+filter, GLint mag\+\_\+filter, GLint wrap\+\_\+s, GLint wrap\+\_\+t, bool mipmaps)
+\item 
+GLuint \doxymbox{\hyperlink{textures_8cpp_adfc19e8b05412a755a02a74e53d516af}{get\+Texture}} (const char \texorpdfstring{$\ast$}{*}filename, GLint min\+\_\+filter, GLint mag\+\_\+filter, GLint wrap\+\_\+s, GLint wrap\+\_\+t, bool mipmaps)
+\item 
+GLuint \doxymbox{\hyperlink{textures_8cpp_a6610fef58fb9095759f457c7b1c2ed0a}{get\+Texture}} (const char \texorpdfstring{$\ast$}{*}filename)
+\item 
+Texture\+Pack \doxymbox{\hyperlink{textures_8cpp_a998deb04e6640190715f3eb48f2f1a52}{load\+Texture\+Pack\+From\+Directory}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+Texture\+Pack \doxymbox{\hyperlink{textures_8cpp_a2a6ca20b336b821a086c95dec52bd205}{load\+Texture\+Pack\+File}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+Texture\+Pack \doxymbox{\hyperlink{textures_8cpp_abc39046a00fb473b03c908a392432143}{get\+Texture\+Pack}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+void \doxymbox{\hyperlink{textures_8cpp_a5c33f40f6e0b9ad4d03bfdf1a8d40715}{free\+Texture\+Pack}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+void \doxymbox{\hyperlink{textures_8cpp_ae8e5fdcf10f8903dc9a5638e41f309f2}{generate\+Color\+MIPMaps}} (GLuint tex)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+GLuint \doxymbox{\hyperlink{textures_8cpp_a0dde4748a86cce7da437ef90878afe46}{default\+Textures}} \+[D\+\_\+\+TEXTURE\+\_\+\+LAST]\+
+\item 
+std::\+map$<$ std::\+string, GLuint $>$ \doxymbox{\hyperlink{textures_8cpp_a7d59b1c1f99f595001249670dbfeacc1}{texture\+\_\+map}}
+\item 
+std::\+map$<$ std::\+string, Texture\+Pack $>$ \doxymbox{\hyperlink{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}{texture\+\_\+packs}}
+\end{DoxyCompactItemize}
+
+
+\label{textures_8cpp_doc-func-members}
+\Hypertarget{textures_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{textures_8cpp_a5c33f40f6e0b9ad4d03bfdf1a8d40715}\index{textures.cpp@{textures.cpp}!freeTexturePack@{freeTexturePack}}
+\index{freeTexturePack@{freeTexturePack}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{freeTexturePack()}{freeTexturePack()}}
+{\footnotesize\ttfamily \label{textures_8cpp_a5c33f40f6e0b9ad4d03bfdf1a8d40715} 
+void free\+Texture\+Pack (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+\Hypertarget{textures_8cpp_a1d0a01c68612d559309b36bbbfcf1130}\index{textures.cpp@{textures.cpp}!freeTextures@{freeTextures}}
+\index{freeTextures@{freeTextures}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{freeTextures()}{freeTextures()}}
+{\footnotesize\ttfamily \label{textures_8cpp_a1d0a01c68612d559309b36bbbfcf1130} 
+void free\+Textures (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 1
+\Hypertarget{textures_8cpp_ae8e5fdcf10f8903dc9a5638e41f309f2}\index{textures.cpp@{textures.cpp}!generateColorMIPMaps@{generateColorMIPMaps}}
+\index{generateColorMIPMaps@{generateColorMIPMaps}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{generateColorMIPMaps()}{generateColorMIPMaps()}}
+{\footnotesize\ttfamily \label{textures_8cpp_ae8e5fdcf10f8903dc9a5638e41f309f2} 
+void generate\+Color\+MIPMaps (\begin{DoxyParamCaption}\item[{GLuint}]{tex}{}\end{DoxyParamCaption})}
+
+\Hypertarget{textures_8cpp_a6610fef58fb9095759f457c7b1c2ed0a}\index{textures.cpp@{textures.cpp}!getTexture@{getTexture}}
+\index{getTexture@{getTexture}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{getTexture()}{getTexture()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{textures_8cpp_a6610fef58fb9095759f457c7b1c2ed0a} 
+GLuint get\+Texture (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 2
+\Hypertarget{textures_8cpp_adfc19e8b05412a755a02a74e53d516af}\index{textures.cpp@{textures.cpp}!getTexture@{getTexture}}
+\index{getTexture@{getTexture}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{getTexture()}{getTexture()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{textures_8cpp_adfc19e8b05412a755a02a74e53d516af} 
+GLuint get\+Texture (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{GLint}]{min\+\_\+filter}{, }\item[{GLint}]{mag\+\_\+filter}{, }\item[{GLint}]{wrap\+\_\+s}{, }\item[{GLint}]{wrap\+\_\+t}{, }\item[{bool}]{mipmaps}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 3
+Here is the caller graph for this function:\+
+% FIG 4
+\Hypertarget{textures_8cpp_abc39046a00fb473b03c908a392432143}\index{textures.cpp@{textures.cpp}!getTexturePack@{getTexturePack}}
+\index{getTexturePack@{getTexturePack}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{getTexturePack()}{getTexturePack()}}
+{\footnotesize\ttfamily \label{textures_8cpp_abc39046a00fb473b03c908a392432143} 
+Texture\+Pack get\+Texture\+Pack (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 5
+\Hypertarget{textures_8cpp_a203958a4151a0145a748c814c76dec12}\index{textures.cpp@{textures.cpp}!loadTexture@{loadTexture}}
+\index{loadTexture@{loadTexture}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{loadTexture()}{loadTexture()}}
+{\footnotesize\ttfamily \label{textures_8cpp_a203958a4151a0145a748c814c76dec12} 
+void load\+Texture (\begin{DoxyParamCaption}\item[{GLuint}]{tex}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{GLint}]{min\+\_\+filter}{, }\item[{GLint}]{mag\+\_\+filter}{, }\item[{GLint}]{wrap\+\_\+s}{, }\item[{GLint}]{wrap\+\_\+t}{, }\item[{bool}]{mipmaps}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 6
+\Hypertarget{textures_8cpp_a2a6ca20b336b821a086c95dec52bd205}\index{textures.cpp@{textures.cpp}!loadTexturePackFile@{loadTexturePackFile}}
+\index{loadTexturePackFile@{loadTexturePackFile}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{loadTexturePackFile()}{loadTexturePackFile()}}
+{\footnotesize\ttfamily \label{textures_8cpp_a2a6ca20b336b821a086c95dec52bd205} 
+Texture\+Pack load\+Texture\+Pack\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 7
+Here is the caller graph for this function:\+
+% FIG 8
+\Hypertarget{textures_8cpp_a998deb04e6640190715f3eb48f2f1a52}\index{textures.cpp@{textures.cpp}!loadTexturePackFromDirectory@{loadTexturePackFromDirectory}}
+\index{loadTexturePackFromDirectory@{loadTexturePackFromDirectory}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{loadTexturePackFromDirectory()}{loadTexturePackFromDirectory()}}
+{\footnotesize\ttfamily \label{textures_8cpp_a998deb04e6640190715f3eb48f2f1a52} 
+Texture\+Pack load\+Texture\+Pack\+From\+Directory (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 9
+\Hypertarget{textures_8cpp_a052a3c016cd0af4daa901f62769a2cf9}\index{textures.cpp@{textures.cpp}!loadTextures@{loadTextures}}
+\index{loadTextures@{loadTextures}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{loadTextures()}{loadTextures()}}
+{\footnotesize\ttfamily \label{textures_8cpp_a052a3c016cd0af4daa901f62769a2cf9} 
+void load\+Textures (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 10
+Here is the caller graph for this function:\+
+% FIG 11
+
+
+\label{textures_8cpp_doc-var-members}
+\Hypertarget{textures_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{textures_8cpp_a0dde4748a86cce7da437ef90878afe46}\index{textures.cpp@{textures.cpp}!defaultTextures@{defaultTextures}}
+\index{defaultTextures@{defaultTextures}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{defaultTextures}{defaultTextures}}
+{\footnotesize\ttfamily \label{textures_8cpp_a0dde4748a86cce7da437ef90878afe46} 
+GLuint default\+Textures\+[D\+\_\+\+TEXTURE\+\_\+\+LAST]\+}
+
+\Hypertarget{textures_8cpp_a7d59b1c1f99f595001249670dbfeacc1}\index{textures.cpp@{textures.cpp}!texture\_map@{texture\_map}}
+\index{texture\_map@{texture\_map}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{texture\_map}{texture\_map}}
+{\footnotesize\ttfamily \label{textures_8cpp_a7d59b1c1f99f595001249670dbfeacc1} 
+std::\+map$<$std::\+string,GLuint$>$ texture\+\_\+map}
+
+\Hypertarget{textures_8cpp_a0338d8c2cafdeec91b370627298d1422}\index{textures.cpp@{textures.cpp}!texture\_packs@{texture\_packs}}
+\index{texture\_packs@{texture\_packs}!textures.cpp@{textures.cpp}}
+\doxysubsubsection{\texorpdfstring{texture\_packs}{texture\_packs}}
+{\footnotesize\ttfamily \label{textures_8cpp_a0338d8c2cafdeec91b370627298d1422} 
+std::\+map$<$std::\+string,Texture\+Pack$>$ texture\+\_\+packs}
+

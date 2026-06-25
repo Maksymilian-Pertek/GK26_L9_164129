@@ -1,0 +1,106 @@
+\doxysection{src/\+nodes/\+light3d.cpp File Reference}
+\hypertarget{light3d_8cpp}{}\label{light3d_8cpp}\index{src/nodes/light3d.cpp@{src/nodes/light3d.cpp}}
+{\ttfamily \+\#include "{}nodes/\+light3d.\+h"{}}\newline
+{\ttfamily \+\#include "{}nodes/\+model3d.\+h"{}}\newline
+{\ttfamily \+\#include "{}main\+\_\+file.\+h"{}}\newline
+{\ttfamily \+\#include $<$glm/\+gtc/\+type\+\_\+ptr.\+hpp$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$chrono$>$}\newline
+Include dependency graph for light3d.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{light3d_8cpp_a5d4399d0a9eb8ccf929ffe87ae13f410}{shadow\+\_\+budget}}~4
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{light3d_8cpp_a224ee0f0b251e1e016c753c49997bb10}{init\+Lights}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}{light\+Shader}}
+\item 
+Shader \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}{shadow\+Shader}}
+\item 
+glm::\+mat4 \doxymbox{\hyperlink{light3d_8cpp_accdf46192574316fe35ccdd5e5a4b7cf}{directions}} \+[6]\+
+\item 
+bool \doxymbox{\hyperlink{light3d_8cpp_abc9dba64b8cf01894f94d04e9688c4ef}{force\+\_\+all\+\_\+shadows}} = false
+\item 
+size\+\_\+t \doxymbox{\hyperlink{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb}{shadow\+\_\+index}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{light3d_8cpp_doc-define-members}
+\Hypertarget{light3d_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{light3d_8cpp_a5d4399d0a9eb8ccf929ffe87ae13f410}\index{light3d.cpp@{light3d.cpp}!shadow\_budget@{shadow\_budget}}
+\index{shadow\_budget@{shadow\_budget}!light3d.cpp@{light3d.cpp}}
+\doxysubsubsection{\texorpdfstring{shadow\_budget}{shadow\_budget}}
+{\footnotesize\ttfamily \label{light3d_8cpp_a5d4399d0a9eb8ccf929ffe87ae13f410} 
+\+\#define shadow\+\_\+budget~4}
+
+
+
+\label{light3d_8cpp_doc-func-members}
+\Hypertarget{light3d_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{light3d_8cpp_a224ee0f0b251e1e016c753c49997bb10}\index{light3d.cpp@{light3d.cpp}!initLights@{initLights}}
+\index{initLights@{initLights}!light3d.cpp@{light3d.cpp}}
+\doxysubsubsection{\texorpdfstring{initLights()}{initLights()}}
+{\footnotesize\ttfamily \label{light3d_8cpp_a224ee0f0b251e1e016c753c49997bb10} 
+void init\+Lights (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 1
+Here is the caller graph for this function:\+
+% FIG 2
+
+
+\label{light3d_8cpp_doc-var-members}
+\Hypertarget{light3d_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{light3d_8cpp_accdf46192574316fe35ccdd5e5a4b7cf}\index{light3d.cpp@{light3d.cpp}!directions@{directions}}
+\index{directions@{directions}!light3d.cpp@{light3d.cpp}}
+\doxysubsubsection{\texorpdfstring{directions}{directions}}
+{\footnotesize\ttfamily \label{light3d_8cpp_accdf46192574316fe35ccdd5e5a4b7cf} 
+glm::\+mat4 directions\+[6]\+}
+
+{\bfseries Initial value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 1.0,\ \ 0.0,\ \ 0.0),\ glm::vec3(0.0,\ -\/1.0,\ \ 0.0)),}
+\DoxyCodeLine{\ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(-\/1.0,\ \ 0.0,\ \ 0.0),\ glm::vec3(0.0,\ -\/1.0,\ \ 0.0)),}
+\DoxyCodeLine{\ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 0.0,\ \ 1.0,\ \ 0.0),\ glm::vec3(0.0,\ \ 0.0,\ \ 1.0)),}
+\DoxyCodeLine{\ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 0.0,\ -\/1.0,\ \ 0.0),\ glm::vec3(0.0,\ \ 0.0,\ -\/1.0)),}
+\DoxyCodeLine{\ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 0.0,\ \ 0.0,\ \ 1.0),\ glm::vec3(0.0,\ -\/1.0,\ \ 0.0)),}
+\DoxyCodeLine{\ \ \ \ glm::lookAt(glm::vec3(0.0),\ glm::vec3(\ 0.0,\ \ 0.0,\ -\/1.0),\ glm::vec3(0.0,\ -\/1.0,\ \ 0.0))}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{light3d_8cpp_abc9dba64b8cf01894f94d04e9688c4ef}\index{light3d.cpp@{light3d.cpp}!force\_all\_shadows@{force\_all\_shadows}}
+\index{force\_all\_shadows@{force\_all\_shadows}!light3d.cpp@{light3d.cpp}}
+\doxysubsubsection{\texorpdfstring{force\_all\_shadows}{force\_all\_shadows}}
+{\footnotesize\ttfamily \label{light3d_8cpp_abc9dba64b8cf01894f94d04e9688c4ef} 
+bool force\+\_\+all\+\_\+shadows = false}
+
+\Hypertarget{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2}\index{light3d.cpp@{light3d.cpp}!lightShader@{lightShader}}
+\index{lightShader@{lightShader}!light3d.cpp@{light3d.cpp}}
+\doxysubsubsection{\texorpdfstring{lightShader}{lightShader}}
+{\footnotesize\ttfamily \label{light3d_8cpp_ab7c7d17f989a1ae0085d2e386a72b7f2} 
+Shader\texorpdfstring{$\ast$}{*} light\+Shader}
+
+\Hypertarget{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb}\index{light3d.cpp@{light3d.cpp}!shadow\_index@{shadow\_index}}
+\index{shadow\_index@{shadow\_index}!light3d.cpp@{light3d.cpp}}
+\doxysubsubsection{\texorpdfstring{shadow\_index}{shadow\_index}}
+{\footnotesize\ttfamily \label{light3d_8cpp_ad1903327b488a001bcefd8b10d7404cb} 
+size\+\_\+t shadow\+\_\+index = 0}
+
+\Hypertarget{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a}\index{light3d.cpp@{light3d.cpp}!shadowShader@{shadowShader}}
+\index{shadowShader@{shadowShader}!light3d.cpp@{light3d.cpp}}
+\doxysubsubsection{\texorpdfstring{shadowShader}{shadowShader}}
+{\footnotesize\ttfamily \label{light3d_8cpp_a2f7e774e3cac222a266dd9b7a0aa842a} 
+Shader\texorpdfstring{$\ast$}{*} shadow\+Shader}
+

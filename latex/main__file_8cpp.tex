@@ -1,0 +1,447 @@
+\doxysection{src/\+main\+\_\+file.cpp File Reference}
+\hypertarget{main__file_8cpp}{}\label{main__file_8cpp}\index{src/main\_file.cpp@{src/main\_file.cpp}}
+{\ttfamily \+\#include "{}main\+\_\+file.\+h"{}}\newline
+{\ttfamily \+\#include $<$glm/\+gtc/\+type\+\_\+ptr.\+hpp$>$}\newline
+{\ttfamily \+\#include $<$glm/\+gtc/\+matrix\+\_\+transform.\+hpp$>$}\newline
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$chrono$>$}\newline
+{\ttfamily \+\#include $<$cmath$>$}\newline
+{\ttfamily \+\#include $<$map$>$}\newline
+{\ttfamily \+\#include $<$cstdlib$>$}\newline
+{\ttfamily \+\#include $<$ctime$>$}\newline
+{\ttfamily \+\#include "{}inputs.\+h"{}}\newline
+{\ttfamily \+\#include "{}models/\+all.\+h"{}}\newline
+{\ttfamily \+\#include "{}materials.\+h"{}}\newline
+{\ttfamily \+\#include "{}nodes/\+all.\+h"{}}\newline
+{\ttfamily \+\#include "{}rooms/\+all.\+h"{}}\newline
+{\ttfamily \+\#include "{}nodes/\+light3d.\+h"{}}\newline
+{\ttfamily \+\#include "{}ssao.\+h"{}}\newline
+Include dependency graph for main\+\_\+file.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{main__file_8cpp_a18978bb140666b5e8018955d87c19288}{SCREEN\+\_\+\+SCALAR}}~1
+\item 
+\+\#define \doxymbox{\hyperlink{main__file_8cpp_af0e91c091e40e96ad85845d8150cabf3}{corridor\+\_\+max}}~4
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+GLuint \doxymbox{\hyperlink{main__file_8cpp_a451f81b0874bf77115f5de14d22ce43a}{g\+Texture}} (enum Geometry\+Textures texture)
+\item 
+Node3D \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__file_8cpp_ae7ec772ad8c1e4eda4b931944cdd2858}{get\+Root}} ()
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a4be45807becf526ad351e5ae4d6ee161}{queue\+\_\+room}} (size\+\_\+t index)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a46ff04e7186087765e380b417d9ccfa3}{next\+\_\+room}} (size\+\_\+t next\+\_\+index)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a9d7abc629918c429fc67fbfd3af4bebf}{set\+Up\+Scene}} ()
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a4ee391c8bab624943c822faafb2c320e}{error\+\_\+callback}} (int error, const char \texorpdfstring{$\ast$}{*}description)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_ab5fb5502317b46f9cecd6379f2ecd210}{cursor\+\_\+position\+\_\+callback}} (GLFWwindow \texorpdfstring{$\ast$}{*}window, double x, double y)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_af676315db4ae1b6e1ccd82bcd35d6906}{frame\+\_\+buffer\+\_\+resize\+\_\+callback}} (GLFWwindow \texorpdfstring{$\ast$}{*}window, int w, int h)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_acd2b637a2a2b67c98a3f39d9332bb790}{reset\+Viewport\+Size}} ()
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a286930f4e8ede059b83ff6eafa2ff718}{key\+\_\+callback}} (GLFWwindow \texorpdfstring{$\ast$}{*}window, int key, int scancode, int action, int mods)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a2605deea06ce6254bdcc4de9f693fb9d}{init\+Open\+GLProgram}} (GLFWwindow \texorpdfstring{$\ast$}{*}window)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a7669606973d4e48c2f0393c4f9f0f0a0}{free\+Open\+GLProgram}} (GLFWwindow \texorpdfstring{$\ast$}{*}window)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_ac8cfd80b9b203be4984a8304c1136f81}{process}} (float delta\+\_\+time)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a812357eca8382ab1de6f3628c39949a8}{opaque\+Pass}} ()
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a1a5ad7e6a06e25933415088536498c9e}{light\+Pass}} ()
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_ad83b9ab87391fa5f0b4ff579394462f6}{transparent\+Pass}} ()
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a70c91c99658b804fe1e2e842a94abcc0}{draw\+Texture}} (GLuint texture, Shader \texorpdfstring{$\ast$}{*}shader)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a2f55a17f7423bdd5f7172fdfdc17db63}{draw\+Scene}} (GLFWwindow \texorpdfstring{$\ast$}{*}window)
+\item 
+void \doxymbox{\hyperlink{main__file_8cpp_a5a4bf41d1b22664dea0f9237bddd7621}{print\+Query}} (const char \texorpdfstring{$\ast$}{*}text, GLuint query, int index)
+\item 
+int \doxymbox{\hyperlink{main__file_8cpp_a840291bc02cba5474a4cb46a9b9566fe}{main}} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+GLuint \doxymbox{\hyperlink{main__file_8cpp_a87e3a90a4d755a773c252602a954c321}{s\+Buffer}}
+\item 
+GLuint \doxymbox{\hyperlink{main__file_8cpp_a8a10b761c5b473e9ce76dae4e67d64f5}{s\+Texture}}
+\item 
+GLFWwindow \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__file_8cpp_a14fb43c536755e81c76f7c375006534a}{main\+\_\+window}}
+\item 
+int \doxymbox{\hyperlink{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4}{width}} = 1024
+\item 
+int \doxymbox{\hyperlink{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534}{height}} = 1024
+\item 
+GLuint \doxymbox{\hyperlink{main__file_8cpp_a278db1b34d972165a6146489cfe863b0}{g\+Buffer}}
+\item 
+GLuint \doxymbox{\hyperlink{main__file_8cpp_ab66c13f3b1abe054104abbfcf3303158}{g\+Depth}}
+\item 
+GLuint \doxymbox{\hyperlink{main__file_8cpp_aefae342234eac03f1d4f151a445e2caa}{g\+Textures}} \+[G\+\_\+\+TEXTURE\+\_\+\+LAST]\+
+\item 
+GLuint \doxymbox{\hyperlink{main__file_8cpp_a8f5838dc6d0fb7dc9ddd28ec75283fa3}{opaque\+Query}}
+\item 
+glm::\+vec4 \doxymbox{\hyperlink{main__file_8cpp_aae3be4d0e08a1a4747ada624a0f0d37f}{global\+Light}} = glm::\+vec4(1.\+0f, 1.\+0f, 1.\+0f, 0.\+0f)
+\item 
+Node3D \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__file_8cpp_afc52efa6b0434a71eaf373f09cbcd892}{root}} = new Node3D()
+\item 
+Node3D \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__file_8cpp_af4617bb5639b8f1bd134a512d82b31bd}{camera}}
+\item 
+Player\+Node3D \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__file_8cpp_a08d48e49993e8e5875bf1d14da21f4c8}{player}}
+\item 
+glm::\+mat4 \doxymbox{\hyperlink{main__file_8cpp_a6801fa81df175076c1ed8bc7032ba764}{V}} = I
+\item 
+glm::\+mat4 \doxymbox{\hyperlink{main__file_8cpp_a2d15e3bf3003f7d5560f350a836f97fa}{P}}
+\item 
+size\+\_\+t \doxymbox{\hyperlink{main__file_8cpp_afb4741cf9cb6b3f6865b86c6b4788661}{room\+\_\+index}} = 0
+\item 
+Door3D \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__file_8cpp_a17f9bfe9feab79e30167936c5eb1a563}{doors}} \+[\doxymbox{\hyperlink{main__file_8cpp_af0e91c091e40e96ad85845d8150cabf3}{corridor\+\_\+max}}]\+
+\item 
+Room3D \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__file_8cpp_aaa0e27a6c673e7301aaaf1358cf35948}{rooms}} \+[\doxymbox{\hyperlink{main__file_8cpp_af0e91c091e40e96ad85845d8150cabf3}{corridor\+\_\+max}}]\+
+\item 
+size\+\_\+t \doxymbox{\hyperlink{main__file_8cpp_a544d610758612c8121405abbceade14b}{queued\+\_\+room}} = 0
+\item 
+std::\+vector$<$ void(\texorpdfstring{$\ast$}{*})(int, int)$>$ \doxymbox{\hyperlink{main__file_8cpp_ab4118c2bc75ed6444c39917e5f574efc}{resize\+\_\+callback}}
+\item 
+std::\+map$<$ int, int $>$ \doxymbox{\hyperlink{main__file_8cpp_a463661ec9011ddeca60f455f249d2033}{toggle\+\_\+keys}}
+\end{DoxyCompactItemize}
+
+
+\label{main__file_8cpp_doc-define-members}
+\Hypertarget{main__file_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{main__file_8cpp_af0e91c091e40e96ad85845d8150cabf3}\index{main\_file.cpp@{main\_file.cpp}!corridor\_max@{corridor\_max}}
+\index{corridor\_max@{corridor\_max}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{corridor\_max}{corridor\_max}}
+{\footnotesize\ttfamily \label{main__file_8cpp_af0e91c091e40e96ad85845d8150cabf3} 
+\+\#define corridor\+\_\+max~4}
+
+\Hypertarget{main__file_8cpp_a18978bb140666b5e8018955d87c19288}\index{main\_file.cpp@{main\_file.cpp}!SCREEN\_SCALAR@{SCREEN\_SCALAR}}
+\index{SCREEN\_SCALAR@{SCREEN\_SCALAR}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{SCREEN\_SCALAR}{SCREEN\_SCALAR}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a18978bb140666b5e8018955d87c19288} 
+\+\#define SCREEN\+\_\+\+SCALAR~1}
+
+
+
+\label{main__file_8cpp_doc-func-members}
+\Hypertarget{main__file_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main__file_8cpp_ab5fb5502317b46f9cecd6379f2ecd210}\index{main\_file.cpp@{main\_file.cpp}!cursor\_position\_callback@{cursor\_position\_callback}}
+\index{cursor\_position\_callback@{cursor\_position\_callback}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{cursor\_position\_callback()}{cursor\_position\_callback()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_ab5fb5502317b46f9cecd6379f2ecd210} 
+void cursor\+\_\+position\+\_\+callback (\begin{DoxyParamCaption}\item[{GLFWwindow \texorpdfstring{$\ast$}{*}}]{window}{, }\item[{double}]{x}{, }\item[{double}]{y}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 1
+\Hypertarget{main__file_8cpp_a2f55a17f7423bdd5f7172fdfdc17db63}\index{main\_file.cpp@{main\_file.cpp}!drawScene@{drawScene}}
+\index{drawScene@{drawScene}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{drawScene()}{drawScene()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a2f55a17f7423bdd5f7172fdfdc17db63} 
+void draw\+Scene (\begin{DoxyParamCaption}\item[{GLFWwindow \texorpdfstring{$\ast$}{*}}]{window}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 2
+Here is the caller graph for this function:\+
+% FIG 3
+\Hypertarget{main__file_8cpp_a70c91c99658b804fe1e2e842a94abcc0}\index{main\_file.cpp@{main\_file.cpp}!drawTexture@{drawTexture}}
+\index{drawTexture@{drawTexture}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{drawTexture()}{drawTexture()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a70c91c99658b804fe1e2e842a94abcc0} 
+void draw\+Texture (\begin{DoxyParamCaption}\item[{GLuint}]{texture}{, }\item[{Shader \texorpdfstring{$\ast$}{*}}]{shader}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 4
+\Hypertarget{main__file_8cpp_a4ee391c8bab624943c822faafb2c320e}\index{main\_file.cpp@{main\_file.cpp}!error\_callback@{error\_callback}}
+\index{error\_callback@{error\_callback}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{error\_callback()}{error\_callback()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a4ee391c8bab624943c822faafb2c320e} 
+void error\+\_\+callback (\begin{DoxyParamCaption}\item[{int}]{error}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{description}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 5
+\Hypertarget{main__file_8cpp_af676315db4ae1b6e1ccd82bcd35d6906}\index{main\_file.cpp@{main\_file.cpp}!frame\_buffer\_resize\_callback@{frame\_buffer\_resize\_callback}}
+\index{frame\_buffer\_resize\_callback@{frame\_buffer\_resize\_callback}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{frame\_buffer\_resize\_callback()}{frame\_buffer\_resize\_callback()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_af676315db4ae1b6e1ccd82bcd35d6906} 
+void frame\+\_\+buffer\+\_\+resize\+\_\+callback (\begin{DoxyParamCaption}\item[{GLFWwindow \texorpdfstring{$\ast$}{*}}]{window}{, }\item[{int}]{w}{, }\item[{int}]{h}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 6
+\Hypertarget{main__file_8cpp_a7669606973d4e48c2f0393c4f9f0f0a0}\index{main\_file.cpp@{main\_file.cpp}!freeOpenGLProgram@{freeOpenGLProgram}}
+\index{freeOpenGLProgram@{freeOpenGLProgram}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{freeOpenGLProgram()}{freeOpenGLProgram()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a7669606973d4e48c2f0393c4f9f0f0a0} 
+void free\+Open\+GLProgram (\begin{DoxyParamCaption}\item[{GLFWwindow \texorpdfstring{$\ast$}{*}}]{window}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 7
+Here is the caller graph for this function:\+
+% FIG 8
+\Hypertarget{main__file_8cpp_ae7ec772ad8c1e4eda4b931944cdd2858}\index{main\_file.cpp@{main\_file.cpp}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{getRoot()}{getRoot()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_ae7ec772ad8c1e4eda4b931944cdd2858} 
+Node3D \texorpdfstring{$\ast$}{*} get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{main__file_8cpp_a451f81b0874bf77115f5de14d22ce43a}\index{main\_file.cpp@{main\_file.cpp}!gTexture@{gTexture}}
+\index{gTexture@{gTexture}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{gTexture()}{gTexture()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a451f81b0874bf77115f5de14d22ce43a} 
+GLuint g\+Texture (\begin{DoxyParamCaption}\item[{enum Geometry\+Textures}]{texture}{}\end{DoxyParamCaption})}
+
+\Hypertarget{main__file_8cpp_a2605deea06ce6254bdcc4de9f693fb9d}\index{main\_file.cpp@{main\_file.cpp}!initOpenGLProgram@{initOpenGLProgram}}
+\index{initOpenGLProgram@{initOpenGLProgram}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{initOpenGLProgram()}{initOpenGLProgram()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a2605deea06ce6254bdcc4de9f693fb9d} 
+void init\+Open\+GLProgram (\begin{DoxyParamCaption}\item[{GLFWwindow \texorpdfstring{$\ast$}{*}}]{window}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 9
+Here is the caller graph for this function:\+
+% FIG 10
+\Hypertarget{main__file_8cpp_a286930f4e8ede059b83ff6eafa2ff718}\index{main\_file.cpp@{main\_file.cpp}!key\_callback@{key\_callback}}
+\index{key\_callback@{key\_callback}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{key\_callback()}{key\_callback()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a286930f4e8ede059b83ff6eafa2ff718} 
+void key\+\_\+callback (\begin{DoxyParamCaption}\item[{GLFWwindow \texorpdfstring{$\ast$}{*}}]{window}{, }\item[{int}]{key}{, }\item[{int}]{scancode}{, }\item[{int}]{action}{, }\item[{int}]{mods}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 11
+Here is the caller graph for this function:\+
+% FIG 12
+\Hypertarget{main__file_8cpp_a1a5ad7e6a06e25933415088536498c9e}\index{main\_file.cpp@{main\_file.cpp}!lightPass@{lightPass}}
+\index{lightPass@{lightPass}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{lightPass()}{lightPass()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a1a5ad7e6a06e25933415088536498c9e} 
+void light\+Pass (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 13
+\Hypertarget{main__file_8cpp_a840291bc02cba5474a4cb46a9b9566fe}\index{main\_file.cpp@{main\_file.cpp}!main@{main}}
+\index{main@{main}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a840291bc02cba5474a4cb46a9b9566fe} 
+int main (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 14
+\Hypertarget{main__file_8cpp_a46ff04e7186087765e380b417d9ccfa3}\index{main\_file.cpp@{main\_file.cpp}!next\_room@{next\_room}}
+\index{next\_room@{next\_room}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{next\_room()}{next\_room()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a46ff04e7186087765e380b417d9ccfa3} 
+void next\+\_\+room (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{next\+\_\+index}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 15
+Here is the caller graph for this function:\+
+% FIG 16
+\Hypertarget{main__file_8cpp_a812357eca8382ab1de6f3628c39949a8}\index{main\_file.cpp@{main\_file.cpp}!opaquePass@{opaquePass}}
+\index{opaquePass@{opaquePass}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{opaquePass()}{opaquePass()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a812357eca8382ab1de6f3628c39949a8} 
+void opaque\+Pass (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 17
+\Hypertarget{main__file_8cpp_a5a4bf41d1b22664dea0f9237bddd7621}\index{main\_file.cpp@{main\_file.cpp}!printQuery@{printQuery}}
+\index{printQuery@{printQuery}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{printQuery()}{printQuery()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a5a4bf41d1b22664dea0f9237bddd7621} 
+void print\+Query (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{GLuint}]{query}{, }\item[{int}]{index}{}\end{DoxyParamCaption})}
+
+\Hypertarget{main__file_8cpp_ac8cfd80b9b203be4984a8304c1136f81}\index{main\_file.cpp@{main\_file.cpp}!process@{process}}
+\index{process@{process}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{process()}{process()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_ac8cfd80b9b203be4984a8304c1136f81} 
+void process (\begin{DoxyParamCaption}\item[{float}]{delta\+\_\+time}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 18
+Here is the caller graph for this function:\+
+% FIG 19
+\Hypertarget{main__file_8cpp_a4be45807becf526ad351e5ae4d6ee161}\index{main\_file.cpp@{main\_file.cpp}!queue\_room@{queue\_room}}
+\index{queue\_room@{queue\_room}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{queue\_room()}{queue\_room()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a4be45807becf526ad351e5ae4d6ee161} 
+void queue\+\_\+room (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{index}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 20
+\Hypertarget{main__file_8cpp_acd2b637a2a2b67c98a3f39d9332bb790}\index{main\_file.cpp@{main\_file.cpp}!resetViewportSize@{resetViewportSize}}
+\index{resetViewportSize@{resetViewportSize}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{resetViewportSize()}{resetViewportSize()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_acd2b637a2a2b67c98a3f39d9332bb790} 
+void reset\+Viewport\+Size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 21
+\Hypertarget{main__file_8cpp_a9d7abc629918c429fc67fbfd3af4bebf}\index{main\_file.cpp@{main\_file.cpp}!setUpScene@{setUpScene}}
+\index{setUpScene@{setUpScene}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{setUpScene()}{setUpScene()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a9d7abc629918c429fc67fbfd3af4bebf} 
+void set\+Up\+Scene (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+% FIG 22
+Here is the caller graph for this function:\+
+% FIG 23
+\Hypertarget{main__file_8cpp_ad83b9ab87391fa5f0b4ff579394462f6}\index{main\_file.cpp@{main\_file.cpp}!transparentPass@{transparentPass}}
+\index{transparentPass@{transparentPass}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{transparentPass()}{transparentPass()}}
+{\footnotesize\ttfamily \label{main__file_8cpp_ad83b9ab87391fa5f0b4ff579394462f6} 
+void transparent\+Pass (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+% FIG 24
+
+
+\label{main__file_8cpp_doc-var-members}
+\Hypertarget{main__file_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{main__file_8cpp_af4617bb5639b8f1bd134a512d82b31bd}\index{main\_file.cpp@{main\_file.cpp}!camera@{camera}}
+\index{camera@{camera}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{camera}{camera}}
+{\footnotesize\ttfamily \label{main__file_8cpp_af4617bb5639b8f1bd134a512d82b31bd} 
+Node3D\texorpdfstring{$\ast$}{*} camera}
+
+\Hypertarget{main__file_8cpp_a17f9bfe9feab79e30167936c5eb1a563}\index{main\_file.cpp@{main\_file.cpp}!doors@{doors}}
+\index{doors@{doors}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{doors}{doors}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a17f9bfe9feab79e30167936c5eb1a563} 
+Door3D\texorpdfstring{$\ast$}{*} doors\+[\doxymbox{\hyperlink{main__file_8cpp_af0e91c091e40e96ad85845d8150cabf3}{corridor\+\_\+max}}]\+}
+
+\Hypertarget{main__file_8cpp_a278db1b34d972165a6146489cfe863b0}\index{main\_file.cpp@{main\_file.cpp}!gBuffer@{gBuffer}}
+\index{gBuffer@{gBuffer}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{gBuffer}{gBuffer}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a278db1b34d972165a6146489cfe863b0} 
+GLuint g\+Buffer}
+
+\Hypertarget{main__file_8cpp_ab66c13f3b1abe054104abbfcf3303158}\index{main\_file.cpp@{main\_file.cpp}!gDepth@{gDepth}}
+\index{gDepth@{gDepth}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{gDepth}{gDepth}}
+{\footnotesize\ttfamily \label{main__file_8cpp_ab66c13f3b1abe054104abbfcf3303158} 
+GLuint g\+Depth}
+
+\Hypertarget{main__file_8cpp_aae3be4d0e08a1a4747ada624a0f0d37f}\index{main\_file.cpp@{main\_file.cpp}!globalLight@{globalLight}}
+\index{globalLight@{globalLight}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{globalLight}{globalLight}}
+{\footnotesize\ttfamily \label{main__file_8cpp_aae3be4d0e08a1a4747ada624a0f0d37f} 
+glm::\+vec4 global\+Light = glm::\+vec4(1.\+0f, 1.\+0f, 1.\+0f, 0.\+0f)}
+
+\Hypertarget{main__file_8cpp_aefae342234eac03f1d4f151a445e2caa}\index{main\_file.cpp@{main\_file.cpp}!gTextures@{gTextures}}
+\index{gTextures@{gTextures}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{gTextures}{gTextures}}
+{\footnotesize\ttfamily \label{main__file_8cpp_aefae342234eac03f1d4f151a445e2caa} 
+GLuint g\+Textures\+[G\+\_\+\+TEXTURE\+\_\+\+LAST]\+}
+
+\Hypertarget{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534}\index{main\_file.cpp@{main\_file.cpp}!height@{height}}
+\index{height@{height}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{height}{height}}
+{\footnotesize\ttfamily \label{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534} 
+int height = 1024}
+
+\Hypertarget{main__file_8cpp_a14fb43c536755e81c76f7c375006534a}\index{main\_file.cpp@{main\_file.cpp}!main\_window@{main\_window}}
+\index{main\_window@{main\_window}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{main\_window}{main\_window}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a14fb43c536755e81c76f7c375006534a} 
+GLFWwindow\texorpdfstring{$\ast$}{*} main\+\_\+window}
+
+\Hypertarget{main__file_8cpp_a8f5838dc6d0fb7dc9ddd28ec75283fa3}\index{main\_file.cpp@{main\_file.cpp}!opaqueQuery@{opaqueQuery}}
+\index{opaqueQuery@{opaqueQuery}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{opaqueQuery}{opaqueQuery}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a8f5838dc6d0fb7dc9ddd28ec75283fa3} 
+GLuint opaque\+Query}
+
+\Hypertarget{main__file_8cpp_a2d15e3bf3003f7d5560f350a836f97fa}\index{main\_file.cpp@{main\_file.cpp}!P@{P}}
+\index{P@{P}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{P}{P}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a2d15e3bf3003f7d5560f350a836f97fa} 
+glm::\+mat4 P}
+
+{\bfseries Initial value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ glm::perspective(}
+\DoxyCodeLine{\ \ \ \ glm::radians(50.0f),}
+\DoxyCodeLine{\ \ \ \ (\textcolor{keywordtype}{float})\doxymbox{\hyperlink{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4}{width}}\ /\ \doxymbox{\hyperlink{main__file_8cpp_ad12fc34ce789bce6c8a05d8a17138534}{height}},}
+\DoxyCodeLine{\ \ \ \ 0.001f,\ 400.0f}
+\DoxyCodeLine{)}
+
+\end{DoxyCode}
+\Hypertarget{main__file_8cpp_a08d48e49993e8e5875bf1d14da21f4c8}\index{main\_file.cpp@{main\_file.cpp}!player@{player}}
+\index{player@{player}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{player}{player}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a08d48e49993e8e5875bf1d14da21f4c8} 
+Player\+Node3D\texorpdfstring{$\ast$}{*} player}
+
+\Hypertarget{main__file_8cpp_a544d610758612c8121405abbceade14b}\index{main\_file.cpp@{main\_file.cpp}!queued\_room@{queued\_room}}
+\index{queued\_room@{queued\_room}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{queued\_room}{queued\_room}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a544d610758612c8121405abbceade14b} 
+size\+\_\+t queued\+\_\+room = 0}
+
+\Hypertarget{main__file_8cpp_ab4118c2bc75ed6444c39917e5f574efc}\index{main\_file.cpp@{main\_file.cpp}!resize\_callback@{resize\_callback}}
+\index{resize\_callback@{resize\_callback}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{resize\_callback}{resize\_callback}}
+{\footnotesize\ttfamily \label{main__file_8cpp_ab4118c2bc75ed6444c39917e5f574efc} 
+std::\+vector$<$void (\texorpdfstring{$\ast$}{*})(int,int)$>$ resize\+\_\+callback}
+
+\Hypertarget{main__file_8cpp_afb4741cf9cb6b3f6865b86c6b4788661}\index{main\_file.cpp@{main\_file.cpp}!room\_index@{room\_index}}
+\index{room\_index@{room\_index}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{room\_index}{room\_index}}
+{\footnotesize\ttfamily \label{main__file_8cpp_afb4741cf9cb6b3f6865b86c6b4788661} 
+size\+\_\+t room\+\_\+index = 0}
+
+\Hypertarget{main__file_8cpp_aaa0e27a6c673e7301aaaf1358cf35948}\index{main\_file.cpp@{main\_file.cpp}!rooms@{rooms}}
+\index{rooms@{rooms}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{rooms}{rooms}}
+{\footnotesize\ttfamily \label{main__file_8cpp_aaa0e27a6c673e7301aaaf1358cf35948} 
+Room3D\texorpdfstring{$\ast$}{*} rooms\+[\doxymbox{\hyperlink{main__file_8cpp_af0e91c091e40e96ad85845d8150cabf3}{corridor\+\_\+max}}]\+}
+
+\Hypertarget{main__file_8cpp_afc52efa6b0434a71eaf373f09cbcd892}\index{main\_file.cpp@{main\_file.cpp}!root@{root}}
+\index{root@{root}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{root}{root}}
+{\footnotesize\ttfamily \label{main__file_8cpp_afc52efa6b0434a71eaf373f09cbcd892} 
+Node3D\texorpdfstring{$\ast$}{*} root = new Node3D()}
+
+\Hypertarget{main__file_8cpp_a87e3a90a4d755a773c252602a954c321}\index{main\_file.cpp@{main\_file.cpp}!sBuffer@{sBuffer}}
+\index{sBuffer@{sBuffer}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{sBuffer}{sBuffer}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a87e3a90a4d755a773c252602a954c321} 
+GLuint s\+Buffer}
+
+\Hypertarget{main__file_8cpp_a8a10b761c5b473e9ce76dae4e67d64f5}\index{main\_file.cpp@{main\_file.cpp}!sTexture@{sTexture}}
+\index{sTexture@{sTexture}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{sTexture}{sTexture}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a8a10b761c5b473e9ce76dae4e67d64f5} 
+GLuint s\+Texture}
+
+\Hypertarget{main__file_8cpp_a463661ec9011ddeca60f455f249d2033}\index{main\_file.cpp@{main\_file.cpp}!toggle\_keys@{toggle\_keys}}
+\index{toggle\_keys@{toggle\_keys}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{toggle\_keys}{toggle\_keys}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a463661ec9011ddeca60f455f249d2033} 
+std::\+map$<$int,int$>$ toggle\+\_\+keys}
+
+\Hypertarget{main__file_8cpp_a6801fa81df175076c1ed8bc7032ba764}\index{main\_file.cpp@{main\_file.cpp}!V@{V}}
+\index{V@{V}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{V}{V}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a6801fa81df175076c1ed8bc7032ba764} 
+glm::\+mat4 V = I}
+
+\Hypertarget{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4}\index{main\_file.cpp@{main\_file.cpp}!width@{width}}
+\index{width@{width}!main\_file.cpp@{main\_file.cpp}}
+\doxysubsubsection{\texorpdfstring{width}{width}}
+{\footnotesize\ttfamily \label{main__file_8cpp_a2474a5474cbff19523a51eb1de01cda4} 
+int width = 1024}
+

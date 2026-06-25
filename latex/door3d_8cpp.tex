@@ -1,0 +1,66 @@
+\doxysection{src/\+rooms/\+door3d.cpp File Reference}
+\hypertarget{door3d_8cpp}{}\label{door3d_8cpp}\index{src/rooms/door3d.cpp@{src/rooms/door3d.cpp}}
+{\ttfamily \+\#include "{}rooms/\+door3d.\+h"{}}\newline
+{\ttfamily \+\#include "{}models/\+obj\+Model.\+h"{}}\newline
+{\ttfamily \+\#include "{}materials.\+h"{}}\newline
+{\ttfamily \+\#include "{}inputs.\+h"{}}\newline
+{\ttfamily \+\#include "{}main\+\_\+file.\+h"{}}\newline
+{\ttfamily \+\#include $<$glm/\+gtc/\+matrix\+\_\+transform.\+hpp$>$}\newline
+Include dependency graph for door3d.\+cpp:\+
+% FIG 0
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+float \doxymbox{\hyperlink{door3d_8cpp_aac83fea923b8c1787015a406f5cfab9a}{door\+\_\+opening\+\_\+damp}} = 5.\+0f
+\item 
+float \doxymbox{\hyperlink{door3d_8cpp_a845d32725a657535129f28799c65375f}{door\+\_\+collision\+\_\+treshold}} = 0.\+33f
+\item 
+const glm::\+vec3 \doxymbox{\hyperlink{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}{door\+\_\+size}} = glm::\+vec3(1.\+4f, 1.\+12f, 0.\+2f)
+\item 
+Models::\+\+Obj\+Model \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{door3d_8cpp_aa0d7d8cc1117606c96931e1e22d85f9b}{door\+\_\+frame\+\_\+mesh}} = new Models::\+\+Obj\+Model("{}models/\+door\+\_\+frame.\+obj"{})
+\item 
+Models::\+\+Obj\+Model \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{door3d_8cpp_ac50cfec693b4a17566f0b4d64ec79b97}{door\+\_\+mesh}} = new Models::\+\+Obj\+Model("{}models/\+door.\+obj"{})
+\item 
+Material \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{door3d_8cpp_a645ee77a61649291dce4e26b18ae81c2}{door\+\_\+material}}
+\end{DoxyCompactItemize}
+
+
+\label{door3d_8cpp_doc-var-members}
+\Hypertarget{door3d_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{door3d_8cpp_a845d32725a657535129f28799c65375f}\index{door3d.cpp@{door3d.cpp}!door\_collision\_treshold@{door\_collision\_treshold}}
+\index{door\_collision\_treshold@{door\_collision\_treshold}!door3d.cpp@{door3d.cpp}}
+\doxysubsubsection{\texorpdfstring{door\_collision\_treshold}{door\_collision\_treshold}}
+{\footnotesize\ttfamily \label{door3d_8cpp_a845d32725a657535129f28799c65375f} 
+float door\+\_\+collision\+\_\+treshold = 0.\+33f}
+
+\Hypertarget{door3d_8cpp_aa0d7d8cc1117606c96931e1e22d85f9b}\index{door3d.cpp@{door3d.cpp}!door\_frame\_mesh@{door\_frame\_mesh}}
+\index{door\_frame\_mesh@{door\_frame\_mesh}!door3d.cpp@{door3d.cpp}}
+\doxysubsubsection{\texorpdfstring{door\_frame\_mesh}{door\_frame\_mesh}}
+{\footnotesize\ttfamily \label{door3d_8cpp_aa0d7d8cc1117606c96931e1e22d85f9b} 
+Models::\+\+Obj\+Model\texorpdfstring{$\ast$}{*} door\+\_\+frame\+\_\+mesh = new Models::\+\+Obj\+Model("{}models/\+door\+\_\+frame.\+obj"{})}
+
+\Hypertarget{door3d_8cpp_a645ee77a61649291dce4e26b18ae81c2}\index{door3d.cpp@{door3d.cpp}!door\_material@{door\_material}}
+\index{door\_material@{door\_material}!door3d.cpp@{door3d.cpp}}
+\doxysubsubsection{\texorpdfstring{door\_material}{door\_material}}
+{\footnotesize\ttfamily \label{door3d_8cpp_a645ee77a61649291dce4e26b18ae81c2} 
+Material\texorpdfstring{$\ast$}{*} door\+\_\+material}
+
+\Hypertarget{door3d_8cpp_ac50cfec693b4a17566f0b4d64ec79b97}\index{door3d.cpp@{door3d.cpp}!door\_mesh@{door\_mesh}}
+\index{door\_mesh@{door\_mesh}!door3d.cpp@{door3d.cpp}}
+\doxysubsubsection{\texorpdfstring{door\_mesh}{door\_mesh}}
+{\footnotesize\ttfamily \label{door3d_8cpp_ac50cfec693b4a17566f0b4d64ec79b97} 
+Models::\+\+Obj\+Model\texorpdfstring{$\ast$}{*} door\+\_\+mesh = new Models::\+\+Obj\+Model("{}models/\+door.\+obj"{})}
+
+\Hypertarget{door3d_8cpp_aac83fea923b8c1787015a406f5cfab9a}\index{door3d.cpp@{door3d.cpp}!door\_opening\_damp@{door\_opening\_damp}}
+\index{door\_opening\_damp@{door\_opening\_damp}!door3d.cpp@{door3d.cpp}}
+\doxysubsubsection{\texorpdfstring{door\_opening\_damp}{door\_opening\_damp}}
+{\footnotesize\ttfamily \label{door3d_8cpp_aac83fea923b8c1787015a406f5cfab9a} 
+float door\+\_\+opening\+\_\+damp = 5.\+0f}
+
+\Hypertarget{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef}\index{door3d.cpp@{door3d.cpp}!door\_size@{door\_size}}
+\index{door\_size@{door\_size}!door3d.cpp@{door3d.cpp}}
+\doxysubsubsection{\texorpdfstring{door\_size}{door\_size}}
+{\footnotesize\ttfamily \label{door3d_8cpp_ab4dcbd1dc068c29983343dca7bb18cef} 
+const glm::\+vec3 door\+\_\+size = glm::\+vec3(1.\+4f, 1.\+12f, 0.\+2f)}
+
